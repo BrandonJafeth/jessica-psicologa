@@ -9,14 +9,15 @@ const { current } = Astro.props
 const others = services.filter((s) => s.key !== current)
 ---
 
-<nav class="container-site pt-20 md:pt-24" aria-labelledby="relacionados-titulo">
+<!-- relative z-10: la sección siguiente tiene fondo opaco y taparía los botones mientras suben en el reveal -->
+<nav class="container-site relative z-10 pt-20 md:pt-24" aria-labelledby="relacionados-titulo">
   <h2 id="relacionados-titulo" class="reveal text-center text-2xl font-medium text-foreground md:text-3xl">
     También te puede interesar
   </h2>
-  <ul class="reveal mt-8 flex flex-wrap justify-center gap-3">
+  <ul class="mt-8 flex flex-wrap justify-center gap-3">
     {
-      others.map((s) => (
-        <li>
+      others.map((s, i) => (
+        <li class="reveal" style={`--d:${i * 0.1}s`}>
           <a href={s.href} class="btn btn-secondary">
             {s.label}
             <Icon name="arrow-right" class="size-[1.125rem]" strokeWidth={2} />
@@ -24,7 +25,7 @@ const others = services.filter((s) => s.key !== current)
         </li>
       ))
     }
-    <li>
+    <li class="reveal" style={`--d:${others.length * 0.1}s`}>
       <a href="/" class="btn btn-secondary">
         <Icon name="house" class="size-[1.125rem]" />
         Volver al inicio

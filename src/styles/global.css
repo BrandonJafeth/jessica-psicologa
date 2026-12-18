@@ -274,13 +274,21 @@
       inset 0 1px 0 rgba(255, 255, 255, 0.9);
   }
 
-  /* Pasos conectados (Cómo funciona) */
+  /* Pasos conectados (Cómo funciona): va del borde de un círculo (4rem) al siguiente, con 0.75rem de aire */
   .steps-line {
     display: none;
   }
   @media (min-width: 1024px) {
     .steps-line {
       display: block;
+      position: absolute;
+      top: 3.25rem; /* centro del círculo: 2rem de padding + 2rem de radio - 0.75rem */
+      left: 6.75rem; /* padding + círculo + aire */
+      width: calc(100% - 4.25rem); /* cruza el gap (1.25rem) hasta 0.75rem antes del círculo siguiente */
+      height: 1.5rem;
+      overflow: visible;
+      pointer-events: none;
+      color: color-mix(in srgb, var(--color-primary) 65%, transparent);
     }
   }
 }
@@ -316,6 +324,15 @@
   transition:
     opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s),
     transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s);
+}
+
+/* El hilo de los pasos se dibuja de izquierda a derecha cuando las tarjetas ya entraron */
+.reveal-on .reveal .steps-line {
+  clip-path: inset(-0.25rem -0.25rem -0.25rem -0.25rem);
+  transition: clip-path 0.6s cubic-bezier(0.45, 0, 0.55, 1) calc(var(--d, 0s) * 3 + 0.5s);
+}
+.reveal-on .reveal:not(.visible) .steps-line {
+  clip-path: inset(-0.25rem 100% -0.25rem -0.25rem);
 }
 
 /* FAQ: apertura suave donde se soporta, sin animación donde no */

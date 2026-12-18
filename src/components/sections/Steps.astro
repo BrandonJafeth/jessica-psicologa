@@ -26,29 +26,34 @@ const tones = ['bg-lavender', 'bg-mint', 'bg-yellow', 'bg-pink']
   <div class="container-site">
     <SectionHeader eyebrow="Paso a paso" title="Cómo funciona la terapia" id="como-funciona-titulo" />
 
-    <div class="relative mt-12 md:mt-16">
-      <!-- Línea curva punteada que conecta los pasos (solo desktop, decorativa) -->
-      <svg
-        class="steps-line pointer-events-none absolute inset-x-[12%] top-8 h-10 w-[76%] text-primary/30"
-        viewBox="0 0 800 40"
-        preserveAspectRatio="none"
-        fill="none"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <path
-          d="M0 20 C 90 -4 175 44 266 20 C 357 -4 443 44 533 20 C 624 -4 710 44 800 20"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-dasharray="2 9"
-          stroke-linecap="round"
-          vector-effect="non-scaling-stroke"></path>
-      </svg>
-
-      <ol class="relative grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="mt-12 md:mt-16">
+      <ol class="isolate grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {
           steps.map((s, i) => (
-            <li class="reveal card flex flex-col items-start" style={`--d:${i * 0.1}s`}>
+            <li
+              class="reveal card relative flex flex-col items-start"
+              style={`--d:${i * 0.1}s; z-index:${steps.length - i}`}
+            >
+              {/* Hilo punteado de este número al siguiente, por encima de las tarjetas (solo desktop, decorativo) */}
+              {i < steps.length - 1 && (
+                <svg
+                  class="steps-line"
+                  viewBox="0 0 190 24"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M2 12 C 34 -2 64 -2 95 12 S 156 26 188 12"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-dasharray="0.1 8"
+                    stroke-linecap="round"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+              )}
               <span
                 class:list={[
                   'font-heading inline-flex size-16 items-center justify-center rounded-full text-2xl font-semibold text-foreground ring-8 ring-surface',
