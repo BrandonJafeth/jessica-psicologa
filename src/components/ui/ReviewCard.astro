@@ -30,7 +30,7 @@ const id = `resena-${review.nombre.toLowerCase().normalize('NFD').replace(/[^a-z
     aria-hidden="true">“</span
   >
   <blockquote class="relative flex-1">
-    <p id={id} class="review-text text-base leading-relaxed text-foreground" data-clamped="true">
+    <p id={id} class="review-text text-base leading-relaxed text-foreground">
       {parts.map((p) => (p.emoji ? <span aria-hidden="true">{p.text}</span> : p.text))}
     </p>
     <button

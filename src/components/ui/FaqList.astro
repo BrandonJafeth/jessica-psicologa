@@ -19,9 +19,8 @@ const { faqs, waKey = 'inicio', class: className = '' } = Astro.props
       const [before, after] = faq.waLinkText ? faq.answer.split(faq.waLinkText) : [faq.answer, undefined]
       return (
         <details
-          class="faq group reveal rounded-2xl border border-border bg-surface shadow-[0_1px_2px_rgba(56,51,67,.04)] transition-colors open:border-primary/35"
+          class="faq group rounded-2xl border border-border bg-surface shadow-[0_1px_2px_rgba(56,51,67,.04)] transition-colors open:border-primary/35"
           open={faq.open}
-          style={`--d:${Math.min(i, 6) * 0.05}s`}
         >
           <summary class="flex min-h-14 cursor-pointer items-center justify-between gap-4 rounded-2xl px-5 py-4 text-base font-medium text-foreground md:px-6 md:text-lg">
             <span>{faq.question}</span>

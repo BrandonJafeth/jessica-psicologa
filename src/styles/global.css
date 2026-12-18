@@ -323,8 +323,8 @@
   }
 }
 
-/* Reseñas: recorte con "Leer más" solo cuando hay JS */
-.js .review-text[data-clamped="true"] {
+/* Reseñas: el script pone data-clamped solo si puede ofrecer "Leer más" */
+.review-text[data-clamped="true"] {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 6;
