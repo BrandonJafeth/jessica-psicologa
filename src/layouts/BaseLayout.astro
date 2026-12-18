@@ -23,6 +23,8 @@ interface Props {
   ogImage?: string
   breadcrumb?: { name: string; path: string }
   faqs?: Faq[]
+  /** JSON-LD de Service (solo páginas de servicio) */
+  service?: { name: string; description: string; prices: string[]; online?: boolean }
   /** Precargar la foto del hero (solo en la página que la muestra arriba) */
   preloadHero?: { srcset: string; sizes: string }
 }
@@ -35,6 +37,7 @@ const {
   ogImage = images.og,
   breadcrumb,
   faqs,
+  service,
   preloadHero,
 } = Astro.props
 
@@ -89,7 +92,13 @@ const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site)
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <SchemaOrg breadcrumb={breadcrumb} faqs={faqs} />
+    <SchemaOrg
+      page={{ title, description, path: Astro.url.pathname.replace(/\.html$/, '') || '/' }}
+      breadcrumb={breadcrumb}
+      faqs={faqs}
+      service={service}
+      noIndex={noIndex}
+    />
   </head>
   <body class="min-h-svh overflow-x-clip">
     <a

@@ -188,7 +188,6 @@ export const images = {
   fachada: (w: number) => cld(`c_fill,w_${w},h_${Math.round(w * 0.75)},g_auto/f_auto,q_auto`, src.fachada),
   logoHeader: cld('e_trim/c_scale,h_96/f_auto,q_auto', src.imagotipo),
   isotipoHeader: cld('e_trim/c_scale,h_80/f_auto,q_auto', src.isotipo),
-  isologoFooter: cld('e_trim/c_pad,w_480,h_300,b_white/f_auto,q_auto', src.isologo),
   favicon: cld('e_trim/c_pad,w_64,h_64/f_png', src.isotipo),
   appleTouch: cld('e_trim/c_pad,b_white,w_180,h_180/f_png', src.isotipo),
   og: cld('c_fill,g_face,w_1200,h_630/f_jpg,q_auto', src.jessica),

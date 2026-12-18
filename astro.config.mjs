@@ -17,6 +17,8 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/404'),
+      // Fecha del build como lastmod: ayuda a Google, Bing (IndexNow) y asistentes a detectar cambios
+      lastmod: new Date(),
     }),
   ],
   vite: { plugins: [tailwindcss()] },

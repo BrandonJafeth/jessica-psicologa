@@ -142,3 +142,21 @@ describe.skipIf(!hasDist)('HTML generado en dist/', () => {
     expect(docs['index.html'].querySelector('footer')?.text).toContain(`© ${new Date().getFullYear()}`)
   })
 })
+
+describe.skipIf(!hasDist)('Archivos para buscadores y asistentes de IA', () => {
+  it('llms.txt existe y trae NAP, precios y enlace de WhatsApp desde site.ts', () => {
+    const txt = readFileSync(join(DIST, 'llms.txt'), 'utf-8')
+    expect(txt).toContain('Dra. Jessica Ramírez Bustos')
+    expect(txt).toContain('6059-8765')
+    expect(txt).toContain('₡33.000')
+    expect(txt).toContain('₡40.000')
+    expect(txt).toContain(waLink('inicio'))
+    expect(txt).toContain('9-1-1')
+  })
+  it('robots.txt permite rastreo y declara el sitemap', () => {
+    const txt = readFileSync(join(DIST, 'robots.txt'), 'utf-8')
+    expect(txt).not.toMatch(/Disallow:\s*\/\s*$/m)
+    expect(txt).toContain('Sitemap: https://jessicaramirezpsicologa.com/sitemap-index.xml')
+    expect(txt).toContain('OAI-SearchBot')
+  })
+})

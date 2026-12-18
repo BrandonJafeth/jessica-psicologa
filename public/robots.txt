@@ -1,4 +1,22 @@
+# Sitio público: buscadores y asistentes de IA pueden leerlo y citarlo.
 User-agent: *
+Allow: /
+
+# Buscadores y asistentes con búsqueda (citan y enlazan a la fuente)
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: GPTBot
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: DuckAssistBot
 Allow: /
 
 Sitemap: https://jessicaramirezpsicologa.com/sitemap-index.xml

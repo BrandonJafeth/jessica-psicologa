@@ -7,7 +7,6 @@ interface Props {
   faqs: Faq[]
   waKey?: WaKey
   class?: string
-  headingLevel?: 'h3' | 'none'
 }
 
 const { faqs, waKey = 'inicio', class: className = '' } = Astro.props
@@ -15,7 +14,7 @@ const { faqs, waKey = 'inicio', class: className = '' } = Astro.props
 
 <div class:list={['flex flex-col gap-3', className]}>
   {
-    faqs.map((faq, i) => {
+    faqs.map((faq) => {
       const [before, after] = faq.waLinkText ? faq.answer.split(faq.waLinkText) : [faq.answer, undefined]
       return (
         <details

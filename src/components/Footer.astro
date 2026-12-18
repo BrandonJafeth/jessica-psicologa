@@ -1,5 +1,6 @@
 ---
-import { contact, credit, hours, images, nav, professional, services, social, waLink, whatsapp, type WaKey } from '@/data/site'
+import { contact, credit, hours, images, professional, services, site, social, waLink, whatsapp, type WaKey } from '@/data/site'
+import Branch from './ui/Branch.astro'
 import Icon from './ui/Icon.astro'
 import SocialIcon from './ui/SocialIcon.astro'
 import WhatsAppIcon from './ui/WhatsAppIcon.astro'
@@ -12,32 +13,44 @@ const { waKey } = Astro.props
 const year = new Date().getFullYear()
 const isHome = Astro.url.pathname === '/'
 const anchor = (hash: string) => (isHome ? `#${hash}` : `/#${hash}`)
-const labelOf = (hash: string) => nav.find((n) => n.hash === hash)?.label ?? ''
 
-const titleCls = 'text-xs font-medium tracking-[0.2em] text-foreground/85 uppercase'
+const siteLinks = [
+  { label: 'Sobre mí', href: anchor('sobre-mi') },
+  { label: 'Reseñas', href: anchor('resenas') },
+  { label: 'Preguntas frecuentes', href: anchor('preguntas') },
+  { label: 'Política de privacidad', href: '/privacidad' },
+]
+
+const titleCls = 'font-body text-xs font-medium tracking-[0.2em] text-foreground/85 uppercase'
 const linkCls =
-  'inline-flex min-h-7 items-center text-foreground underline-offset-4 decoration-2 hover:text-primary-strong hover:underline'
+  'inline-flex min-h-7 items-center text-foreground decoration-2 underline-offset-4 transition-colors hover:text-primary-strong hover:underline'
 ---
 
-<footer class="on-pastel relative mt-14 bg-lavender pt-16 pb-28 text-foreground md:mt-20 md:pb-10">
+<footer class="on-pastel relative isolate mt-14 bg-lavender pt-16 pb-28 text-foreground md:mt-20 md:pt-20 md:pb-24">
   <Wave class="text-lavender" variant={2} />
+  <Branch class="pointer-events-none absolute right-6 bottom-28 -z-10 hidden w-56 text-primary/30 xl:block xl:right-[max(2rem,calc((100vw-72rem)/2))]" />
+
   <div class="container-site">
-    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.9fr_1.6fr_1fr] lg:gap-12">
+    <div class="grid gap-12 xl:grid-cols-[0.95fr_1.6fr] xl:gap-14">
+      <!-- Marca: la frase de marca cierra la página -->
       <div>
-        <a href="/" class="inline-block rounded-2xl bg-surface p-3 shadow-card" aria-label="Dra. Jessica Ramírez Bustos, psicóloga — ir al inicio">
-          <img src={images.isologoFooter} alt="" width="480" height="300" loading="lazy" decoding="async" class="h-24 w-auto" />
+        <a href="/" class="inline-flex rounded-lg" aria-label="Dra. Jessica Ramírez Bustos, psicóloga — ir al inicio">
+          <img src={images.logoHeader} alt="" width="696" height="96" loading="lazy" decoding="async" class="h-10 w-auto md:h-11" />
         </a>
-        <p class="mt-5 max-w-xs text-base leading-relaxed">
+        <p class="font-heading mt-7 max-w-md text-[clamp(1.45rem,2.6vw,1.9rem)] leading-[1.25] font-medium text-foreground italic">
+          {site.tagline}
+        </p>
+        <p class="mt-5 max-w-md text-base leading-relaxed">
           Psicóloga clínica en San José, Costa Rica. Terapia individual y de pareja, presencial en Barrio González Lahmann y en línea para todo el país.
         </p>
-        <ul class="mt-5 flex gap-2" aria-label="Redes sociales">
+        <ul class="mt-6 flex gap-2" aria-label="Redes sociales">
           <li>
             <a
               href={social.facebook}
               target="_blank"
               rel="noopener"
               aria-label="Facebook de la Dra. Jessica Ramírez (se abre en una pestaña nueva)"
-              class="inline-flex size-11 items-center justify-center rounded-full bg-surface text-primary-strong transition-colors hover:bg-background"
+              class="inline-flex size-11 items-center justify-center rounded-full bg-surface text-primary-strong shadow-[0_1px_2px_rgba(56,51,67,.06)] transition-colors hover:bg-background"
             >
               <SocialIcon name="facebook" />
             </a>
@@ -48,7 +61,7 @@ const linkCls =
               target="_blank"
               rel="noopener"
               aria-label="Instagram de la Dra. Jessica Ramírez (se abre en una pestaña nueva)"
-              class="inline-flex size-11 items-center justify-center rounded-full bg-surface text-primary-strong transition-colors hover:bg-background"
+              class="inline-flex size-11 items-center justify-center rounded-full bg-surface text-primary-strong shadow-[0_1px_2px_rgba(56,51,67,.06)] transition-colors hover:bg-background"
             >
               <SocialIcon name="instagram" />
             </a>
@@ -56,70 +69,88 @@ const linkCls =
         </ul>
       </div>
 
-      <nav aria-labelledby="pie-servicios">
-        <h2 id="pie-servicios" class:list={[titleCls, 'font-body']}>Servicios</h2>
-        <ul class="mt-4 space-y-1.5">
+      <!-- Datos: tres columnas de alturas parecidas -->
+      <div class="grid gap-10 sm:grid-cols-2 md:grid-cols-[0.85fr_1.35fr_1fr] md:gap-8">
+        <nav aria-labelledby="pie-servicios">
+          <h2 id="pie-servicios" class={titleCls}>Servicios</h2>
+          <ul class="mt-4 space-y-1.5">
+            {
+              services.map((s) => (
+                <li>
+                  <a href={s.href} class={linkCls}>
+                    {s.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class={titleCls}>Contacto</h2>
+          <ul class="mt-4 space-y-3">
+            <li class="flex gap-3">
+              <Icon name="map-pin" class="mt-0.5 size-5 shrink-0 text-primary-strong" />
+              <span>{contact.address}</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <Icon name="phone" class="size-5 shrink-0 text-primary-strong" />
+              <a href={contact.phoneHref} class={linkCls}>{contact.phoneDisplay}</a>
+            </li>
+            <li class="flex items-center gap-3">
+              <WhatsAppIcon class="size-5 shrink-0 text-primary-strong" />
+              <a href={waLink(waKey)} target="_blank" rel="noopener" class={linkCls} aria-label={`WhatsApp — ${whatsapp.ariaLabel}`}>WhatsApp</a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class={titleCls}>Horario</h2>
+          <dl class="mt-4 space-y-2.5 tabular-nums">
+            {
+              hours.lines.map((h) => (
+                <div>
+                  <dt class="text-sm font-medium text-foreground/85">{h.days}</dt>
+                  <dd class="whitespace-nowrap first-letter:uppercase">{h.time}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aviso de emergencia (E4/E14): franja propia, bien visible -->
+    <p
+      class="mt-12 flex items-center gap-3 rounded-2xl border border-pink-strong bg-pink px-4 py-3.5 text-base font-medium text-foreground sm:inline-flex sm:rounded-full sm:pr-6"
+    >
+      <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-surface text-primary-strong" aria-hidden="true">
+        <Icon name="phone" class="size-[1.125rem]" />
+      </span>
+      <span>
+        Si estás en una emergencia o en riesgo, llama al
+        <a href={contact.emergencyHref} class="font-bold underline decoration-2 underline-offset-4">9-1-1</a>.
+      </span>
+    </p>
+
+    <div
+      class="mt-10 grid gap-5 border-t border-foreground/15 pt-6 text-sm xl:grid-cols-[auto_1fr_auto] xl:items-center xl:gap-8"
+    >
+      <p>© {year} {professional.personName} · Código profesional {professional.code}</p>
+      <nav aria-label="Enlaces del sitio" class="xl:justify-self-center">
+        <ul class="flex flex-wrap gap-x-5 gap-y-1">
           {
-            services.map((s) => (
+            siteLinks.map((l) => (
               <li>
-                <a href={s.href} class={linkCls}>
-                  {s.label}
+                <a href={l.href} class={linkCls}>
+                  {l.label}
                 </a>
               </li>
             ))
           }
         </ul>
       </nav>
-
-      <div>
-        <h2 class:list={[titleCls, 'font-body']}>Contacto</h2>
-        <ul class="mt-4 space-y-3">
-          <li class="flex gap-3">
-            <Icon name="map-pin" class="mt-0.5 size-5 shrink-0 text-primary-strong" />
-            <span>{contact.address}</span>
-          </li>
-          <li class="flex items-center gap-3">
-            <Icon name="phone" class="size-5 shrink-0 text-primary-strong" />
-            <a href={contact.phoneHref} class={linkCls}>{contact.phoneDisplay}</a>
-          </li>
-          <li class="flex items-center gap-3">
-            <WhatsAppIcon class="size-5 shrink-0 text-primary-strong" />
-            <a href={waLink(waKey)} target="_blank" rel="noopener" class={linkCls} aria-label={`WhatsApp — ${whatsapp.ariaLabel}`}>WhatsApp</a>
-          </li>
-          <li class="flex gap-3">
-            <Icon name="clock" class="mt-0.5 size-5 shrink-0 text-primary-strong" />
-            <span>
-              {
-                hours.lines.map((h) => (
-                  <span class="block">
-                    {h.days}: <span class="whitespace-nowrap">{h.time}</span>
-                  </span>
-                ))
-              }
-            </span>
-          </li>
-        </ul>
-      </div>
-
-      <nav aria-labelledby="pie-sitio">
-        <h2 id="pie-sitio" class:list={[titleCls, 'font-body']}>Sitio</h2>
-        <ul class="mt-4 space-y-1.5">
-          <li><a href={anchor('sobre-mi')} class={linkCls}>{labelOf('sobre-mi')}</a></li>
-          <li><a href={anchor('resenas')} class={linkCls}>{labelOf('resenas')}</a></li>
-          <li><a href={anchor('preguntas')} class={linkCls}>Preguntas frecuentes</a></li>
-          <li><a href="/privacidad" class={linkCls}>Política de privacidad</a></li>
-        </ul>
-      </nav>
-    </div>
-
-    <p class="mt-12 rounded-2xl border border-pink-strong bg-pink px-5 py-4 text-base font-medium text-foreground">
-      Si estás en una emergencia o en riesgo, llama al
-      <a href={contact.emergencyHref} class="font-bold underline decoration-2 underline-offset-4">9-1-1</a>.
-    </p>
-
-    <div class="mt-8 flex flex-col gap-3 border-t border-foreground/15 pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
-      <p>© {year} {professional.personName} · Código profesional {professional.code}</p>
-      <p>
+      <p class="whitespace-nowrap">
         <a href={credit.href} target="_blank" rel="noopener" class={linkCls} aria-label={`${credit.label} (se abre en una pestaña nueva)`}>
           {credit.label}
         </a>

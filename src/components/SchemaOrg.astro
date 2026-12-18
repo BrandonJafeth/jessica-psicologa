@@ -1,27 +1,60 @@
 ---
-/** JSON-LD en todas las páginas (E8), siempre desde site.ts. Sin AggregateRating ni Review. */
+/**
+ * JSON-LD en todas las páginas (E8), siempre desde site.ts. Un solo @graph con entidades enlazadas por @id
+ * (negocio, persona, sitio, página, servicio, breadcrumb, FAQ) para que Google y los asistentes de IA
+ * entiendan quién es, qué ofrece, dónde y a qué precio. Sin AggregateRating ni Review.
+ */
 import { contact, google, hours, images, prices, professional, services, site, social } from '@/data/site'
 import type { Faq } from '@/data/faqs'
 
 interface Props {
+  page: { title: string; description: string; path: string }
   breadcrumb?: { name: string; path: string }
   faqs?: Faq[]
+  /** Solo en páginas de servicio */
+  service?: { name: string; description: string; prices: string[]; online?: boolean }
+  noIndex?: boolean
 }
 
-const { breadcrumb, faqs } = Astro.props
+const { page, breadcrumb, faqs, service, noIndex } = Astro.props
 const home = `${site.domain}/`
+const pageUrl = page.path === '/' ? home : `${site.domain}${page.path}`
+const ids = {
+  business: `${site.domain}/#consultorio`,
+  person: `${site.domain}/#jessica-ramirez`,
+  website: `${site.domain}/#sitio`,
+  page: `${pageUrl}#pagina`,
+  breadcrumb: `${pageUrl}#ruta`,
+}
+/** '₡33.000' → 33000 */
+const amount = (p: string) => Number(p.replace(/[^\d]/g, ''))
+const offer = (name: string, price: string) => ({
+  '@type': 'Offer',
+  name,
+  price: amount(price),
+  priceCurrency: 'CRC',
+  priceSpecification: {
+    '@type': 'UnitPriceSpecification',
+    price: amount(price),
+    priceCurrency: 'CRC',
+    unitText: 'sesión',
+  },
+})
 
 const business: Record<string, unknown> = {
   '@type': ['MedicalBusiness', 'MedicalOrganization'],
-  '@id': `${site.domain}/#consultorio`,
+  '@id': ids.business,
   name: site.brand,
+  alternateName: [professional.name, 'Psicóloga Jessica Ramírez'],
   url: home,
   logo: images.schemaLogo,
   image: images.schemaImages,
   description: site.description,
+  slogan: site.tagline,
   telephone: contact.phoneIntl,
   priceRange: prices.range,
   currenciesAccepted: 'CRC',
+  knowsLanguage: 'es',
   address: {
     '@type': 'PostalAddress',
     streetAddress: contact.streetAddress,
@@ -29,35 +62,114 @@ const business: Record<string, unknown> = {
     addressRegion: contact.region,
     addressCountry: contact.country,
   },
+  hasMap: google.mapsUrl,
   openingHoursSpecification: hours.schema,
   areaServed: [
     { '@type': 'City', name: 'San José' },
     { '@type': 'Country', name: 'Costa Rica' },
   ],
   isAcceptingNewPatients: true,
-  availableService: services.map((s) => ({ '@type': 'PsychologicalTreatment', name: s.schemaName })),
+  availableService: services.map((s) => ({
+    '@type': 'PsychologicalTreatment',
+    name: s.schemaName,
+    url: `${site.domain}${s.href}`,
+  })),
+  makesOffer: [
+    offer('Terapia individual', prices.individual),
+    offer('Terapia de pareja o familiar', prices.pareja),
+  ],
   sameAs: [social.facebook, social.instagram, google.mapsUrl],
-  founder: {
-    '@type': 'Person',
-    name: professional.personName,
-    honorificPrefix: professional.honorific,
-    jobTitle: professional.profession,
-    alumniOf: { '@type': 'CollegeOrUniversity', name: professional.university },
-    hasCredential: {
-      '@type': 'EducationalOccupationalCredential',
-      credentialCategory: `Código profesional ${professional.code}`,
-      recognizedBy: { '@type': 'Organization', name: professional.college },
-    },
-  },
+  founder: { '@id': ids.person },
+  employee: { '@id': ids.person },
 }
 if (google.geo) business.geo = { '@type': 'GeoCoordinates', latitude: google.geo.lat, longitude: google.geo.lng }
 if (contact.email) business.email = contact.email
 
-const graph: Record<string, unknown>[] = [business]
+const person = {
+  '@type': 'Person',
+  '@id': ids.person,
+  name: professional.personName,
+  honorificPrefix: professional.honorific,
+  jobTitle: professional.profession,
+  image: images.og,
+  url: `${site.domain}/#sobre-mi`,
+  worksFor: { '@id': ids.business },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: professional.university },
+  knowsAbout: [
+    'Psicología clínica',
+    professional.approach,
+    'Terapia de pareja',
+    'Ansiedad',
+    'Estrés',
+    'Ataques de pánico',
+    'Trauma',
+    'Regulación emocional',
+    'Depresión',
+    'Duelo',
+  ],
+  knowsLanguage: 'es',
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    credentialCategory: `Código profesional ${professional.code}`,
+    recognizedBy: { '@type': 'Organization', name: professional.college },
+  },
+  sameAs: [social.facebook, social.instagram],
+}
+
+const website = {
+  '@type': 'WebSite',
+  '@id': ids.website,
+  url: home,
+  name: site.brand,
+  inLanguage: site.locale,
+  publisher: { '@id': ids.business },
+}
+
+const graph: Record<string, unknown>[] = [business, person, website]
+
+if (!noIndex) {
+  graph.push({
+    '@type': service ? 'MedicalWebPage' : 'WebPage',
+    '@id': ids.page,
+    url: pageUrl,
+    name: page.title,
+    description: page.description,
+    inLanguage: site.locale,
+    isPartOf: { '@id': ids.website },
+    about: { '@id': ids.business },
+    primaryImageOfPage: images.og,
+    ...(breadcrumb ? { breadcrumb: { '@id': ids.breadcrumb } } : {}),
+  })
+}
+
+if (service) {
+  graph.push({
+    '@type': 'Service',
+    '@id': `${pageUrl}#servicio`,
+    name: service.name,
+    serviceType: service.name,
+    description: service.description,
+    url: pageUrl,
+    provider: { '@id': ids.business },
+    areaServed: service.online
+      ? { '@type': 'Country', name: 'Costa Rica' }
+      : [
+          { '@type': 'City', name: 'San José' },
+          { '@type': 'Country', name: 'Costa Rica' },
+        ],
+    availableChannel: {
+      '@type': 'ServiceChannel',
+      serviceUrl: pageUrl,
+      servicePhone: contact.phoneIntl,
+    },
+    offers: service.prices.map((p) => ({ ...offer(service.name, p) })),
+  })
+}
 
 if (breadcrumb) {
   graph.push({
     '@type': 'BreadcrumbList',
+    '@id': ids.breadcrumb,
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Inicio', item: home },
       { '@type': 'ListItem', position: 2, name: breadcrumb.name, item: `${site.domain}${breadcrumb.path}` },
@@ -68,6 +180,7 @@ if (breadcrumb) {
 if (faqs?.length) {
   graph.push({
     '@type': 'FAQPage',
+    '@id': `${pageUrl}#preguntas-frecuentes`,
     mainEntity: faqs.map((f) => ({
       '@type': 'Question',
       name: f.question,
