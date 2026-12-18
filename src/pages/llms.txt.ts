@@ -25,6 +25,7 @@ export const GET: APIRoute = () => {
 - Modalidades: presencial en San José · en línea por videollamada${session.plataforma ? ` (${session.plataforma})` : ''} para todo Costa Rica. Para terapia de pareja se recomienda la modalidad presencial
 - Dirección: ${contact.address}
 - Teléfono y WhatsApp: ${contact.phoneDisplay} (${contact.phoneIntl})
+- Correo: ${contact.email}
 - Agendar: por WhatsApp, ${waLink('inicio')}
 - Horario: ${hours.lines.map((h) => `${h.days}: ${h.time}`).join(' · ')}
 - Precio: terapia individual ${prices.individual} por sesión · terapia de pareja o familiar ${prices.pareja} por sesión
@@ -32,7 +33,7 @@ export const GET: APIRoute = () => {
 - Idioma: solo español
 - Seguros: por reembolso. ${insuranceNote}
 - Reseñas: ${google.rating} de 5 en Google Maps (${google.reviewCount} reseñas): ${google.mapsUrl}
-- Redes: ${social.facebook} · ${social.instagram}
+- Redes: ${social.facebook} · ${social.instagram} · ${social.tiktok}
 
 ## Servicios
 

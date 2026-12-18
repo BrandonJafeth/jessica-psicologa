@@ -29,7 +29,7 @@ Cuando la clienta confirme un dato pendiente, se cambia en `site.ts` y el sitio 
 - `session.plataforma` → la tarjeta "Videollamada" de terapia en línea menciona la plataforma.
 - `google.geo` → se agrega `geo` al JSON-LD y el botón "Abrir en Waze".
 - `google.mapEmbedUrl` → reemplazar por el `src` oficial de "Compartir → Insertar un mapa".
-- `contact.email` → aparece en el JSON-LD (falta mostrarlo en el pie si se agrega).
+- `contact.email` y `contact.emailHref` → pie, Ubicación y contacto, privacidad, JSON-LD y `llms.txt`.
 
 ## Deploy en Cloudflare Pages
 
@@ -84,7 +84,7 @@ Lo mínimo el día del lanzamiento:
 
 - [ ] Duración de la sesión.
 - [ ] Horario del jueves (hoy se publica lunes a viernes 9–6).
-- [ ] Instagram profesional (¿`@_psicologa.jessica_ramirez` en vez de `@jess._ramirez07`?).
+- [x] Instagram profesional: `@_psicologa.jessica_ramirez`.
 - [ ] Plataforma de las sesiones en línea (Meet / Zoom / WhatsApp).
 - [ ] Línea de apoyo emocional adicional al 9-1-1 (solo si la aprueba y se verifica el número vigente).
 - [ ] Aprobación de los textos de las 3 páginas de servicio (marcados con `<!-- Texto pendiente de aprobación de la clienta -->`).
@@ -96,4 +96,4 @@ Lo mínimo el día del lanzamiento:
 - [ ] Acceso al dominio anterior para las redirecciones 301.
 - [ ] **Foto de Jessica en alta resolución y sin marca de agua.** La actual mide 720×723 y trae el logo abajo a la
       izquierda; los recortes toman solo la parte superior para dejarlo fuera.
-- [ ] Correo de contacto (si quiere publicar uno).
+- [x] Correo de contacto.

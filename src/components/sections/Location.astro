@@ -3,6 +3,8 @@ import { alts, contact, google, hours, images, waLink, whatsapp } from '@/data/s
 import Icon from '../ui/Icon.astro'
 import SectionHeader from '../ui/SectionHeader.astro'
 import WhatsAppIcon from '../ui/WhatsAppIcon.astro'
+
+const [emailUser, emailDomain] = contact.email.split('@')
 ---
 
 <section id="contacto" class="section on-pastel bg-mint" aria-labelledby="contacto-titulo">
@@ -52,6 +54,17 @@ import WhatsAppIcon from '../ui/WhatsAppIcon.astro'
               <h3 class="font-body text-sm font-medium tracking-[0.14em] text-muted uppercase">Teléfono</h3>
               <a href={contact.phoneHref} class="link mt-1 inline-flex min-h-6 items-center text-base font-medium">
                 {contact.phoneDisplay}
+              </a>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-yellow text-primary-strong">
+              <Icon name="mail" class="size-[1.375rem]" />
+            </span>
+            <div class="min-w-0 pt-0.5">
+              <h3 class="font-body text-sm font-medium tracking-[0.14em] text-muted uppercase">Correo</h3>
+              <a href={contact.emailHref} class="link mt-1 inline-flex min-h-6 items-center text-base font-medium">
+                <span class="min-w-0 wrap-anywhere">{emailUser}<wbr />@{emailDomain}</span>
               </a>
             </div>
           </div>

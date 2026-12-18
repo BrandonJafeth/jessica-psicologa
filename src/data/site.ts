@@ -13,7 +13,7 @@ export const site = {
   locale: 'es-CR',
   ogLocale: 'es_CR',
   themeColor: '#FAF8FC',
-  privacyUpdated: '17 de diciembre de 2026',
+  privacyUpdated: '18 de diciembre de 2026',
 } as const
 
 /* ── NAP: escribir IDÉNTICO en todo el sitio ── */
@@ -44,8 +44,9 @@ export const contact = {
   city: 'San José',
   region: 'San José',
   country: 'CR',
-  /** TODO: si ella da un correo, agregarlo al pie y al JSON-LD */
-  email: null as string | null,
+  /** Confirmado por Jessica. Sale en el pie, Ubicación y contacto, privacidad, JSON-LD y llms.txt */
+  email: 'jessicaramirezpsicologa@gmail.com',
+  emailHref: 'mailto:jessicaramirezpsicologa@gmail.com',
   emergencyHref: 'tel:911',
 } as const
 
@@ -115,8 +116,9 @@ export const google = {
 
 export const social = {
   facebook: 'https://www.facebook.com/psicoayuda.familia.pareja',
-  // TODO: confirmar si la cuenta profesional es @_psicologa.jessica_ramirez
-  instagram: 'https://www.instagram.com/jess._ramirez07/',
+  // Cuenta profesional, confirmada
+  instagram: 'https://www.instagram.com/_psicologa.jessica_ramirez/',
+  tiktok: 'https://www.tiktok.com/@jessica.ramrez.psi',
 } as const
 
 /* ── WhatsApp (E3) ── */

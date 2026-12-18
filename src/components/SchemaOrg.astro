@@ -52,6 +52,7 @@ const business: Record<string, unknown> = {
   description: site.description,
   slogan: site.tagline,
   telephone: contact.phoneIntl,
+  email: contact.email,
   priceRange: prices.range,
   currenciesAccepted: 'CRC',
   knowsLanguage: 'es',
@@ -82,12 +83,11 @@ const business: Record<string, unknown> = {
     offer('Terapia individual', prices.individual),
     offer('Terapia de pareja o familiar', prices.pareja),
   ],
-  sameAs: [social.facebook, social.instagram, google.mapsUrl],
+  sameAs: [social.facebook, social.instagram, social.tiktok, google.mapsUrl],
   founder: { '@id': ids.person },
   employee: { '@id': ids.person },
 }
 if (google.geo) business.geo = { '@type': 'GeoCoordinates', latitude: google.geo.lat, longitude: google.geo.lng }
-if (contact.email) business.email = contact.email
 
 const person = {
   '@type': 'Person',
@@ -124,7 +124,7 @@ const person = {
       name,
     })),
   ],
-  sameAs: [social.facebook, social.instagram],
+  sameAs: [social.facebook, social.instagram, social.tiktok],
 }
 
 const website = {

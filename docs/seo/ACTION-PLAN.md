@@ -13,7 +13,7 @@
 - [ ] Cloudflare → **Crawler Hints** activado (envía IndexNow a Bing/Yandex en cada cambio).
 - [ ] **Google Business Profile:** sitio web, nombre "Dra. Jessica Ramírez Bustos — Psicóloga" (o el más cercano que permita la política de nombres), categoría principal "Psicólogo", secundarias "Psicoterapeuta" y "Consejero matrimonial" si aplican, servicios con precio, horario, revisar pin, 10+ fotos reales.
 - [ ] Validar el JSON-LD en Rich Results Test y Schema Markup Validator (las 5 páginas).
-- [ ] Confirmar Instagram profesional y corregir `social.instagram` en `site.ts`.
+- [x] Confirmar Instagram profesional y corregir `social.instagram` en `site.ts`.
 
 ## Medio: primer mes
 - [ ] **Bing Places** y **Apple Business Connect** con el mismo NAP (Copilot, Siri, Apple Maps).

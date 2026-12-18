@@ -38,6 +38,10 @@ describe('Datos del negocio', () => {
     expect(contact.phoneHref).toBe('tel:+50660598765')
     expect(contact.phoneDisplay).toBe('6059-8765')
   })
+  it('correo coherente', () => {
+    expect(contact.email).toBe('jessicaramirezpsicologa@gmail.com')
+    expect(contact.emailHref).toBe(`mailto:${contact.email}`)
+  })
   it('la pregunta de duración dice las dos duraciones', () => {
     expect(session.duracion).toEqual({ individual: 45, pareja: 90 })
     const faq = homeFaqs.find((f) => f.question === '¿Cuánto dura una sesión?')

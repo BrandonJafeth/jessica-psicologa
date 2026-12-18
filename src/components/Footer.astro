@@ -11,6 +11,7 @@ interface Props {
 }
 const { waKey } = Astro.props
 const year = new Date().getFullYear()
+const [emailUser, emailDomain] = contact.email.split('@')
 const isHome = Astro.url.pathname === '/'
 const anchor = (hash: string) => (isHome ? `#${hash}` : `/#${hash}`)
 
@@ -66,6 +67,17 @@ const linkCls =
               <SocialIcon name="instagram" />
             </a>
           </li>
+          <li>
+            <a
+              href={social.tiktok}
+              target="_blank"
+              rel="noopener"
+              aria-label="TikTok de la Dra. Jessica Ramírez (se abre en una pestaña nueva)"
+              class="inline-flex size-11 items-center justify-center rounded-full bg-surface text-primary-strong shadow-[0_1px_2px_rgba(56,51,67,.06)] transition-colors hover:bg-background"
+            >
+              <SocialIcon name="tiktok" />
+            </a>
+          </li>
         </ul>
       </div>
 
@@ -115,6 +127,11 @@ const linkCls =
             <li class="flex items-center gap-3">
               <WhatsAppIcon class="size-5 shrink-0 text-primary-strong" />
               <a href={waLink(waKey)} target="_blank" rel="noopener" class={linkCls} aria-label={`WhatsApp — ${whatsapp.ariaLabel}`}>WhatsApp</a>
+            </li>
+            <li class="flex gap-3">
+              <Icon name="mail" class="mt-1 size-5 shrink-0 text-primary-strong" />
+              <!-- <wbr>: en columnas angostas el correo parte justo antes de la @ -->
+              <a href={contact.emailHref} class={`${linkCls} min-w-0`}><span class="min-w-0 wrap-anywhere">{emailUser}<wbr />@{emailDomain}</span></a>
             </li>
           </ul>
         </div>
