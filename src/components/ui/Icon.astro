@@ -1,0 +1,80 @@
+---
+/**
+ * Íconos lucide-static como SVG inline (sin JS). stroke 1.5 por defecto (E1).
+ * Solo se incluyen los íconos que usa el sitio.
+ */
+import {
+  ArrowRight,
+  BadgeCheck,
+  ChevronDown,
+  Clock,
+  GraduationCap,
+  HeartHandshake,
+  House,
+  Leaf,
+  Lightbulb,
+  MapPin,
+  Menu,
+  Phone,
+  ShieldCheck,
+  Video,
+  X,
+  MessageCircleHeart,
+  Laptop,
+  Lock,
+  Sprout,
+  Map as MapIcon,
+} from 'lucide-static'
+
+const icons = {
+  'arrow-right': ArrowRight,
+  'badge-check': BadgeCheck,
+  'chevron-down': ChevronDown,
+  clock: Clock,
+  'graduation-cap': GraduationCap,
+  'heart-handshake': HeartHandshake,
+  house: House,
+  leaf: Leaf,
+  lightbulb: Lightbulb,
+  'map-pin': MapPin,
+  menu: Menu,
+  phone: Phone,
+  'shield-check': ShieldCheck,
+  video: Video,
+  x: X,
+  'message-circle-heart': MessageCircleHeart,
+  laptop: Laptop,
+  lock: Lock,
+  sprout: Sprout,
+  map: MapIcon,
+} as const
+
+export type IconName = keyof typeof icons
+
+interface Props {
+  name: IconName
+  class?: string
+  strokeWidth?: number
+  label?: string
+}
+
+const { name, class: className = 'size-5', strokeWidth = 1.5, label } = Astro.props
+const raw = icons[name]
+const inner = raw.slice(raw.indexOf('>', raw.indexOf('<svg')) + 1, raw.lastIndexOf('</svg>')).trim()
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={strokeWidth}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden={label ? undefined : 'true'}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  focusable="false"
+  set:html={inner}
+/>

@@ -1,0 +1,75 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import Blob from '@/components/ui/Blob.astro'
+import { contact, site, waLink, whatsapp } from '@/data/site'
+import { seo } from '@/data/seo'
+
+const page = seo.privacidad
+// Si al final no se activa Cloudflare Web Analytics, poner false para quitar el párrafo.
+const analyticsEnabled = true
+
+const h2 = 'mt-12 text-2xl font-medium text-foreground md:text-[1.75rem]'
+const p = 'mt-4 text-base leading-relaxed text-foreground md:text-lg'
+---
+
+<BaseLayout title={page.title} description={page.description}>
+  <article class="relative isolate overflow-hidden bg-background pt-32 pb-8 md:pt-40">
+    <Blob class="-top-40 -right-40 -z-10 size-[26rem] bg-lavender/70" />
+    <div class="mx-auto max-w-2xl px-5">
+      <h1 class="text-[clamp(2.2rem,4.6vw,3.25rem)] leading-[1.1] font-semibold tracking-[-0.02em] text-foreground">
+        Política de privacidad
+      </h1>
+      <p class="mt-4 text-sm text-muted">Última actualización: {site.privacyUpdated}</p>
+
+      <h2 class={h2}>Quién es responsable</h2>
+      <p class={p}>
+        Este sitio pertenece a la Dra. Jessica Ramírez Bustos, psicóloga, código profesional 10831 del Colegio de
+        Profesionales en Psicología de Costa Rica, con consultorio en San José, Barrio González Lahmann.
+      </p>
+
+      <h2 class={h2}>Qué datos recoge este sitio</h2>
+      <p class={p}>Este sitio no tiene formularios y no recoge datos clínicos ni personales.</p>
+
+      <h2 class={h2}>Contacto por WhatsApp</h2>
+      <p class={p}>
+        Al tocar un botón de WhatsApp se abre la aplicación de WhatsApp. La conversación ocurre en esa aplicación y está
+        sujeta a su propia política de privacidad. Lo que compartas por ese medio se trata con confidencialidad.
+      </p>
+
+      <h2 class={h2}>Cookies y analítica</h2>
+      {
+        analyticsEnabled && (
+          <p class={p}>
+            Usamos Cloudflare Web Analytics para contar visitas de forma agregada. No usa cookies ni guarda datos personales.
+          </p>
+        )
+      }
+      <p class={p}>
+        El mapa de Google solo se carga si tocas "Ver mapa"; a partir de ese momento Google puede usar sus propias cookies.
+      </p>
+
+      <h2 class={h2}>Confidencialidad profesional</h2>
+      <p class={p}>
+        Toda la información que compartas en consulta es confidencial, según el Código de Ética del Colegio de Profesionales
+        en Psicología de Costa Rica.
+      </p>
+
+      <h2 class={h2}>Tus derechos</h2>
+      <p class={p}>
+        Puedes pedir acceso, corrección o eliminación de tus datos personales, conforme a la Ley 8968 de Protección de la
+        Persona frente al Tratamiento de sus Datos Personales. Escríbeme por <a
+          href={waLink('inicio')}
+          target="_blank"
+          rel="noopener"
+          class="link"
+          aria-label={`WhatsApp al ${contact.phoneDisplay} — ${whatsapp.ariaLabel}`}>WhatsApp al {contact.phoneDisplay}</a
+        >.
+      </p>
+
+      <p class="mt-12 rounded-2xl border border-pink-strong bg-pink px-5 py-4 text-base font-medium text-foreground md:text-lg">
+        Si estás en una emergencia o en riesgo, llama al
+        <a href={contact.emergencyHref} class="font-bold underline decoration-2 underline-offset-4">9-1-1</a>.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

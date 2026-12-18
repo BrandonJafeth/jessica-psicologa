@@ -1,0 +1,154 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import PageHero from '@/components/sections/PageHero.astro'
+import ServiceCards from '@/components/sections/ServiceCards.astro'
+import PriceSection from '@/components/sections/PriceSection.astro'
+import FaqSection from '@/components/sections/FaqSection.astro'
+import Reviews from '@/components/sections/Reviews.astro'
+import RelatedLinks from '@/components/sections/RelatedLinks.astro'
+import FinalCta from '@/components/sections/FinalCta.astro'
+import SectionHeader from '@/components/ui/SectionHeader.astro'
+import BulletList from '@/components/ui/BulletList.astro'
+import Wave from '@/components/ui/Wave.astro'
+import { enLineaFaqs } from '@/data/faqs'
+import { contact, prices, session, waLink, whatsapp } from '@/data/site'
+import { seo } from '@/data/seo'
+
+const page = seo.enLinea
+const crumb = 'Terapia en línea'
+const plataforma = session.plataforma ? ` en ${session.plataforma}` : ''
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  waKey="enLinea"
+  breadcrumb={{ name: crumb, path: page.path }}
+  faqs={enLineaFaqs}
+>
+  <!-- Texto pendiente de aprobación de la clienta -->
+  <PageHero
+    crumb={crumb}
+    title="Terapia psicológica en línea en Costa Rica"
+    waKey="enLinea"
+    buttonLabel="Agendar sesión en línea por WhatsApp"
+    tone="enLinea"
+  >
+    <p>
+      Recibe acompañamiento psicológico profesional desde donde estés. Las sesiones en línea siguen el mismo enfoque y la
+      misma confidencialidad que en el consultorio, sin necesidad de trasladarte.
+    </p>
+    <p>
+      Soy psicóloga clínica colegiada (código 10831) y trabajo con Terapia Cognitivo Conductual. Atiendo en línea a adultos
+      y parejas de todo Costa Rica.
+    </p>
+  </PageHero>
+
+  <ServiceCards
+    id="como-funciona"
+    tone="lavender"
+    title="¿Cómo funciona una sesión en línea?"
+    items={[
+      {
+        icon: 'video',
+        title: 'Videollamada',
+        text: `Nos conectamos por videollamada${plataforma} el día y la hora que acordemos.`,
+      },
+      {
+        icon: 'lock',
+        title: 'Privacidad',
+        text: 'Lo que conversamos es confidencial, igual que en el consultorio. Te recomiendo buscar un lugar tranquilo donde puedas hablar con libertad.',
+      },
+      {
+        icon: 'laptop',
+        title: 'Qué necesitas',
+        text: 'Un celular, tablet o computadora con cámara, buena conexión a internet y, si puedes, audífonos.',
+      },
+    ]}
+  />
+
+  <section class="section bg-background" aria-label="Para quién es y temas que trabajo en línea">
+    <div class="container-site grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <SectionHeader title="¿Para quién es la terapia en línea?" id="para-quien" align="left" />
+        <BulletList
+          class="reveal mt-6"
+          items={[
+            'Personas que viven fuera de San José o lejos del consultorio.',
+            'Quienes tienen poco tiempo para trasladarse.',
+            'Personas que se sienten más cómodas hablando desde su casa.',
+          ]}
+        />
+      </div>
+      <div>
+        <SectionHeader title="Temas que trabajo en línea" id="temas" align="left" />
+        <p class="reveal mt-5 text-base leading-relaxed text-foreground md:text-lg">
+          Los mismos que en la consulta presencial: <a href="/psicologa-ansiedad-estres-san-jose" class="link"
+            >ansiedad y estrés</a
+          >, ataques de pánico, <a href="/terapia-de-pareja-san-jose" class="link">terapia de pareja y comunicación</a>,
+          depresión, procesos de duelo, estrés postraumático, regulación emocional, conflictos familiares y sanación de
+          niñez interior.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <PriceSection
+    id="precio"
+    title="Precio de la terapia en línea"
+    cards={[
+      { title: 'Terapia individual', price: prices.individual },
+      { title: 'Terapia de pareja o familiar', price: prices.pareja, featured: true },
+    ]}
+  >
+    La terapia individual tiene un valor de {prices.individual} por sesión y la de pareja o familiar, {prices.pareja} por
+    sesión. Trabajo con ASSA y Pan-American Life; consulta la cobertura de tu plan antes de agendar.
+  </PriceSection>
+
+  <section class="section on-pastel bg-mint" aria-labelledby="como-agendar">
+    <Wave class="text-mint" variant={3} />
+    <div class="container-site max-w-4xl">
+      <SectionHeader title="Cómo agendar tu sesión en línea" id="como-agendar" />
+      <ol class="mt-10 grid gap-5 md:grid-cols-3">
+        <li class="reveal card">
+          <span class="font-heading inline-flex size-12 items-center justify-center rounded-full bg-lavender text-xl font-semibold text-foreground" aria-hidden="true">1</span>
+          <p class="mt-4 text-base leading-relaxed text-foreground">
+            Escríbeme por <a
+              href={waLink('enLinea')}
+              target="_blank"
+              rel="noopener"
+              class="link"
+              aria-label={`WhatsApp al ${contact.phoneDisplay} — ${whatsapp.ariaLabel}`}>WhatsApp al {contact.phoneDisplay}</a
+            >.
+          </p>
+        </li>
+        <li class="reveal card" style="--d:.1s">
+          <span class="font-heading inline-flex size-12 items-center justify-center rounded-full bg-yellow text-xl font-semibold text-foreground" aria-hidden="true">2</span>
+          <p class="mt-4 text-base leading-relaxed text-foreground">Coordinamos el día y la hora según disponibilidad.</p>
+        </li>
+        <li class="reveal card" style="--d:.2s">
+          <span class="font-heading inline-flex size-12 items-center justify-center rounded-full bg-pink text-xl font-semibold text-foreground" aria-hidden="true">3</span>
+          <p class="mt-4 text-base leading-relaxed text-foreground">Te comparto los datos para conectarte a la sesión.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <FaqSection
+    id="preguntas-en-linea"
+    title="Preguntas frecuentes sobre la terapia en línea"
+    faqs={enLineaFaqs}
+    waKey="enLinea"
+  />
+
+  <Reviews id="resenas-en-linea" title="Lo que dicen mis pacientes" names={['Kimberly Quirós', 'Xinia Saborio']} />
+
+  <RelatedLinks current="enLinea" />
+
+  <FinalCta
+    title="Empieza tu proceso desde casa"
+    text="Escríbeme por WhatsApp para consultar disponibilidad."
+    waKey="enLinea"
+    buttonLabel="Agendar sesión en línea por WhatsApp"
+  />
+</BaseLayout>

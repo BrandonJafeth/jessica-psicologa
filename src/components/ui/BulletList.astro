@@ -1,0 +1,20 @@
+---
+import Motif from './Motif.astro'
+interface Props {
+  items: string[]
+  class?: string
+  ordered?: boolean
+}
+const { items, class: className = '' } = Astro.props
+---
+
+<ul class:list={['space-y-3.5', className]}>
+  {
+    items.map((item) => (
+      <li class="flex gap-3.5 text-base leading-relaxed text-foreground md:text-lg">
+        <Motif size="sm" class="mt-[0.6em] shrink-0" />
+        <span>{item}</span>
+      </li>
+    ))
+  }
+</ul>

@@ -1,0 +1,79 @@
+---
+import Chips from '../ui/Chips.astro'
+import Icon, { type IconName } from '../ui/Icon.astro'
+import IconCircle from '../ui/IconCircle.astro'
+import SectionHeader from '../ui/SectionHeader.astro'
+import Wave from '../ui/Wave.astro'
+
+const cards: { icon: IconName; title: string; text: string; link: string; href: string; corner: string }[] = [
+  {
+    icon: 'heart-handshake',
+    title: 'Terapia de pareja y comunicación',
+    text: 'Un espacio neutral para mejorar la comunicación, comprender los conflictos recurrentes y fortalecer el vínculo desde el respeto y la escucha.',
+    link: 'Ver más sobre terapia de pareja',
+    href: '/terapia-de-pareja-san-jose',
+    corner: 'bg-pink',
+  },
+  {
+    icon: 'leaf',
+    title: 'Ansiedad y estrés',
+    text: 'Herramientas prácticas para manejar la ansiedad, el estrés y los ataques de pánico, con un enfoque empático y basado en evidencia.',
+    link: 'Ver más sobre ansiedad y estrés',
+    href: '/psicologa-ansiedad-estres-san-jose',
+    corner: 'bg-mint',
+  },
+  {
+    icon: 'video',
+    title: 'Terapia en línea',
+    text: 'Sesiones por videollamada desde cualquier lugar de Costa Rica, con el mismo enfoque y la misma confidencialidad que en el consultorio.',
+    link: 'Ver más sobre terapia en línea',
+    href: '/terapia-psicologica-en-linea-costa-rica',
+    corner: 'bg-yellow',
+  },
+]
+const tones = [3, 1, 2] // pink, mint, yellow (IconCircle rota lavender, mint, yellow, pink)
+
+const otros = [
+  'Depresión',
+  'Procesos de duelo',
+  'Estrés postraumático',
+  'Regulación emocional',
+  'Conflictos familiares',
+  'Sanación de niñez interior',
+  'Entre otros',
+]
+---
+
+<section id="servicios" class="section on-pastel bg-mint" aria-labelledby="servicios-titulo">
+  <Wave class="text-mint" variant={3} />
+  <div class="container-site">
+    <SectionHeader eyebrow="Servicios" title="Servicios de psicología en San José y en línea" id="servicios-titulo" />
+
+    <ul class="mt-12 grid gap-5 md:mt-14 lg:grid-cols-3">
+      {
+        cards.map((c, i) => (
+          <li class="reveal" style={`--d:${i * 0.1}s`}>
+            <article class="card relative flex h-full flex-col overflow-hidden">
+              <span
+                class:list={['pointer-events-none absolute -top-10 -right-10 size-28 rounded-blob opacity-70', c.corner]}
+                aria-hidden="true"
+              />
+              <IconCircle name={c.icon} tone={tones[i]} class="relative" />
+              <h3 class="relative mt-6 text-2xl leading-snug font-medium text-foreground">{c.title}</h3>
+              <p class="relative mt-3 flex-1 text-base leading-relaxed text-muted">{c.text}</p>
+              <a href={c.href} class="link relative mt-6 inline-flex min-h-6 items-center gap-1.5 font-bold" aria-label={c.link}>
+                {c.link}
+                <Icon name="arrow-right" class="size-4" strokeWidth={2} />
+              </a>
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="reveal card mt-6">
+      <h3 class="font-body text-sm font-medium tracking-[0.18em] text-muted uppercase">Otros procesos que acompaño</h3>
+      <Chips class="mt-4" items={otros.map((label) => ({ label }))} />
+    </div>
+  </div>
+</section>

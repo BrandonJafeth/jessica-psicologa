@@ -1,0 +1,42 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import Hero from '@/components/sections/Hero.astro'
+import Reviews from '@/components/sections/Reviews.astro'
+import About from '@/components/sections/About.astro'
+import Services from '@/components/sections/Services.astro'
+import Pricing from '@/components/sections/Pricing.astro'
+import Steps from '@/components/sections/Steps.astro'
+import FaqSection from '@/components/sections/FaqSection.astro'
+import Location from '@/components/sections/Location.astro'
+import FinalCta from '@/components/sections/FinalCta.astro'
+import { homeFaqs } from '@/data/faqs'
+import { google, heroImage } from '@/data/site'
+import { seo } from '@/data/seo'
+---
+
+<BaseLayout
+  title={seo.inicio.title}
+  description={seo.inicio.description}
+  waKey="inicio"
+  faqs={homeFaqs}
+  preloadHero={heroImage}
+>
+  <Hero />
+  <Reviews
+    id="resenas"
+    eyebrow="Reseñas en Google"
+    title="Lo que dicen mis pacientes"
+    subtitle={`${google.rating} de 5 en Google Maps, con ${google.reviewCount} reseñas.`}
+    names={['Margie Guido', 'Kimberly Quirós', 'Eva Villegas']}
+  />
+  <About />
+  <Services />
+  <Pricing />
+  <Steps />
+  <FaqSection id="preguntas" eyebrow="Preguntas frecuentes" title="Preguntas frecuentes sobre la terapia" faqs={homeFaqs} />
+  <Location />
+  <FinalCta
+    title="Da el primer paso hacia tu bienestar"
+    text="Escríbeme por WhatsApp y coordinamos tu primera sesión, presencial o en línea."
+  />
+</BaseLayout>

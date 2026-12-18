@@ -1,0 +1,219 @@
+/**
+ * Fuente única de datos del negocio (A6).
+ * NAP, precios, horario, redes y enlaces de WhatsApp salen SIEMPRE de aquí.
+ */
+
+export const site = {
+  domain: 'https://jessicaramirezpsicologa.com',
+  brand: 'Dra. Jessica Ramírez Bustos — Psicóloga',
+  shortName: 'Jessica Ramírez B.',
+  description:
+    'Psicóloga clínica en San José para adultos y parejas. Terapia presencial y en línea. 5,0 ★ en Google. Escríbeme por WhatsApp.',
+  tagline: 'Un espacio seguro para sanar, comprenderte y volver a conectar contigo.',
+  locale: 'es-CR',
+  ogLocale: 'es_CR',
+  themeColor: '#FAF8FC',
+  privacyUpdated: '17 de diciembre de 2026',
+} as const
+
+/* ── NAP: escribir IDÉNTICO en todo el sitio ── */
+export const professional = {
+  name: 'Dra. Jessica Ramírez Bustos',
+  personName: 'Jessica Ramírez Bustos',
+  honorific: 'Dra.',
+  profession: 'Psicóloga clínica',
+  degree: 'Licenciada en Psicología',
+  code: '10831',
+  college: 'Colegio de Profesionales en Psicología de Costa Rica',
+  university: 'Universidad Católica de Costa Rica',
+  approach: 'Terapia Cognitivo Conductual',
+} as const
+
+export const contact = {
+  /** Como se muestra en textos */
+  phoneDisplay: '6059-8765',
+  /** Formato internacional (JSON-LD) */
+  phoneIntl: '+506 6059 8765',
+  /** Para enlaces tel: */
+  phoneHref: 'tel:+50660598765',
+  address: 'San José, Barrio González Lahmann, de la antigua Casa Matute 200 m este y 100 m sur',
+  streetAddress: 'Barrio González Lahmann, de la antigua Casa Matute 200 m este y 100 m sur',
+  neighborhood: 'Barrio González Lahmann',
+  city: 'San José',
+  region: 'San José',
+  country: 'CR',
+  /** TODO: si ella da un correo, agregarlo al pie y al JSON-LD */
+  email: null as string | null,
+  emergencyHref: 'tel:911',
+} as const
+
+export const hours = {
+  // TODO: confirmar el jueves; mientras tanto se publica lunes a viernes
+  lines: [
+    { days: 'Lunes a viernes', time: '9:00 a. m. – 6:00 p. m.' },
+    { days: 'Sábado', time: '9:00 a. m. – 2:00 p. m.' },
+    { days: 'Domingo', time: 'cerrado' },
+  ],
+  schema: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '09:00',
+      closes: '18:00',
+    },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '09:00', closes: '14:00' },
+  ],
+} as const
+
+/* Precios como strings con punto de miles (no Intl) */
+export const prices = {
+  individual: '₡33.000',
+  pareja: '₡40.000',
+  range: '₡33.000 – ₡40.000',
+} as const
+
+export const session = {
+  /** TODO: pedirla. Mientras sea null se oculta la pregunta 3 del FAQ y no se menciona la duración. */
+  duracionSesion: null as number | null,
+  /** TODO: Google Meet / Zoom / WhatsApp. Mientras sea null se dice solo "videollamada". */
+  plataforma: null as string | null,
+}
+
+export const insurers = ['ASSA', 'Pan-American Life'] as const
+
+export const google = {
+  rating: '5,0',
+  reviewCount: 32,
+  mapsUrl: 'https://maps.google.com/?cid=15237655901878390056',
+  /**
+   * TODO: reemplazar por el src oficial de "Compartir → Insertar un mapa" del perfil de Google Maps.
+   * Mientras tanto se busca por nombre del perfil (no se usan coordenadas: ver E11).
+   */
+  mapEmbedUrl:
+    'https://www.google.com/maps?q=Psic%C3%B3loga+Jessica+Ramirez+B.,+Barrio+Gonz%C3%A1lez+Lahmann,+San+Jos%C3%A9,+Costa+Rica&output=embed',
+  /** TODO (E11): confirmar coordenadas antes de activar "geo" y el botón de Waze */
+  geo: null as { lat: number; lng: number } | null,
+}
+
+export const social = {
+  facebook: 'https://www.facebook.com/psicoayuda.familia.pareja',
+  // TODO: confirmar si la cuenta profesional es @_psicologa.jessica_ramirez
+  instagram: 'https://www.instagram.com/jess._ramirez07/',
+} as const
+
+/* ── WhatsApp (E3) ── */
+export const whatsapp = {
+  number: '50660598765',
+  messages: {
+    inicio: 'Hola, me gustaría agendar una cita con la psicóloga Jessica Ramírez',
+    pareja: 'Hola, me gustaría agendar una cita de terapia de pareja con la psicóloga Jessica Ramírez',
+    ansiedad: 'Hola, me gustaría agendar una cita por ansiedad y estrés con la psicóloga Jessica Ramírez',
+    enLinea: 'Hola, me gustaría agendar una cita de terapia en línea con la psicóloga Jessica Ramírez',
+  },
+  ariaLabel: 'Escribir por WhatsApp a la Dra. Jessica Ramírez (se abre en una pestaña nueva)',
+}
+
+export type WaKey = keyof typeof whatsapp.messages
+
+export const waLink = (key: WaKey = 'inicio') =>
+  `https://wa.me/${whatsapp.number}?text=${encodeURIComponent(whatsapp.messages[key])}`
+
+/* ── Navegación (A7) ── */
+export const nav = [
+  { label: 'Sobre mí', hash: 'sobre-mi' },
+  { label: 'Servicios', hash: 'servicios' },
+  { label: 'Reseñas', hash: 'resenas' },
+  { label: 'Preguntas', hash: 'preguntas' },
+  { label: 'Contacto', hash: 'contacto' },
+] as const
+
+export const services = [
+  {
+    key: 'pareja',
+    label: 'Terapia de pareja',
+    href: '/terapia-de-pareja-san-jose',
+    schemaName: 'Terapia de pareja',
+  },
+  {
+    key: 'ansiedad',
+    label: 'Ansiedad y estrés',
+    href: '/psicologa-ansiedad-estres-san-jose',
+    schemaName: 'Terapia para ansiedad y estrés',
+  },
+  {
+    key: 'enLinea',
+    label: 'Terapia en línea',
+    href: '/terapia-psicologica-en-linea-costa-rica',
+    schemaName: 'Terapia psicológica en línea',
+  },
+] as const
+
+export type ServiceKey = (typeof services)[number]['key']
+
+/* ── Imágenes (Cloudinary, f_auto,q_auto) ── */
+const CLD = 'https://res.cloudinary.com/dkwvaxxdw/image/upload'
+
+export const cld = (transform: string, path: string) => `${CLD}/${transform}/${path}`
+
+const src = {
+  jessica: 'v1797564204/jessica-ramirez-psicologa_fxde5x.jpg',
+  consultorio: 'v1797564205/consultorio-jessica-ramirez_v6b2ba.jpg',
+  espacio: 'v1797564206/espacio-consultorio-jessica-ramirez_k1h2gx.jpg',
+  fachada: 'v1797564203/consultorio-afuera-jessica-ramirez_abaryg.jpg',
+  imagotipo: 'v1797564056/imagotipojessica-ramirez-psicologa_jepabt.png',
+  logotipo: 'v1797564055/logotipojessica-ramirez-psicologa_qokrqp.png',
+  isotipo: 'v1797564057/isotipo-jessica-ramirez-psicologa_h08d3w.png',
+  isologo: 'v1797564055/isologo-jessica-ramirez-psicologa_gx7v0c.jpg',
+}
+
+/*
+ * La foto original de Jessica es de 720×723 y trae una marca de agua abajo a la izquierda.
+ * Los recortes toman solo la zona superior (y 0–540) para dejarla fuera.
+ * TODO: pedir la foto en alta resolución y sin marca de agua.
+ */
+const heroCrop = 'c_crop,w_432,h_540,x_126,y_0'
+const squareCrop = 'c_crop,w_540,h_540,x_72,y_0'
+
+export const images = {
+  heroSrcset: (widths: number[]) =>
+    widths.map((w) => `${cld(`${heroCrop}/c_scale,w_${w}/f_auto,q_auto`, src.jessica)} ${w}w`).join(', '),
+  hero: cld(`${heroCrop}/f_auto,q_auto`, src.jessica),
+  aboutSrcset: (widths: number[]) =>
+    widths.map((w) => `${cld(`${squareCrop}/c_scale,w_${w}/f_auto,q_auto`, src.jessica)} ${w}w`).join(', '),
+  about: cld(`${squareCrop}/f_auto,q_auto`, src.jessica),
+  consultorio: (w: number) => cld(`c_fill,w_${w},h_${Math.round(w * 0.75)},g_auto/f_auto,q_auto`, src.consultorio),
+  // La foto del espacio es un collage con marco turquesa: se recorta el marco exterior
+  espacio: (w: number) =>
+    cld(`c_crop,x_21,y_18,w_723,h_512/c_fill,w_${w},h_${Math.round(w * 0.75)}/f_auto,q_auto`, src.espacio),
+  fachada: (w: number) => cld(`c_fill,w_${w},h_${Math.round(w * 0.75)},g_auto/f_auto,q_auto`, src.fachada),
+  logoHeader: cld('e_trim/c_scale,h_96/f_auto,q_auto', src.imagotipo),
+  isotipoHeader: cld('e_trim/c_scale,h_80/f_auto,q_auto', src.isotipo),
+  isologoFooter: cld('e_trim/c_pad,w_480,h_300,b_white/f_auto,q_auto', src.isologo),
+  favicon: cld('e_trim/c_pad,w_64,h_64/f_png', src.isotipo),
+  appleTouch: cld('e_trim/c_pad,b_white,w_180,h_180/f_png', src.isotipo),
+  og: cld('c_fill,g_face,w_1200,h_630/f_jpg,q_auto', src.jessica),
+  schemaLogo: cld('e_trim/f_png', src.isotipo),
+  schemaImages: [
+    cld('c_fill,g_face,w_1200,h_630/f_jpg,q_auto', src.jessica),
+    cld('c_limit,w_1200/f_jpg,q_auto', src.consultorio),
+    cld('c_limit,w_1200/f_jpg,q_auto', src.fachada),
+  ],
+}
+
+/** Foto del hero (también se precarga desde BaseLayout en Inicio) */
+export const heroImage = {
+  srcset: images.heroSrcset([256, 432]),
+  sizes: '(min-width: 768px) 40vw, 256px',
+}
+
+export const alts = {
+  jessica: 'Dra. Jessica Ramírez, psicóloga en San José',
+  consultorio: 'Consultorio de psicología de la Dra. Jessica Ramírez en Barrio González Lahmann, San José',
+  espacio: 'Espacio de terapia del consultorio de psicología en San José',
+  fachada: 'Fachada del consultorio de psicología en Barrio González Lahmann, San José',
+}
+
+export const credit = {
+  label: 'Sitio web por Brandon Carrillo',
+  href: 'https://brandoncarrillo.dev',
+}

@@ -1,0 +1,12 @@
+[
+  { "nombre": "Margie Guido", "estrellas": 5, "home": true, "paginas": ["pareja"],
+    "texto": "Es una persona muy profesional, las sesiones ayudan a sobre llevar las diferentes circunstancias, con Jessica uno siente la confianza de poder hablar de los temas que nos preocupan o bien necesitamos reforzar. Para mí es una excelente psicóloga." },
+  { "nombre": "Maria Barrantes", "estrellas": 5, "home": false, "paginas": ["ansiedad"],
+    "texto": "Por más de 5 años estuve acompañada de Jessica en muchos momentos en los cuales tenía mi mente nublada y gracias a nuestras sesiones donde tenía total libertad de expresarme logré salir adelante. Más de una vez necesité de su guía en momentos de \"emergencia\" y siempre obtuve respuesta inmediata, un compromiso inigualable." },
+  { "nombre": "Xinia Saborio", "estrellas": 5, "home": false, "paginas": ["enLinea"], "recortada": true,
+    "texto": "La Doctora Jessica es una gran profesional y una gran persona, a mí me ayudó demasiado en mis citas. La recomiendo al 100%…" },
+  { "nombre": "Kimberly Quirós", "estrellas": 5, "home": true, "paginas": ["enLinea"],
+    "texto": "🌟 Recomiendo 100% el trabajo de la psicóloga Jéssica Ramírez. Es una profesional increíble, con mucha empatía, escucha activa y herramientas que realmente marcan la diferencia. Si estás buscando apoyo psicológico, ella es la persona indicada 💬🧠" },
+  { "nombre": "Eva Villegas", "estrellas": 5, "home": true, "paginas": ["pareja", "ansiedad"],
+    "texto": "Mi experiencia ha sido muy positiva. Desde la primera sesión su actitud cercana me hizo sentir muy cómoda con confianza de poder sacar todo aquello que me atormentaba… Jessica me ha mostrado herramientas para enfrentar mis miedos y debilidades, pero sobre todo me ha ayudado a descubrir y usar un montón de recursos que ni sabía que tenía." }
+]

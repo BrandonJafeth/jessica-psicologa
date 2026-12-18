@@ -1,0 +1,128 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import PageHero from '@/components/sections/PageHero.astro'
+import ServiceCards from '@/components/sections/ServiceCards.astro'
+import PriceSection from '@/components/sections/PriceSection.astro'
+import FaqSection from '@/components/sections/FaqSection.astro'
+import Reviews from '@/components/sections/Reviews.astro'
+import RelatedLinks from '@/components/sections/RelatedLinks.astro'
+import FinalCta from '@/components/sections/FinalCta.astro'
+import SectionHeader from '@/components/ui/SectionHeader.astro'
+import BulletList from '@/components/ui/BulletList.astro'
+import Wave from '@/components/ui/Wave.astro'
+import { parejaFaqs } from '@/data/faqs'
+import { prices } from '@/data/site'
+import { seo } from '@/data/seo'
+
+const page = seo.pareja
+const crumb = 'Terapia de pareja'
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  waKey="pareja"
+  breadcrumb={{ name: crumb, path: page.path }}
+  faqs={parejaFaqs}
+>
+  <!-- Texto pendiente de aprobación de la clienta -->
+  <PageHero
+    crumb={crumb}
+    title="Terapia de pareja en San José"
+    waKey="pareja"
+    buttonLabel="Agendar terapia de pareja por WhatsApp"
+    tone="pareja"
+  >
+    <p>
+      Un espacio neutral para mejorar la comunicación, comprender los conflictos recurrentes y fortalecer el vínculo desde
+      el respeto y la escucha.
+    </p>
+    <p>
+      Muchas parejas llegan a terapia cuando las discusiones se repiten, cuesta hablar sin herirse o se siente distancia.
+      No hace falta estar en crisis para buscar ayuda: la terapia también es un espacio para cuidar la relación y aprender
+      a comunicarse mejor. Atiendo de forma presencial en Barrio González Lahmann, San José, y en línea para parejas de
+      todo Costa Rica.
+    </p>
+  </PageHero>
+
+  <ServiceCards
+    id="como-trabajamos"
+    tone="lavender"
+    title="¿Cómo trabajamos en terapia de pareja?"
+    text="La terapia de pareja busca identificar patrones de conflicto, facilitar conversaciones difíciles y construir acuerdos más sanos para ambos."
+    items={[
+      {
+        icon: 'message-circle-heart',
+        title: 'Comunicación consciente',
+        text: 'Aprenderán a expresar necesidades, emociones y límites sin caer en ataques, defensas o silencios que profundizan la distancia.',
+      },
+      {
+        icon: 'heart-handshake',
+        title: 'Resolución de conflictos',
+        text: 'Identificaremos ciclos repetitivos de discusión para transformarlos en conversaciones más claras, respetuosas y orientadas a acuerdos.',
+      },
+      {
+        icon: 'sprout',
+        title: 'Reconstrucción del vínculo',
+        text: 'Trabajaremos en fortalecer confianza, intimidad y proyectos compartidos, respetando la historia y necesidades de cada persona.',
+      },
+    ]}
+  />
+
+  <section class="section bg-background" aria-labelledby="conflictos-familiares">
+    <div class="container-site max-w-3xl">
+      <SectionHeader title="Problemas de comunicación y conflictos familiares" id="conflictos-familiares" align="left" />
+      <p class="reveal mt-5 text-base leading-relaxed text-foreground md:text-lg">
+        La comunicación también se complica fuera de la pareja. Por eso las sesiones pueden enfocarse en conflictos
+        familiares: tensiones entre padres e hijos adultos, entre hermanos o con la familia extendida. El objetivo es el
+        mismo: entender qué mantiene el conflicto y encontrar formas más sanas de hablar, poner límites y llegar a acuerdos.
+      </p>
+    </div>
+  </section>
+
+  <section class="section on-pastel bg-mint" aria-labelledby="para-quien">
+    <Wave class="text-mint" variant={3} />
+    <div class="container-site max-w-3xl">
+      <SectionHeader title="¿Para quién es la terapia de pareja?" id="para-quien" align="left" />
+      <div class="reveal card mt-8">
+        <BulletList
+          items={[
+            'Parejas que discuten siempre por los mismos temas.',
+            'Parejas que sienten distancia o que casi no conversan.',
+            'Quienes atraviesan una crisis de confianza o un cambio importante, como empezar a convivir, tener hijos o mudarse.',
+            'Parejas que quieren fortalecer su relación antes de que los problemas crezcan.',
+            'Familias que necesitan mejorar la convivencia y la comunicación.',
+          ]}
+        />
+      </div>
+    </div>
+  </section>
+
+  <PriceSection
+    id="precio"
+    title="Precio de la terapia de pareja"
+    cards={[{ title: 'Terapia de pareja o familiar', price: prices.pareja, featured: true }]}
+  >
+    Las sesiones de pareja o familiares tienen un valor de {prices.pareja} por sesión. Trabajo con ASSA y Pan-American Life;
+    consulta la cobertura de tu plan antes de agendar.
+  </PriceSection>
+
+  <FaqSection
+    id="preguntas-pareja"
+    title="Preguntas frecuentes sobre terapia de pareja"
+    faqs={parejaFaqs}
+    waKey="pareja"
+    class="bg-background pt-0 md:pt-0"
+  />
+
+  <Reviews id="resenas-pareja" title="Lo que dicen mis pacientes" names={['Margie Guido', 'Eva Villegas']} />
+
+  <RelatedLinks current="pareja" />
+
+  <FinalCta
+    title="Construyan una forma más sana de relacionarse"
+    text="Escríbeme por WhatsApp para consultar disponibilidad."
+    waKey="pareja"
+    buttonLabel="Agendar terapia de pareja por WhatsApp"
+  />
+</BaseLayout>

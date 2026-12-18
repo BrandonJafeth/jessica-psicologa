@@ -1,0 +1,12 @@
+---
+import Motif from './Motif.astro'
+interface Props {
+  class?: string
+}
+const { class: className = '' } = Astro.props
+---
+
+<p class:list={['eyebrow', className]}>
+  <Motif size="sm" />
+  <span><slot /></span>
+</p>

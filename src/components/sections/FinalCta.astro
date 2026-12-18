@@ -1,0 +1,36 @@
+---
+import type { WaKey } from '@/data/site'
+import Blob from '../ui/Blob.astro'
+import Branch from '../ui/Branch.astro'
+import Motif from '../ui/Motif.astro'
+import WaButton from '../ui/WaButton.astro'
+
+interface Props {
+  title: string
+  text: string
+  waKey?: WaKey
+  buttonLabel?: string
+}
+const { title, text, waKey = 'inicio', buttonLabel = 'Agendar por WhatsApp' } = Astro.props
+---
+
+<section class="section bg-background pb-0 md:pb-0" aria-labelledby="cta-final-titulo">
+  <div class="container-site">
+    <div class="reveal on-pastel relative isolate overflow-hidden rounded-[2.5rem] bg-lavender px-6 py-14 text-center md:px-16 md:py-20">
+      <Blob class="-top-20 -left-16 -z-10 size-64 bg-pink/80" />
+      <Blob shape={2} class="-right-20 -bottom-24 -z-10 size-72 bg-mint/90" />
+      <Branch class="absolute top-6 right-6 -z-10 hidden w-40 text-primary/35 md:block" />
+      <Motif class="justify-center" />
+      <h2
+        id="cta-final-titulo"
+        class="mx-auto mt-5 max-w-2xl text-[clamp(1.9rem,4vw,3rem)] leading-[1.1] font-semibold tracking-[-0.015em] text-foreground"
+      >
+        {title}
+      </h2>
+      <p class="mx-auto mt-4 max-w-md text-base text-foreground md:text-lg">{text}</p>
+      <div class="mt-8">
+        <WaButton waKey={waKey} label={buttonLabel} />
+      </div>
+    </div>
+  </div>
+</section>

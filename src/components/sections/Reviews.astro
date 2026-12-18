@@ -1,0 +1,59 @@
+---
+import reviews from '@/data/reviews.json'
+import { google } from '@/data/site'
+import ReviewCard from '../ui/ReviewCard.astro'
+import SectionHeader from '../ui/SectionHeader.astro'
+import Wave from '../ui/Wave.astro'
+import Icon from '../ui/Icon.astro'
+
+interface Props {
+  /** Nombres en el orden en que se muestran */
+  names: string[]
+  id?: string
+  eyebrow?: string
+  title: string
+  subtitle?: string
+  wave?: boolean
+}
+
+const { names, id, eyebrow, title, subtitle, wave = true } = Astro.props
+const list = names
+  .map((n) => reviews.find((r) => r.nombre === n))
+  .filter((r): r is (typeof reviews)[number] => Boolean(r))
+const headingId = `${id ?? 'resenas'}-titulo`
+---
+
+<section id={id} class="section on-pastel bg-lavender" aria-labelledby={headingId}>
+  {wave && <Wave class="text-lavender" variant={1} />}
+  <div class="container-site">
+    <SectionHeader eyebrow={eyebrow} title={title} subtitle={subtitle} id={headingId} />
+
+    <div
+      class:list={[
+        'mx-auto mt-12 grid gap-5 md:mt-14',
+        list.length >= 3 ? 'max-w-6xl md:grid-cols-2 lg:grid-cols-3' : 'max-w-4xl md:grid-cols-2',
+      ]}
+    >
+      {
+        list.map((review, i) => (
+          <div class="reveal h-full" style={`--d:${i * 0.1}s`}>
+            <ReviewCard review={review} index={i} />
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="reveal mt-10 text-center">
+      <a
+        href={google.mapsUrl}
+        target="_blank"
+        rel="noopener"
+        class="btn btn-secondary"
+        aria-label={`Ver las ${google.reviewCount} reseñas en Google (se abre en una pestaña nueva)`}
+      >
+        Ver las {google.reviewCount} reseñas en Google
+        <Icon name="arrow-right" class="size-[1.125rem]" strokeWidth={2} />
+      </a>
+    </div>
+  </div>
+</section>

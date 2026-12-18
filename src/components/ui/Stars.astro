@@ -1,0 +1,17 @@
+---
+interface Props {
+  class?: string
+  count?: number
+}
+const { class: className = 'size-4', count = 5 } = Astro.props
+---
+
+<span class="inline-flex items-center gap-0.5 text-yellow-strong" aria-hidden="true">
+  {
+    Array.from({ length: count }).map(() => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class={className} focusable="false">
+        <path d="M12 2.8l2.78 5.63 6.22.9-4.5 4.39 1.06 6.2L12 17l-5.56 2.92 1.06-6.2L3 9.33l6.22-.9L12 2.8Z" />
+      </svg>
+    ))
+  }
+</span>

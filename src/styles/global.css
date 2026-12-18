@@ -1,0 +1,395 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────
+   Tokens — paleta "Serenidad emocional" (A3 / E1)
+   ─────────────────────────────────────────────── */
+@theme {
+  /* Identidad */
+  --color-primary: #77658f; /* lavanda profundo: botones, enlaces sobre fondo claro, íconos */
+  --color-primary-strong: #65517e; /* hover + enlaces/eyebrows sobre secciones pastel */
+
+  /* Fondos */
+  --color-background: #faf8fc; /* blanco lavanda */
+  --color-surface: #ffffff; /* tarjetas */
+
+  /* Pasteles (superficies, nunca texto) */
+  --color-lavender: #e9e1f3;
+  --color-mint: #d8eee7;
+  --color-yellow: #f8e8b8;
+  --color-pink: #f4dfe7;
+
+  /* Tonos de apoyo, solo decorativos pequeños */
+  --color-yellow-strong: #e3b53e;
+  --color-mint-strong: #8fcdba;
+  --color-pink-strong: #dfa0b7;
+
+  /* Textos */
+  --color-foreground: #383343; /* ciruela oscuro */
+  --color-muted: #706879; /* solo sobre background/surface */
+  --color-border: #e5dfeb;
+
+  --color-whatsapp: #25d366;
+
+  /* Tipografías */
+  --font-heading: "Fraunces Variable", "Fraunces", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+
+  /* Radios orgánicos */
+  --radius-blob: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  --radius-blob-2: 58% 42% 38% 62% / 52% 61% 39% 48%;
+  --radius-blob-3: 63% 37% 54% 46% / 55% 48% 52% 45%;
+
+  /* Sombras teñidas de lavanda (nunca gris/negro) */
+  --shadow-card: 0 1px 2px rgba(56, 51, 67, 0.04), 0 10px 30px -10px rgba(119, 101, 143, 0.18);
+  --shadow-button: 0 8px 20px -8px rgba(119, 101, 143, 0.55);
+  --shadow-float: 0 10px 25px -8px rgba(56, 51, 67, 0.35);
+
+  --animate-hero-in: hero-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ───────────────────────────────────────────────
+   Base
+   ─────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* WCAG 2.4.11: el navbar fijo no tapa el destino de las anclas */
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-heading {
+    font-family: var(--font-heading);
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" 100;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-lavender);
+    color: var(--color-foreground);
+  }
+
+  /* Superficies del navegador con la paleta */
+  html {
+    scrollbar-color: color-mix(in srgb, var(--color-primary) 45%, transparent) var(--color-background);
+    accent-color: var(--color-primary);
+    caret-color: var(--color-primary-strong);
+  }
+
+  /* Foco visible en todo elemento interactivo (WCAG 2.4.7) */
+  :focus-visible {
+    outline: 2px solid var(--color-primary-strong);
+    outline-offset: 2px;
+    border-radius: 0.375rem;
+  }
+
+
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/* ───────────────────────────────────────────────
+   Componentes reutilizables
+   ─────────────────────────────────────────────── */
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: 72rem; /* max-w-6xl */
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-site {
+      padding-inline: 2rem;
+    }
+  }
+
+  .section {
+    padding-block: 5rem;
+    position: relative;
+  }
+  @media (min-width: 768px) {
+    .section {
+      padding-block: 7rem;
+    }
+  }
+
+  .card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 1.75rem;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+  }
+  @media (min-width: 768px) {
+    .card {
+      padding: 2rem;
+    }
+  }
+
+  /* Botones */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    border-radius: 9999px;
+    padding: 0.875rem 1.5rem;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
+  }
+  .btn-primary {
+    background-color: var(--color-primary);
+    color: #fff;
+    box-shadow: var(--shadow-button);
+  }
+  .btn-primary:hover {
+    background-color: var(--color-primary-strong);
+  }
+  .btn-secondary {
+    background-color: var(--color-surface);
+    color: var(--color-primary-strong);
+    border: 1.5px solid var(--color-primary);
+  }
+  .btn-secondary:hover {
+    background-color: color-mix(in srgb, var(--color-lavender) 60%, white);
+  }
+  .btn-sm {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    gap: 0.45rem;
+  }
+
+  /* Enlaces dentro de texto (subrayados: WCAG 1.4.1) */
+  .link {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    text-decoration-color: color-mix(in srgb, var(--color-primary) 30%, transparent);
+    transition: text-decoration-color 0.2s ease;
+  }
+  .link:hover {
+    text-decoration-color: var(--color-primary);
+  }
+  .on-pastel .link {
+    color: var(--color-primary-strong);
+    text-decoration-color: color-mix(in srgb, var(--color-primary-strong) 35%, transparent);
+  }
+  .on-pastel .link:hover {
+    text-decoration-color: var(--color-primary-strong);
+  }
+  /* Dentro de una tarjeta blanca sobre pastel se vuelve al color normal */
+  .on-pastel .card .link {
+    color: var(--color-primary);
+  }
+
+  /* Eyebrow: pill lavanda + texto en mayúsculas */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    border-radius: 9999px;
+    background-color: color-mix(in srgb, var(--color-lavender) 70%, transparent);
+    padding: 0.375rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    /* primary sobre la pill lavanda/70 da 4.3:1 (no cumple AA): se usa primary-strong (≈ 5.4:1) */
+    color: var(--color-primary-strong);
+  }
+  @media (min-width: 640px) {
+    .eyebrow {
+      letter-spacing: 0.22em;
+    }
+  }
+  /* Sobre pastel: la pill es blanca para separarse del fondo y el texto usa primary-strong */
+  .on-pastel .eyebrow {
+    background-color: rgba(255, 255, 255, 0.7);
+    color: var(--color-primary-strong);
+  }
+
+  /* Liquid glass (variante LIGHT, uso mínimo: insignias del hero) */
+  .liquid-glass {
+    background: rgba(255, 255, 255, 0.62);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow:
+      0 1px 3px rgba(56, 51, 67, 0.05),
+      0 4px 16px rgba(119, 101, 143, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  /* Pasos conectados (Cómo funciona) */
+  .steps-line {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .steps-line {
+      display: block;
+    }
+  }
+}
+
+/* ───────────────────────────────────────────────
+   Animaciones (D7, suavizadas por E1)
+   ─────────────────────────────────────────────── */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-in {
+  animation: var(--animate-hero-in);
+  animation-delay: var(--d, 0s);
+}
+
+/*
+ * Reveal al hacer scroll. Solo oculta cuando el script del observer YA corrió (clase .reveal-on en <html>):
+ * sin JS, o si el bundle no carga, todo se ve (E16 §6). Lo que ya está en pantalla se marca visible antes.
+ */
+.reveal-on .reveal:not(.visible) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.reveal-on .reveal {
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s);
+}
+
+/* FAQ: apertura suave donde se soporta, sin animación donde no */
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details.faq::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.35s ease,
+      content-visibility 0.35s allow-discrete;
+  }
+  details.faq[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* Reseñas: recorte con "Leer más" solo cuando hay JS */
+.js .review-text[data-clamped="true"] {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  line-clamp: 6;
+  overflow: hidden;
+}
+
+/* Botón flotante: visible sin JS; con JS aparece tras el hero */
+.wa-float {
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0s linear 0s;
+}
+.js .wa-float:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(1rem) scale(0.9);
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0s linear 0.3s;
+}
+
+/* Menú móvil: entrada suave donde se soporta @starting-style */
+#menu-movil > nav {
+  transition:
+    opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    translate 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@starting-style {
+  #menu-movil:not([hidden]) > nav {
+    opacity: 0;
+    translate: 0 -0.5rem;
+  }
+}
+
+/* Navbar al hacer scroll */
+.site-header {
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+.site-header.is-scrolled {
+  background-color: color-mix(in srgb, var(--color-background) 82%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+  border-bottom-color: var(--color-border);
+  box-shadow: 0 6px 24px -16px rgba(119, 101, 143, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .hero-in,
+  .reveal-on .reveal:not(.visible) {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

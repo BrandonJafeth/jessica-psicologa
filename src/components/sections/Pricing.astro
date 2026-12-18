@@ -1,0 +1,49 @@
+---
+import { prices, session } from '@/data/site'
+import Icon from '../ui/Icon.astro'
+import IconCircle from '../ui/IconCircle.astro'
+import PriceCard from '../ui/PriceCard.astro'
+import SectionHeader from '../ui/SectionHeader.astro'
+import WaButton from '../ui/WaButton.astro'
+---
+
+<section id="precios" class="section bg-background" aria-labelledby="precios-titulo">
+  <div class="container-site">
+    <SectionHeader eyebrow="Modalidades y precios" title="Modalidades y precios" id="precios-titulo" />
+
+    <div class="mx-auto mt-12 grid max-w-4xl gap-5 md:mt-14 md:grid-cols-2">
+      <div class="reveal card flex items-start gap-4">
+        <IconCircle name="map-pin" tone={1} />
+        <div>
+          <h3 class="text-xl font-medium text-foreground">Presencial</h3>
+          <p class="mt-1 text-base text-muted">Consultorio en Barrio González Lahmann, San José.</p>
+        </div>
+      </div>
+      <div class="reveal card flex items-start gap-4" style="--d:.1s">
+        <IconCircle name="video" tone={0} />
+        <div>
+          <h3 class="text-xl font-medium text-foreground">En línea</h3>
+          <p class="mt-1 text-base text-muted">Por videollamada, para todo Costa Rica.</p>
+        </div>
+      </div>
+
+      <PriceCard class="reveal" title="Terapia individual" price={prices.individual} />
+      <PriceCard class="reveal" title="Terapia de pareja o familiar" price={prices.pareja} featured />
+    </div>
+
+    {
+      session.duracionSesion != null && (
+        <p class="reveal mt-5 text-center text-base text-foreground">Cada sesión dura {session.duracionSesion} minutos.</p>
+      )
+    }
+
+    <div class="reveal mx-auto mt-5 flex max-w-4xl items-start gap-3 rounded-2xl bg-yellow/60 px-5 py-4 text-base text-foreground">
+      <Icon name="shield-check" class="mt-0.5 size-5 shrink-0 text-primary-strong" />
+      <p>Trabajo con ASSA y Pan-American Life. Consulta la cobertura de tu plan antes de agendar.</p>
+    </div>
+
+    <div class="reveal mt-10 text-center">
+      <WaButton waKey="inicio" />
+    </div>
+  </div>
+</section>

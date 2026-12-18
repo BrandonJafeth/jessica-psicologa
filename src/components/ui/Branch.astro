@@ -1,0 +1,51 @@
+---
+/**
+ * Ilustración lineal propia: rama con hojas (E1). SVG original, decorativo.
+ * Color primary al 30–40 % de opacidad; se controla con class (p. ej. "text-primary/35").
+ */
+interface Props {
+  class?: string
+}
+const { class: className = 'w-40 text-primary/35' } = Astro.props
+
+// Hoja en forma de almendra apuntando a la derecha, con nervio central
+const leaf = 'M0 0 C7 -9 19 -11 30 -3 C20 4 8 5 0 0 Z'
+const vein = 'M2 -0.4 C10 -2.6 18 -3.4 26 -2.8'
+const leaves = [
+  { x: 38, y: 92, r: -78 },
+  { x: 52, y: 87, r: 18 },
+  { x: 78, y: 76, r: -70 },
+  { x: 96, y: 68, r: 12 },
+  { x: 122, y: 54, r: -62 },
+  { x: 140, y: 45, r: 8 },
+  { x: 164, y: 32, r: -52 },
+]
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 210 120"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d="M8 108 C46 96 70 86 98 68 C128 49 160 32 200 16" />
+  <path d="M98 68 C104 82 118 90 132 92" />
+  {
+    leaves.map((l) => (
+      <g transform={`translate(${l.x} ${l.y}) rotate(${l.r})`}>
+        <path d={leaf} />
+        <path d={vein} opacity="0.7" />
+      </g>
+    ))
+  }
+  <g transform="translate(132 92) rotate(-8)">
+    <path d={leaf} />
+  </g>
+  <circle cx="200" cy="16" r="2.2" fill="currentColor" stroke="none" />
+</svg>

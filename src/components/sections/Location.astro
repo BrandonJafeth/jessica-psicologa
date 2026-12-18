@@ -1,0 +1,171 @@
+---
+import { alts, contact, google, hours, images, waLink, whatsapp } from '@/data/site'
+import Icon from '../ui/Icon.astro'
+import SectionHeader from '../ui/SectionHeader.astro'
+import WhatsAppIcon from '../ui/WhatsAppIcon.astro'
+---
+
+<section id="contacto" class="section on-pastel bg-mint" aria-labelledby="contacto-titulo">
+  <div class="container-site">
+    <SectionHeader
+      eyebrow="Ubicación y contacto"
+      title="Consultorio de psicología en Barrio González Lahmann, San José"
+      id="contacto-titulo"
+    />
+
+    <div class="mt-12 grid gap-6 md:mt-14 lg:grid-cols-[0.95fr_1.05fr]">
+      <!-- Datos de contacto -->
+      <div class="reveal card flex flex-col">
+        <div class="space-y-6">
+          <div class="flex gap-4">
+            <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-lavender text-primary-strong">
+              <Icon name="map-pin" class="size-[1.375rem]" />
+            </span>
+            <div class="pt-0.5">
+              <h3 class="font-body text-sm font-medium tracking-[0.14em] text-muted uppercase">Dirección</h3>
+              <p class="mt-1 text-base text-foreground">{contact.address}</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-mint text-primary-strong">
+              <Icon name="clock" class="size-[1.375rem]" />
+            </span>
+            <div class="pt-0.5">
+              <h3 class="font-body text-sm font-medium tracking-[0.14em] text-muted uppercase">Horario</h3>
+              <ul class="mt-1 text-base text-foreground">
+                {
+                  hours.lines.map((h) => (
+                    <li>
+                      {h.days}: <span class="whitespace-nowrap">{h.time}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-pink text-primary-strong">
+              <Icon name="phone" class="size-[1.375rem]" />
+            </span>
+            <div class="pt-0.5">
+              <h3 class="font-body text-sm font-medium tracking-[0.14em] text-muted uppercase">Teléfono</h3>
+              <a href={contact.phoneHref} class="link mt-1 inline-flex min-h-6 items-center text-base font-medium">
+                {contact.phoneDisplay}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a
+            href={waLink('inicio')}
+            target="_blank"
+            rel="noopener"
+            class="btn btn-primary"
+            aria-label={`Escribir por WhatsApp — ${whatsapp.ariaLabel}`}
+          >
+            <WhatsAppIcon />
+            Escribir por WhatsApp
+          </a>
+          <a
+            href={google.mapsUrl}
+            target="_blank"
+            rel="noopener"
+            class="btn btn-secondary"
+            aria-label="Cómo llegar en Google Maps (se abre en una pestaña nueva)"
+          >
+            <Icon name="map" class="size-5" />
+            Cómo llegar en Google Maps
+          </a>
+          {
+            google.geo && (
+              <a
+                href={`https://waze.com/ul?ll=${google.geo.lat},${google.geo.lng}&navigate=yes`}
+                target="_blank"
+                rel="noopener"
+                class="btn btn-secondary"
+                aria-label="Abrir en Waze (se abre en una pestaña nueva)"
+              >
+                Abrir en Waze
+              </a>
+            )
+          }
+        </div>
+      </div>
+
+      <!-- Fachada + mapa con facade (E6): no se carga nada de Google hasta tocar "Ver mapa" -->
+      <figure class="reveal" style="--d:.1s">
+        <div class="relative overflow-hidden rounded-[2rem] bg-surface shadow-card" data-map>
+          <img
+            src={images.fachada(800)}
+            srcset={`${images.fachada(480)} 480w, ${images.fachada(750)} 750w`}
+            sizes="(min-width: 1024px) 34rem, 90vw"
+            alt={alts.fachada}
+            width="750"
+            height="563"
+            loading="lazy"
+            decoding="async"
+            class="aspect-[4/3] w-full object-cover"
+            data-map-facade
+          />
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm absolute right-4 bottom-4 shadow-card"
+            data-map-button
+            data-src={google.mapEmbedUrl}
+          >
+            <Icon name="map-pin" class="size-[1.125rem]" />
+            Ver mapa
+          </button>
+        </div>
+        <figcaption class="font-heading mt-3 px-2 text-lg text-foreground/85 italic" data-map-caption>
+          Así se ve el consultorio desde la calle.
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="mt-6 grid gap-6 sm:grid-cols-2">
+      <img
+        src={images.consultorio(640)}
+        srcset={`${images.consultorio(480)} 480w, ${images.consultorio(800)} 800w`}
+        sizes="(min-width: 640px) 45vw, 90vw"
+        alt={alts.consultorio}
+        width="800"
+        height="600"
+        loading="lazy"
+        decoding="async"
+        class="reveal aspect-[4/3] w-full rounded-[2rem] object-cover shadow-card"
+      />
+      <img
+        src={images.espacio(640)}
+        srcset={`${images.espacio(480)} 480w, ${images.espacio(750)} 750w`}
+        sizes="(min-width: 640px) 45vw, 90vw"
+        alt={alts.espacio}
+        width="750"
+        height="563"
+        loading="lazy"
+        decoding="async"
+        class="reveal aspect-[4/3] w-full rounded-[2rem] object-cover shadow-card"
+        style="--d:.1s"
+      />
+    </div>
+  </div>
+</section>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-map-button]')
+  btn?.addEventListener('click', () => {
+    const wrap = btn.closest('[data-map]')
+    if (!wrap) return
+    const iframe = document.createElement('iframe')
+    iframe.src = btn.dataset.src || ''
+    iframe.title = 'Mapa del consultorio de la Dra. Jessica Ramírez en San José'
+    iframe.loading = 'lazy'
+    iframe.referrerPolicy = 'no-referrer-when-downgrade'
+    iframe.className = 'block aspect-[4/3] w-full border-0'
+    iframe.setAttribute('allowfullscreen', '')
+    wrap.replaceChildren(iframe)
+    document.querySelector('[data-map-caption]')?.remove()
+    iframe.focus()
+  })
+</script>

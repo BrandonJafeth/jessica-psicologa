@@ -1,0 +1,40 @@
+---
+/** Botón flotante (E5): el ÚNICO elemento verde del sitio. Texto/ícono #383343 sobre #25D366 (6.1:1). */
+import { waLink, whatsapp, type WaKey } from '@/data/site'
+import WhatsAppIcon from './ui/WhatsAppIcon.astro'
+
+interface Props {
+  waKey: WaKey
+}
+const { waKey } = Astro.props
+---
+
+<a
+  href={waLink(waKey)}
+  target="_blank"
+  rel="noopener"
+  aria-label={whatsapp.ariaLabel}
+  class="wa-float group fixed right-5 z-40 inline-flex h-14 min-w-14 items-center justify-center rounded-full bg-whatsapp px-3.5 text-foreground shadow-float ring-4 ring-background/80 bottom-[calc(1.25rem+env(safe-area-inset-bottom))]"
+  data-wa-float
+>
+  <WhatsAppIcon class="size-7 shrink-0" />
+  <span
+    class="hidden max-w-0 overflow-hidden font-bold whitespace-nowrap transition-[max-width,margin] duration-300 md:inline-block md:group-hover:ml-2 md:group-hover:max-w-56 md:group-focus-visible:ml-2 md:group-focus-visible:max-w-56"
+    aria-hidden="true"
+  >
+    Escribir por WhatsApp
+  </span>
+</a>
+
+<script>
+  // Aparece después de ~300px de scroll para no duplicar el CTA del hero
+  const btn = document.querySelector<HTMLElement>('[data-wa-float]')
+  const trigger = document.getElementById('wa-trigger')
+  if (btn && trigger && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      btn.classList.toggle('is-visible', !entry.isIntersecting && entry.boundingClientRect.top < 0)
+    }).observe(trigger)
+  } else if (btn) {
+    btn.classList.add('is-visible')
+  }
+</script>

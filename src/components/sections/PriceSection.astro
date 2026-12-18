@@ -1,0 +1,23 @@
+---
+import PriceCard from '../ui/PriceCard.astro'
+import SectionHeader from '../ui/SectionHeader.astro'
+
+interface Props {
+  title: string
+  id: string
+  cards: { title: string; price: string; featured?: boolean }[]
+}
+const { title, id, cards } = Astro.props
+---
+
+<section class="section bg-background" aria-labelledby={id}>
+  <div class="container-site grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+    <div>
+      <SectionHeader title={title} id={id} align="left" />
+      <p class="reveal mt-5 max-w-prose text-base leading-relaxed text-foreground md:text-lg"><slot /></p>
+    </div>
+    <div class:list={['grid gap-5', cards.length > 1 && 'sm:grid-cols-2 lg:grid-cols-1']}>
+      {cards.map((c) => <PriceCard class="reveal" title={c.title} price={c.price} featured={c.featured} />)}
+    </div>
+  </div>
+</section>

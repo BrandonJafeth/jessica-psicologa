@@ -1,0 +1,11 @@
+---
+/** Forma orgánica decorativa (aria-hidden, pointer-events-none). */
+interface Props {
+  class?: string
+  shape?: 1 | 2 | 3
+}
+const { class: className = '', shape = 1 } = Astro.props
+const radius = { 1: 'rounded-blob', 2: 'rounded-blob-2', 3: 'rounded-blob-3' }[shape]
+---
+
+<div class:list={['pointer-events-none absolute', radius, className]} aria-hidden="true"></div>

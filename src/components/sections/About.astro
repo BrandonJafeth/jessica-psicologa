@@ -1,0 +1,76 @@
+---
+import { alts, images, professional } from '@/data/site'
+import Blob from '../ui/Blob.astro'
+import Chips from '../ui/Chips.astro'
+import Motif from '../ui/Motif.astro'
+import SectionHeader from '../ui/SectionHeader.astro'
+
+const reasons = [
+  {
+    title: 'Proceso adaptado a ti',
+    text: 'Cada intervención se ajusta a tu historia, tus objetivos y el momento que estás atravesando.',
+  },
+  {
+    title: 'Enfoque basado en evidencia',
+    text: 'Herramientas psicológicas respaldadas por investigación para orientar el proceso.',
+  },
+  {
+    title: 'Espacio seguro y confidencial',
+    text: 'Un ambiente de respeto donde puedes hablar con confianza de lo que estás viviendo.',
+  },
+]
+---
+
+<section id="sobre-mi" class="section overflow-x-clip bg-background" aria-labelledby="sobre-mi-titulo">
+  <div class="container-site grid items-center gap-12 md:grid-cols-[0.85fr_1.15fr] md:gap-16">
+    <div class="reveal relative mx-auto w-full max-w-sm">
+      <Blob shape={2} class="-inset-5 bg-mint" />
+      <Blob shape={3} class="-top-8 -right-6 size-24 bg-yellow" />
+      <img
+        src={images.about}
+        srcset={images.aboutSrcset([360, 540])}
+        sizes="(min-width: 768px) 24rem, 90vw"
+        alt={alts.jessica}
+        width="540"
+        height="540"
+        loading="lazy"
+        decoding="async"
+        class="relative aspect-square w-full rounded-blob object-cover shadow-card"
+      />
+    </div>
+
+    <div>
+      <SectionHeader eyebrow="Sobre mí" title="Psicóloga clínica en San José" align="left" id="sobre-mi-titulo" />
+      <p class="reveal mt-6 max-w-prose text-base leading-relaxed text-foreground md:text-lg">
+        La Dra. Jessica Ramírez Bustos, Licenciada en Psicología, acompaña a adultos y parejas en el fortalecimiento de su
+        bienestar emocional y sus relaciones, desde un enfoque cálido, ético y basado en la evidencia. Con formación
+        complementaria en ansiedad, trauma, regulación emocional y terapia de pareja, ofrece un espacio seguro para el
+        autoconocimiento, la resiliencia y la transformación personal.
+      </p>
+
+      <Chips
+        class="reveal mt-7"
+        label="Formación y credenciales"
+        items={[
+          { label: professional.university, icon: 'graduation-cap' },
+          { label: professional.approach, icon: 'lightbulb' },
+          { label: `Colegiatura ${professional.code}`, icon: 'badge-check' },
+        ]}
+      />
+
+      <h3 class="reveal mt-10 text-2xl font-medium text-foreground">Por qué elegirme</h3>
+      <ul class="mt-5 space-y-4">
+        {
+          reasons.map((r, i) => (
+            <li class="reveal flex gap-4" style={`--d:${i * 0.08}s`}>
+              <Motif size="sm" class="mt-2.5 shrink-0" />
+              <p class="text-base leading-relaxed text-foreground">
+                <strong class="font-bold">{r.title}</strong> — {r.text}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

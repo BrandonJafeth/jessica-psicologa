@@ -1,0 +1,33 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import Blob from '@/components/ui/Blob.astro'
+import Branch from '@/components/ui/Branch.astro'
+import Icon from '@/components/ui/Icon.astro'
+import WaButton from '@/components/ui/WaButton.astro'
+import { seo } from '@/data/seo'
+
+const page = seo.notFound
+---
+
+<BaseLayout title={page.title} description={page.description} noIndex>
+  <section class="relative isolate overflow-hidden bg-background pt-36 pb-16 text-center md:pt-44 md:pb-24">
+    <Blob class="-top-32 -left-40 -z-10 size-[24rem] bg-lavender/70" />
+    <Blob shape={2} class="-right-32 bottom-0 -z-10 size-[20rem] bg-mint/70" />
+    <div class="container-site max-w-2xl">
+      <Branch class="mx-auto w-36 text-primary/40" />
+      <h1 class="mt-6 text-[clamp(2.2rem,5vw,3.5rem)] leading-[1.1] font-semibold tracking-[-0.02em] text-foreground">
+        Esta página no existe
+      </h1>
+      <p class="mx-auto mt-5 max-w-md text-base text-foreground md:text-lg">
+        Puede que el enlace haya cambiado. Vuelve al inicio o escríbeme por WhatsApp.
+      </p>
+      <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="/" class="btn btn-secondary">
+          <Icon name="house" class="size-5" />
+          Volver al inicio
+        </a>
+        <WaButton label="Escribir por WhatsApp" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

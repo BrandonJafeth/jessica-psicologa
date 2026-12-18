@@ -1,0 +1,145 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import PageHero from '@/components/sections/PageHero.astro'
+import ServiceCards from '@/components/sections/ServiceCards.astro'
+import PriceSection from '@/components/sections/PriceSection.astro'
+import FaqSection from '@/components/sections/FaqSection.astro'
+import Reviews from '@/components/sections/Reviews.astro'
+import RelatedLinks from '@/components/sections/RelatedLinks.astro'
+import FinalCta from '@/components/sections/FinalCta.astro'
+import SectionHeader from '@/components/ui/SectionHeader.astro'
+import BulletList from '@/components/ui/BulletList.astro'
+import Wave from '@/components/ui/Wave.astro'
+import { ansiedadFaqs } from '@/data/faqs'
+import { prices } from '@/data/site'
+import { seo } from '@/data/seo'
+
+const page = seo.ansiedad
+const crumb = 'Ansiedad y estrés'
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  waKey="ansiedad"
+  breadcrumb={{ name: crumb, path: page.path }}
+  faqs={ansiedadFaqs}
+>
+  <!-- Texto pendiente de aprobación de la clienta -->
+  <PageHero
+    crumb={crumb}
+    title="Psicóloga para ansiedad y estrés en San José"
+    waKey="ansiedad"
+    buttonLabel="Agendar por WhatsApp"
+    tone="ansiedad"
+  >
+    <p>
+      Recuperar la tranquilidad es posible. Te acompaño con un enfoque empático, estructurado y basado en evidencia para
+      que entiendas lo que te pasa y tengas herramientas para manejarlo.
+    </p>
+    <p>
+      La ansiedad no es un enemigo: es una señal de que algo necesita atención. En terapia trabajamos para comprender esa
+      señal, reducir su intensidad y que deje de controlar tu día a día. Combino técnicas de la Terapia Cognitivo
+      Conductual con prácticas de mindfulness. Atiendo de forma presencial en San José y en línea para todo Costa Rica.
+    </p>
+  </PageHero>
+
+  <ServiceCards
+    id="como-trabajamos"
+    tone="mint"
+    title="¿Cómo trabajamos la ansiedad y el estrés?"
+    items={[
+      {
+        icon: 'leaf',
+        title: 'Regulación emocional',
+        text: 'Aprenderás a identificar, comprender y gestionar tus respuestas físicas y emocionales ante el estrés.',
+      },
+      {
+        icon: 'lightbulb',
+        title: 'Herramientas prácticas',
+        text: 'Construimos un kit de estrategias personalizadas para el día a día, que te ayude a cortar los ciclos de pensamiento ansioso y los ataques de pánico.',
+      },
+      {
+        icon: 'shield-check',
+        title: 'Espacio seguro',
+        text: 'Una consulta libre de juicios para explorar con calma el origen de tu ansiedad.',
+      },
+    ]}
+  />
+
+  <section class="section bg-background" aria-label="Ataques de pánico y manejo del estrés">
+    <div class="container-site grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <SectionHeader title="Ataques de pánico" id="ataques-de-panico" align="left" />
+        <p class="reveal mt-5 text-base leading-relaxed text-foreground md:text-lg">
+          Un ataque de pánico puede sentirse como perder el control: el corazón se acelera, cuesta respirar y aparece un
+          miedo intenso. En terapia aprendemos a reconocer qué los dispara, qué hacer cuando empiezan y cómo reducir el
+          miedo a que vuelvan.
+        </p>
+        <p class="reveal mt-5 rounded-2xl border border-pink-strong bg-pink px-5 py-4 text-sm leading-relaxed text-foreground">
+          Si tienes síntomas físicos fuertes o es la primera vez que te pasa, consulta también con un médico para descartar
+          otras causas.
+        </p>
+      </div>
+      <div>
+        <SectionHeader title="Manejo del estrés" id="manejo-del-estres" align="left" />
+        <p class="reveal mt-5 text-base leading-relaxed text-foreground md:text-lg">
+          Cuando el estrés se vuelve constante, afecta el sueño, el ánimo, el trabajo y las relaciones. Trabajamos en tres
+          frentes:
+        </p>
+        <BulletList
+          class="reveal mt-5"
+          items={[
+            'Identificar las fuentes de estrés en tu vida.',
+            'Aprender técnicas de regulación para los momentos de más carga.',
+            'Construir hábitos y límites saludables que puedas sostener.',
+          ]}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-pastel bg-lavender" aria-labelledby="para-quien">
+    <Wave class="text-lavender" variant={2} />
+    <div class="container-site max-w-3xl">
+      <SectionHeader title="¿Para quién es esta terapia?" id="para-quien" align="left" />
+      <div class="reveal card mt-8">
+        <BulletList
+          items={[
+            'Personas que se preocupan de más y no logran "apagar" la mente.',
+            'Quienes han tenido ataques de pánico o temen tenerlos.',
+            'Personas con estrés por trabajo, estudio o cambios importantes.',
+            'Quienes sienten tensión física, cansancio o problemas para dormir relacionados con el estrés.',
+          ]}
+        />
+      </div>
+    </div>
+  </section>
+
+  <PriceSection
+    id="precio"
+    title="Precio de la terapia para ansiedad y estrés"
+    cards={[{ title: 'Terapia individual', price: prices.individual, featured: true }]}
+  >
+    La terapia individual tiene un valor de {prices.individual} por sesión. Trabajo con ASSA y Pan-American Life; consulta
+    la cobertura de tu plan antes de agendar.
+  </PriceSection>
+
+  <FaqSection
+    id="preguntas-ansiedad"
+    title="Preguntas frecuentes sobre ansiedad y estrés"
+    faqs={ansiedadFaqs}
+    waKey="ansiedad"
+    class="bg-background pt-0 md:pt-0"
+  />
+
+  <Reviews id="resenas-ansiedad" title="Lo que dicen mis pacientes" names={['Maria Barrantes', 'Eva Villegas']} />
+
+  <RelatedLinks current="ansiedad" />
+
+  <FinalCta
+    title="Recupera tu tranquilidad, paso a paso"
+    text="Escríbeme por WhatsApp y coordinamos tu primera sesión."
+    waKey="ansiedad"
+  />
+</BaseLayout>

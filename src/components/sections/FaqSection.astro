@@ -1,0 +1,25 @@
+---
+import type { Faq } from '@/data/faqs'
+import type { WaKey } from '@/data/site'
+import FaqList from '../ui/FaqList.astro'
+import SectionHeader from '../ui/SectionHeader.astro'
+
+interface Props {
+  faqs: Faq[]
+  title: string
+  eyebrow?: string
+  id?: string
+  waKey?: WaKey
+  class?: string
+}
+
+const { faqs, title, eyebrow, id, waKey = 'inicio', class: className = 'bg-background' } = Astro.props
+const headingId = `${id ?? 'faq'}-titulo`
+---
+
+<section id={id} class:list={['section', className]} aria-labelledby={headingId}>
+  <div class="container-site">
+    <SectionHeader eyebrow={eyebrow} title={title} id={headingId} />
+    <FaqList faqs={faqs} waKey={waKey} class="mx-auto mt-12 max-w-3xl" />
+  </div>
+</section>

@@ -1,0 +1,99 @@
+---
+import { alts, contact, google, heroImage, images, professional } from '@/data/site'
+import Blob from '../ui/Blob.astro'
+import Branch from '../ui/Branch.astro'
+import Brushstroke from '../ui/Brushstroke.astro'
+import Eyebrow from '../ui/Eyebrow.astro'
+import Icon from '../ui/Icon.astro'
+import Stars from '../ui/Stars.astro'
+import WaButton from '../ui/WaButton.astro'
+
+---
+
+<section class="relative isolate overflow-hidden bg-background pt-28 pb-16 md:pt-36 md:pb-24" aria-labelledby="hero-title">
+  <!-- Formas orgánicas nítidas en las esquinas -->
+  <Blob class="-top-40 -left-48 -z-10 size-[30rem] bg-lavender/80 md:-top-32 md:-left-40" />
+  <Blob shape={2} class="-right-40 -bottom-48 -z-10 size-[26rem] bg-mint/80" />
+
+  <div class="container-site grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr] md:gap-14">
+    <!-- Texto -->
+    <div class="order-2 md:order-1">
+      <Eyebrow class="hero-in">Psicóloga clínica · Código {professional.code}</Eyebrow>
+
+      <h1
+        id="hero-title"
+        class="mt-6 text-[clamp(2.4rem,5.2vw,4rem)] leading-[1.05] font-semibold tracking-[-0.02em] text-foreground"
+      >
+        <span class="block">Jessica Ramírez —</span>
+        <span class="block text-primary">
+          Psicóloga en <span class="relative isolate inline-block whitespace-nowrap"
+            >San José<Brushstroke class="inset-x-[-0.15em] bottom-[0.02em] h-[0.32em] w-[calc(100%+0.3em)]" /></span
+          >
+        </span>
+      </h1>
+
+      <p class="hero-in mt-5 text-lg font-medium text-foreground/80 md:text-xl" style="--d:.1s">
+        Psicóloga clínica para adultos y parejas · Terapia presencial en San José y en línea
+      </p>
+
+      <p class="hero-in font-heading mt-4 text-lg font-medium text-muted italic md:text-xl" style="--d:.15s">
+        Un espacio seguro para sanar, comprenderte y volver a conectar contigo.
+      </p>
+
+      <div class="hero-in mt-8 flex flex-col items-start gap-3" style="--d:.2s">
+        <WaButton waKey="inicio" />
+        <p class="text-sm text-muted">
+          o llámame al <a href={contact.phoneHref} class="link font-medium">{contact.phoneDisplay}</a>
+        </p>
+      </div>
+
+      <ul class="hero-in mt-8 flex flex-wrap gap-2" style="--d:.3s" aria-label="Datos destacados">
+        <li>
+          <a
+            href={google.mapsUrl}
+            target="_blank"
+            rel="noopener"
+            class="liquid-glass inline-flex min-h-9 items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-surface"
+            aria-label={`5 de 5 estrellas: ${google.rating} · ${google.reviewCount} reseñas en Google (se abre en una pestaña nueva)`}
+          >
+            <Stars class="size-3.5" />
+            <span>{google.rating} · {google.reviewCount} reseñas en Google</span>
+          </a>
+        </li>
+        <li
+          class="liquid-glass inline-flex min-h-9 items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium text-foreground"
+        >
+          <Icon name="badge-check" class="size-4 text-primary" />
+          Código profesional {professional.code}
+        </li>
+        <li
+          class="liquid-glass inline-flex min-h-9 items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium text-foreground"
+        >
+          <Icon name="video" class="size-4 text-primary" />
+          Presencial y en línea
+        </li>
+      </ul>
+    </div>
+
+    <!-- Foto -->
+    <div class="relative order-1 mx-auto w-64 md:order-2 md:w-full md:max-w-[26rem]">
+      <Blob class="-top-6 -left-10 -z-10 size-56 bg-lavender blur-[40px] md:size-72" />
+      <Blob shape={3} class="-right-8 bottom-4 -z-10 size-48 bg-pink blur-[40px] md:size-64" />
+      <span class="absolute -top-2 right-3 -z-10 size-10 rounded-full bg-yellow md:top-6 md:-right-4 md:size-14" aria-hidden="true"
+      ></span>
+      <img
+        src={images.hero}
+        srcset={heroImage.srcset}
+        sizes={heroImage.sizes}
+        alt={alts.jessica}
+        width="432"
+        height="540"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        class="aspect-[4/5] h-80 w-full rounded-t-[8rem] rounded-b-[2rem] object-cover object-top shadow-card md:h-auto md:rounded-t-[12rem]"
+      />
+      <Branch class="absolute -bottom-6 -left-16 w-32 text-primary/40 md:-bottom-8 md:-left-24 md:w-48" />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,25 @@
+---
+/** Botón de WhatsApp lavanda (el único verde es el flotante, E1/E5). Abre wa.me directo (E3). */
+import { waLink, whatsapp, type WaKey } from '@/data/site'
+import WhatsAppIcon from './WhatsAppIcon.astro'
+
+interface Props {
+  waKey?: WaKey
+  label?: string
+  size?: 'md' | 'sm'
+  class?: string
+}
+
+const { waKey = 'inicio', label = 'Agendar por WhatsApp', size = 'md', class: className = '' } = Astro.props
+---
+
+<a
+  href={waLink(waKey)}
+  target="_blank"
+  rel="noopener"
+  aria-label={`${label} — ${whatsapp.ariaLabel}`}
+  class:list={['btn btn-primary', size === 'sm' && 'btn-sm', className]}
+>
+  <WhatsAppIcon class={size === 'sm' ? 'size-[1.125rem]' : 'size-5'} />
+  <span>{label}</span>
+</a>

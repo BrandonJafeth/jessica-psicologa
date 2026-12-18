@@ -1,0 +1,82 @@
+---
+/** JSON-LD en todas las páginas (E8), siempre desde site.ts. Sin AggregateRating ni Review. */
+import { contact, google, hours, images, prices, professional, services, site, social } from '@/data/site'
+import type { Faq } from '@/data/faqs'
+
+interface Props {
+  breadcrumb?: { name: string; path: string }
+  faqs?: Faq[]
+}
+
+const { breadcrumb, faqs } = Astro.props
+const home = `${site.domain}/`
+
+const business: Record<string, unknown> = {
+  '@type': ['MedicalBusiness', 'MedicalOrganization'],
+  '@id': `${site.domain}/#consultorio`,
+  name: site.brand,
+  url: home,
+  logo: images.schemaLogo,
+  image: images.schemaImages,
+  description: site.description,
+  telephone: contact.phoneIntl,
+  priceRange: prices.range,
+  currenciesAccepted: 'CRC',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: contact.streetAddress,
+    addressLocality: contact.city,
+    addressRegion: contact.region,
+    addressCountry: contact.country,
+  },
+  openingHoursSpecification: hours.schema,
+  areaServed: [
+    { '@type': 'City', name: 'San José' },
+    { '@type': 'Country', name: 'Costa Rica' },
+  ],
+  isAcceptingNewPatients: true,
+  availableService: services.map((s) => ({ '@type': 'PsychologicalTreatment', name: s.schemaName })),
+  sameAs: [social.facebook, social.instagram, google.mapsUrl],
+  founder: {
+    '@type': 'Person',
+    name: professional.personName,
+    honorificPrefix: professional.honorific,
+    jobTitle: professional.profession,
+    alumniOf: { '@type': 'CollegeOrUniversity', name: professional.university },
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: `Código profesional ${professional.code}`,
+      recognizedBy: { '@type': 'Organization', name: professional.college },
+    },
+  },
+}
+if (google.geo) business.geo = { '@type': 'GeoCoordinates', latitude: google.geo.lat, longitude: google.geo.lng }
+if (contact.email) business.email = contact.email
+
+const graph: Record<string, unknown>[] = [business]
+
+if (breadcrumb) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: home },
+      { '@type': 'ListItem', position: 2, name: breadcrumb.name, item: `${site.domain}${breadcrumb.path}` },
+    ],
+  })
+}
+
+if (faqs?.length) {
+  graph.push({
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  })
+}
+
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')
+---
+
+<script is:inline type="application/ld+json" set:html={json} />

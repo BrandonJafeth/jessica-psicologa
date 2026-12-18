@@ -1,0 +1,15 @@
+---
+/** Motivo de marca: tres círculos menta · vainilla · rosa (como las tres figuras del logo). Decorativo. */
+interface Props {
+  class?: string
+  size?: 'sm' | 'md'
+}
+const { class: className = '', size = 'md' } = Astro.props
+const dot = size === 'sm' ? 'size-2' : 'size-2.5'
+---
+
+<span class:list={['inline-flex items-center gap-1.5', className]} aria-hidden="true">
+  <span class:list={[dot, 'rounded-full bg-mint-strong']}></span>
+  <span class:list={[dot, 'rounded-full bg-yellow-strong']}></span>
+  <span class:list={[dot, 'rounded-full bg-pink-strong']}></span>
+</span>

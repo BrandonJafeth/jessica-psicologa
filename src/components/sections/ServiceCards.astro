@@ -1,0 +1,33 @@
+---
+import IconCircle from '../ui/IconCircle.astro'
+import type { IconName } from '../ui/Icon.astro'
+import SectionHeader from '../ui/SectionHeader.astro'
+import Wave from '../ui/Wave.astro'
+
+interface Props {
+  title: string
+  text?: string
+  items: { title: string; text: string; icon: IconName }[]
+  tone: 'lavender' | 'mint'
+  id: string
+}
+const { title, text, items, tone, id } = Astro.props
+---
+
+<section class:list={['section on-pastel', tone === 'mint' ? 'bg-mint' : 'bg-lavender']} aria-labelledby={id}>
+  <Wave class={tone === 'mint' ? 'text-mint' : 'text-lavender'} variant={1} />
+  <div class="container-site">
+    <SectionHeader title={title} subtitle={text} id={id} />
+    <ul class="mt-12 grid gap-5 md:mt-14 lg:grid-cols-3">
+      {
+        items.map((item, i) => (
+          <li class="reveal card h-full" style={`--d:${i * 0.1}s`}>
+            <IconCircle name={item.icon} tone={i} />
+            <h3 class="mt-5 text-xl leading-snug font-medium text-foreground md:text-2xl">{item.title}</h3>
+            <p class="mt-3 text-base leading-relaxed text-muted">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

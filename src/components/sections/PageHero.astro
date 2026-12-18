@@ -1,0 +1,72 @@
+---
+/** Hero compacto de las páginas de servicio (E15): bg-background + blob del color de la página. */
+import { alts, google, images, professional, type WaKey } from '@/data/site'
+import Blob from '../ui/Blob.astro'
+import Breadcrumb from '../ui/Breadcrumb.astro'
+import Stars from '../ui/Stars.astro'
+import WaButton from '../ui/WaButton.astro'
+
+interface Props {
+  crumb: string
+  title: string
+  waKey: WaKey
+  buttonLabel: string
+  tone: 'pareja' | 'ansiedad' | 'enLinea'
+}
+
+const { crumb, title, waKey, buttonLabel, tone } = Astro.props
+const blobs = {
+  pareja: ['bg-pink/90', 'bg-lavender/80'],
+  ansiedad: ['bg-mint/90', 'bg-mint/60'],
+  enLinea: ['bg-lavender/90', 'bg-lavender/60'],
+}[tone]
+---
+
+<section class="relative isolate overflow-hidden bg-background pt-28 pb-16 md:pt-36 md:pb-24" aria-labelledby="page-title">
+  <Blob class:list={['-top-44 -right-40 -z-10 size-[30rem]', blobs[0]]} />
+  <Blob shape={3} class:list={['-bottom-40 -left-44 -z-10 size-[22rem]', blobs[1]]} />
+
+  <div class="container-site grid items-center gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
+    <div>
+      <div class="hero-in"><Breadcrumb current={crumb} /></div>
+      <h1
+        id="page-title"
+        class="mt-6 text-[clamp(2.2rem,4.6vw,3.5rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-foreground"
+      >
+        {title}
+      </h1>
+      <div class="hero-in mt-6 max-w-prose space-y-4 text-base leading-relaxed text-foreground md:text-lg" style="--d:.1s">
+        <slot />
+      </div>
+      <div class="hero-in mt-8" style="--d:.2s">
+        <WaButton waKey={waKey} label={buttonLabel} />
+      </div>
+    </div>
+
+    <aside class="hero-in card relative mx-auto w-full max-w-sm text-center" style="--d:.25s" aria-label="Sobre la psicóloga">
+      <img
+        src={images.about}
+        srcset={images.aboutSrcset([160, 320])}
+        sizes="10rem"
+        alt={alts.jessica}
+        width="320"
+        height="320"
+        loading="eager"
+        decoding="async"
+        class="mx-auto size-32 rounded-blob object-cover md:size-40"
+      />
+      <p class="font-heading mt-5 text-xl font-medium text-foreground">{professional.name}</p>
+      <p class="mt-1 text-base text-muted">{professional.profession} · Código profesional {professional.code}</p>
+      <a
+        href={google.mapsUrl}
+        target="_blank"
+        rel="noopener"
+        class="link mt-4 inline-flex min-h-6 items-center gap-2 text-sm font-medium"
+        aria-label={`5 de 5 estrellas: ${google.rating} · ${google.reviewCount} reseñas en Google (se abre en una pestaña nueva)`}
+      >
+        <Stars class="size-3.5" />
+        {google.rating} · {google.reviewCount} reseñas en Google
+      </a>
+    </aside>
+  </div>
+</section>

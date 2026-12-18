@@ -1,0 +1,138 @@
+---
+import '@fontsource-variable/fraunces/soft.css'
+// Itálica solo para la frase de marca: archivo con eje wght (45 KB) en vez de soft-italic (76 KB)
+import '@fontsource-variable/fraunces/wght-italic.css'
+import '@fontsource/dm-sans/400.css'
+import '@fontsource/dm-sans/500.css'
+import '@fontsource/dm-sans/700.css'
+import '@/styles/global.css'
+import frauncesLatin from '@fontsource-variable/fraunces/files/fraunces-latin-soft-normal.woff2?url'
+
+import Navbar from '@/components/Navbar.astro'
+import Footer from '@/components/Footer.astro'
+import WhatsAppFloat from '@/components/WhatsAppFloat.astro'
+import SchemaOrg from '@/components/SchemaOrg.astro'
+import { images, site, type WaKey } from '@/data/site'
+import type { Faq } from '@/data/faqs'
+
+interface Props {
+  title: string
+  description: string
+  waKey?: WaKey
+  noIndex?: boolean
+  ogImage?: string
+  breadcrumb?: { name: string; path: string }
+  faqs?: Faq[]
+  /** Precargar la foto del hero (solo en la página que la muestra arriba) */
+  preloadHero?: { srcset: string; sizes: string }
+}
+
+const {
+  title,
+  description,
+  waKey = 'inicio',
+  noIndex = false,
+  ogImage = images.og,
+  breadcrumb,
+  faqs,
+  preloadHero,
+} = Astro.props
+
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site).href
+---
+
+<!doctype html>
+<html lang="es-CR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline>
+      document.documentElement.classList.add('js')
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noIndex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content={site.themeColor} />
+    <meta name="generator" content={Astro.generator} />
+
+    <link rel="preload" href={frauncesLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+    {
+      preloadHero && (
+        <link
+          rel="preload"
+          as="image"
+          imagesrcset={preloadHero.srcset}
+          imagesizes={preloadHero.sizes}
+          fetchpriority="high"
+        />
+      )
+    }
+
+    <link rel="icon" type="image/png" sizes="64x64" href={images.favicon} />
+    <link rel="apple-touch-icon" href={images.appleTouch} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Open Graph / redes -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={site.ogLocale} />
+    <meta property="og:site_name" content={site.brand} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Dra. Jessica Ramírez, psicóloga en San José" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <SchemaOrg breadcrumb={breadcrumb} faqs={faqs} />
+  </head>
+  <body class="min-h-svh overflow-x-clip">
+    <a
+      href="#contenido"
+      class="sr-only z-[60] rounded-full bg-primary px-5 py-3 font-bold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      Saltar al contenido principal
+    </a>
+
+    <!-- Centinela del botón flotante: aparece cuando esto sale de pantalla (~300px) -->
+    <div id="wa-trigger" class="pointer-events-none absolute top-[300px] left-0 h-px w-px" aria-hidden="true"></div>
+
+    <Navbar waKey={waKey} />
+
+    <main id="contenido" tabindex="-1" class="outline-none">
+      <slot />
+    </main>
+
+    <Footer waKey={waKey} />
+    <WhatsAppFloat waKey={waKey} />
+
+    <script>
+      // Reveal al hacer scroll (D7). Lo que ya está en pantalla (o arriba, p. ej. al llegar por un ancla)
+      // se marca visible ANTES de activar el ocultamiento, así nada parpadea ni queda oculto.
+      const els = [...document.querySelectorAll('.reveal')]
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if ('IntersectionObserver' in window && !reduce) {
+        const vh = window.innerHeight
+        for (const el of els) if (el.getBoundingClientRect().top < vh) el.classList.add('visible')
+        document.documentElement.classList.add('reveal-on')
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting || e.boundingClientRect.top < 0) {
+                e.target.classList.add('visible')
+                io.unobserve(e.target)
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px' },
+        )
+        els.filter((el) => !el.classList.contains('visible')).forEach((el) => io.observe(el))
+      }
+    </script>
+  </body>
+</html>

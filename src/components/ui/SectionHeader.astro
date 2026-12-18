@@ -1,0 +1,26 @@
+---
+import Eyebrow from './Eyebrow.astro'
+
+interface Props {
+  eyebrow?: string
+  title: string
+  subtitle?: string
+  align?: 'center' | 'left'
+  id?: string
+  class?: string
+}
+
+const { eyebrow, title, subtitle, align = 'center', id, class: className = '' } = Astro.props
+---
+
+<header class:list={['reveal', align === 'center' ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl', className]}>
+  {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+  <h2
+    id={id}
+    class="mt-5 text-[clamp(1.9rem,3.6vw,2.75rem)] leading-[1.12] font-medium tracking-[-0.015em] text-foreground"
+  >
+    {title}
+  </h2>
+  {subtitle && <p class="mt-4 text-base text-foreground md:text-lg">{subtitle}</p>}
+  <slot />
+</header>

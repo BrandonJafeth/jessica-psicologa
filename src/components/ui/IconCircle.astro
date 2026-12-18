@@ -1,0 +1,23 @@
+---
+import Icon, { type IconName } from './Icon.astro'
+
+const tones = ['bg-lavender', 'bg-mint', 'bg-yellow', 'bg-pink'] as const
+
+interface Props {
+  name: IconName
+  /** Índice para rotar el pastel de fondo (lavender, mint, yellow, pink) */
+  tone?: number
+  class?: string
+}
+const { name, tone = 0, class: className = '' } = Astro.props
+---
+
+<span
+  class:list={[
+    'inline-flex size-12 shrink-0 items-center justify-center rounded-full text-primary-strong',
+    tones[tone % tones.length],
+    className,
+  ]}
+>
+  <Icon name={name} class="size-[1.375rem]" />
+</span>
