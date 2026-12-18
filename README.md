@@ -57,6 +57,22 @@ Si la clienta todavía lo controla, redirigirlo con 301 ruta por ruta (regla de 
 /agendar                            https://jessicaramirezpsicologa.com/                                     301
 ```
 
+## SEO y búsquedas con IA al publicar
+
+Auditoría completa y plan priorizado: [docs/seo/FULL-AUDIT-REPORT.md](docs/seo/FULL-AUDIT-REPORT.md) · [docs/seo/ACTION-PLAN.md](docs/seo/ACTION-PLAN.md).
+
+Lo mínimo el día del lanzamiento:
+
+1. **Cloudflare → AI Crawl Control / Bots:** permitir los bots de búsqueda IA (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, Google-Extended, Applebot). Cloudflare los bloquea por defecto en dominios nuevos.
+2. **Cloudflare → Manage robots.txt:** desactivado, para que se sirva `public/robots.txt`.
+3. **Cloudflare → Crawler Hints:** activado (IndexNow a Bing).
+4. Comprobar que `/robots.txt`, `/sitemap-index.xml` y `/llms.txt` responden 200.
+5. **Google Search Console** y **Bing Webmaster Tools** (importar desde GSC): enviar `/sitemap-index.xml`. ChatGPT y Copilot buscan con el índice de Bing.
+6. Validar el JSON-LD en Rich Results Test y validator.schema.org.
+7. Perfil de Google: enlazar el sitio y alinear el nombre. Después: Bing Places, Apple Business Connect y directorios con el mismo NAP.
+
+`/llms.txt` se genera solo desde `src/data/site.ts`, `faqs.ts` y `seo.ts`: al cambiar precios, horario o teléfono ahí, se actualiza también.
+
 ## Tareas fuera del código (Brandon con la clienta)
 
 1. **Google Business Profile:** agregar el sitio en "Añadir sitio web"; categoría "Psicólogo"; servicios; descripción con
