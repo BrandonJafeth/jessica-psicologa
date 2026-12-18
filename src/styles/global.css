@@ -360,17 +360,50 @@
   margin-inline: auto;
   margin-top: 1.5rem;
   padding-block: 3rem 2.5rem;
-  view-timeline: --rama block;
-  view-timeline-inset: 0 14%;
+  --rama: color-mix(in srgb, var(--color-primary) 60%, var(--color-lavender));
 }
-.review-stem {
+.review-sprigs,
+.stem-window,
+.stem-tip {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  color: var(--rama);
+  visibility: hidden;
+}
+.is-drawn > :is(.review-sprigs, .stem-window, .stem-tip) {
+  visibility: visible;
+}
+.review-sprigs {
   width: 100%;
   height: 100%;
   overflow: visible;
-  pointer-events: none;
-  color: color-mix(in srgb, var(--color-primary) 60%, transparent);
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.stem-window {
+  width: 48px;
+  overflow: hidden;
+}
+.stem-window svg {
+  display: block;
+  width: 48px;
+}
+.is-growing :is(.stem-window, .stem-window svg, .stem-tip) {
+  will-change: transform;
+}
+/* Yema en la punta, como el remate de la rama del hero */
+.stem-tip::before {
+  content: "";
+  position: absolute;
+  inset: -3.5px auto auto -3.5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
 }
 .review-leaves {
   position: relative;
@@ -446,38 +479,40 @@
   }
 }
 
-/* Cada hoja brota desde el punto donde se une a la rama */
+/* Cada hoja brota desde el punto donde se une a la rama: primero se tiende el pecíolo, luego se abre la hoja.
+   En móvil la hoja ocupa casi todo el ancho, así que el gesto es más corto. */
 .review-leaves > li {
-  --sprout: -5deg;
+  --sprout: rotate(-2deg) scale(0.95);
   transform-origin: 0 0;
 }
 @media (min-width: 1024px) {
+  .review-leaves > li {
+    --sprout: rotate(-4deg) scale(0.9);
+  }
   .review-leaves > li:nth-child(odd) {
-    --sprout: 5deg;
+    --sprout: rotate(4deg) scale(0.9);
     transform-origin: 100% 0;
   }
 }
-.reveal-on .review-leaves > .reveal:not(.visible) {
-  transform: rotate(var(--sprout)) scale(0.88);
+.is-growing .review-leaves > li {
+  transition:
+    opacity 0.5s cubic-bezier(0.3, 0.4, 0.4, 1) 0.07s,
+    transform 0.95s cubic-bezier(0.22, 0.8, 0.3, 1) 0.07s;
 }
-
-/* La rama crece al ritmo del scroll; donde no se soporta, se ve completa */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .review-stem {
-      animation: rama-crece linear both;
-      animation-timeline: --rama;
-      animation-range: entry-crossing 0% entry-crossing 100%;
-    }
-  }
+.is-growing .review-leaves > li:not(.grown) {
+  opacity: 0;
+  transform: var(--sprout);
 }
-@keyframes rama-crece {
-  from {
-    clip-path: inset(0 -2rem 100% -2rem);
-  }
-  to {
-    clip-path: inset(0 -2rem 0 -2rem);
-  }
+.is-growing .review-sprigs path {
+  stroke-dasharray: 1 1.2;
+  transition: stroke-dashoffset 0.4s cubic-bezier(0.3, 0.3, 0.3, 1);
+}
+.is-growing .review-sprigs .leaflet {
+  transition-duration: 0.8s;
+  transition-delay: 0.2s;
+}
+.is-growing .review-sprigs g:not(.grown) path {
+  stroke-dashoffset: 1.1;
 }
 
 /* El script pone data-clamped solo si puede ofrecer "Leer más". En desktop las hojas muestran la reseña completa */

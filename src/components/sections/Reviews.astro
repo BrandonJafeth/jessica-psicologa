@@ -28,17 +28,21 @@ const headingId = `${id ?? 'resenas'}-titulo`
   <div class="container-site">
     <SectionHeader eyebrow={eyebrow} title={title} subtitle={subtitle} id={headingId} />
 
-    <!-- Rama de reseñas: la rama se dibuja según dónde queda cada hoja (script) y crece con el scroll (CSS).
+    <!-- Rama de reseñas: el script la dibuja según dónde queda cada hoja y la hace crecer con el scroll.
          Sin JS no hay rama, pero las hojas se leen igual. -->
     <div class="review-branch">
-      <svg class="review-stem" fill="none" aria-hidden="true" focusable="false">
-        <path class="stem" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
-        <path class="sprigs" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-      </svg>
+      <svg class="review-sprigs" fill="none" aria-hidden="true" focusable="false"></svg>
+      <!-- Ventana que baja mientras el tallo se queda quieto: revela el trazo solo con transform (sin repintar) -->
+      <div class="stem-window" aria-hidden="true">
+        <svg class="stem" fill="none" focusable="false">
+          <path stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+      </div>
+      <span class="stem-tip" aria-hidden="true"></span>
       <ul class="review-leaves">
         {
           list.map((review, i) => (
-            <li class="reveal">
+            <li>
               <ReviewCard review={review} index={i} />
             </li>
           ))
@@ -62,67 +66,175 @@ const headingId = `${id ?? 'resenas'}-titulo`
 </section>
 
 <script>
-  // Dibuja el tallo pasando por la base de cada hoja, con un pecíolo hacia ella y una hojita al lado contrario.
-  // Usa offsetTop/offsetLeft: no los afecta la transformación del reveal.
-  const LEAFLET = [
-    [0, 0, 7, -9, 19, -11, 30, -3],
-    [30, -3, 20, 4, 8, 5, 0, 0],
-  ]
+  /*
+   * Un solo reloj para toda la rama: la punta del tallo persigue al scroll con inercia, y cada pecíolo y su hoja
+   * brotan cuando la punta pasa por su nudo. Así un scroll brusco no da saltos ni adelanta las hojas al tallo.
+   */
+  const STEM_W = 48 // ancho de la ventana del tallo (ver .stem-window)
+  const LINE = 0.88 // altura de la pantalla a la que apunta la punta
+  const SMOOTH = 0.26 // segundos que tarda, más o menos, en alcanzar al scroll
+  const LEAFLET = 'M0 0 C7 -9 19 -11 30 -3 C20 4 8 5 0 0 Z' // misma hojita de Branch.astro
 
-  const draw = (root: HTMLElement) => {
-    const svg = root.querySelector('svg')!
+  type Point = { x: number; y: number }
+
+  const setup = (root: HTMLElement, animate: boolean) => {
     const list = root.querySelector<HTMLElement>('.review-leaves')!
     const items = [...list.children] as HTMLElement[]
-    const w = root.clientWidth
-    const h = root.clientHeight
-    const twoCols = window.matchMedia('(min-width: 1024px)').matches
-    const cx = twoCols ? w / 2 : 6
-    const bow = twoCols ? 12 : 4
+    const sprigs = root.querySelector<SVGSVGElement>('.review-sprigs')!
+    const win = root.querySelector<HTMLElement>('.stem-window')!
+    const stem = win.querySelector('svg')!
+    const tip = root.querySelector<HTMLElement>('.stem-tip')!
+    const NS = 'http://www.w3.org/2000/svg'
+    const groups = items.map(() => {
+      const g = document.createElementNS(NS, 'g')
+      for (const cls of ['petiole', 'leaflet']) {
+        const path = document.createElementNS(NS, 'path')
+        path.setAttribute('class', cls)
+        path.setAttribute('pathLength', '1')
+        g.append(path)
+      }
+      sprigs.append(g)
+      return g
+    })
 
-    let x = cx
-    let y = 0
-    let stem = `M${cx} 0`
-    let sprigs = ''
-    const to = (nx: number, ny: number) => {
-      const k = (ny - y) / 2
-      stem += ` C${x} ${y + k} ${nx} ${ny - k} ${nx} ${ny}`
-      x = nx
-      y = ny
+    let points: Point[] = [] // inicio, nudos y final del tallo
+    let nodes: number[] = [] // altura del nudo de cada hoja
+    let end = 0
+    let left = 0
+    let pos = 0
+    let speed = 0
+
+    const layout = () => {
+      const w = root.clientWidth
+      const h = root.clientHeight
+      const twoCols = window.matchMedia('(min-width: 1024px)').matches
+      const cx = twoCols ? w / 2 : 6
+      const tops = items.map((li) => li.offsetTop)
+      left = cx - STEM_W / 2
+      points = [{ x: cx, y: 0 }]
+      nodes = []
+
+      items.forEach((li, i) => {
+        const last = points[points.length - 1]
+        const toLeft = twoCols && li.offsetLeft < cx
+        const tipX = toLeft ? li.offsetLeft + li.offsetWidth - 4 : li.offsetLeft + 4
+        const tipY = list.offsetTop + li.offsetTop + 4
+        // El nudo queda un poco más arriba que la hoja; si dos hojas casi coinciden, el tallo sigue recto
+        const y = Math.max(last.y, tipY - 30)
+        const bow = twoCols ? (toLeft ? -12 : 12) : i % 2 ? 5 : -4
+        const x = y - last.y > 70 ? cx + bow : last.x
+        points.push({ x, y })
+        nodes.push(y)
+
+        const dx = tipX - x
+        const [petiole, leaflet] = groups[i].children
+        petiole.setAttribute('d', `M${x} ${y} C${x + dx * 0.15} ${y + 18} ${x + dx * 0.55} ${tipY - 14} ${tipX} ${tipY}`)
+        // Hojita al lado contrario, salvo que otra hoja nazca del mismo nudo (se encimaría con su pecíolo)
+        const shared = tops.some((t, j) => j !== i && Math.abs(t - tops[i]) < 60)
+        leaflet.setAttribute('d', twoCols && !shared ? LEAFLET : '')
+        leaflet.setAttribute('transform', `translate(${x} ${y}) ${toLeft ? '' : 'scale(-1 1) '}rotate(38)`)
+      })
+
+      const last = points[points.length - 1]
+      points.push(twoCols ? { x: cx, y: h } : { x: cx + 2, y: Math.min(h, last.y + 90) })
+      end = points[points.length - 1].y
+
+      let d = `M${points[0].x - left} 0`
+      for (let i = 1; i < points.length; i++) {
+        const [a, b] = [points[i - 1], points[i]]
+        const k = (b.y - a.y) / 2
+        d += ` C${a.x - left} ${a.y + k} ${b.x - left} ${b.y - k} ${b.x - left} ${b.y}`
+      }
+      stem.querySelector('path')!.setAttribute('d', d)
+      for (const el of [win, stem]) el.style.height = `${end}px`
+      win.style.left = `${left}px`
+      sprigs.setAttribute('viewBox', `0 0 ${w} ${h}`)
     }
 
-    const tops = items.map((li) => li.offsetTop)
-    items.forEach((li, i) => {
-      const left = twoCols && li.offsetLeft < cx
-      const side = left ? -1 : 1
-      const tipX = left ? li.offsetLeft + li.offsetWidth - 4 : li.offsetLeft + 4
-      const tipY = list.offsetTop + li.offsetTop + 4
-      // El nudo queda un poco más arriba que la hoja; si dos hojas casi coinciden, el tallo sigue recto
-      const ny = Math.max(y, tipY - 30)
-      to(ny - y > 70 ? cx + side * bow : x, ny)
-      const dx = tipX - x
-      sprigs += `M${x} ${y} C${x + dx * 0.15} ${y + 18} ${x + dx * 0.55} ${tipY - 14} ${tipX} ${tipY} `
-
-      // Si otra hoja nace del mismo nudo, la hojita se encimaría con su pecíolo
-      if (twoCols && !tops.some((t, j) => j !== i && Math.abs(t - tops[i]) < 60)) {
-        const a = (left ? 38 : 142) * (Math.PI / 180)
-        const flip = left ? 1 : -1
-        const p = (px: number, py: number) =>
-          `${(x + px * Math.cos(a) - py * flip * Math.sin(a)).toFixed(1)} ${(y + px * Math.sin(a) + py * flip * Math.cos(a)).toFixed(1)}`
-        const [s, e] = LEAFLET
-        sprigs += `M${p(s[0], s[1])} C${p(s[2], s[3])} ${p(s[4], s[5])} ${p(s[6], s[7])} C${p(e[2], e[3])} ${p(e[4], e[5])} ${p(e[6], e[7])} `
+    /** x del tallo a una altura dada (misma curva que se dibuja), para que la punta lo siga */
+    const xAt = (y: number) => {
+      const i = Math.max(1, points.findIndex((p) => p.y >= y))
+      const [a, b] = [points[i - 1], points[i]]
+      if (b.y === a.y) return b.x
+      const u = (y - a.y) / (b.y - a.y)
+      let [lo, hi] = [0, 1]
+      for (let n = 0; n < 14; n++) {
+        const t = (lo + hi) / 2
+        if (1.5 * t * (1 - t) + t * t * t < u) lo = t
+        else hi = t
       }
-    })
-    if (twoCols) to(cx, h)
-    else to(cx + 6, Math.min(h, y + 90))
+      return a.x + (b.x - a.x) * (3 * lo * lo - 2 * lo * lo * lo)
+    }
 
-    svg.setAttribute('viewBox', `0 0 ${w} ${h}`)
-    svg.querySelector('.stem')!.setAttribute('d', stem)
-    svg.querySelector('.sprigs')!.setAttribute('d', sprigs)
-  }
+    const paint = () => {
+      win.style.transform = `translate3d(0, ${pos - end}px, 0)`
+      stem.style.transform = `translate3d(0, ${end - pos}px, 0)`
+      tip.style.transform = `translate3d(${xAt(pos)}px, ${pos}px, 0)`
+      items.forEach((li, i) => {
+        if (pos < nodes[i] - 1 || li.classList.contains('grown')) return
+        li.classList.add('grown')
+        groups[i].classList.add('grown')
+      })
+    }
 
-  for (const root of document.querySelectorAll<HTMLElement>('.review-branch')) {
-    draw(root)
+    const target = () => Math.min(end, Math.max(pos, window.innerHeight * LINE - root.getBoundingClientRect().top))
+
+    layout()
+    if (!animate) pos = end
+    else {
+      // Lo que ya está en pantalla al cargar (p. ej. al llegar por un ancla) aparece crecido, sin animarse
+      const inView = window.innerHeight - root.getBoundingClientRect().top
+      pos = Math.min(end, Math.max(0, inView))
+    }
+    paint()
+    root.classList.add('is-drawn')
+
+    let raf = 0
+    let before = 0
+    const step = (now: number) => {
+      const dt = Math.min(0.034, (now - before) / 1000)
+      before = now
+      // Resorte con amortiguación crítica: arranca y frena suave, sin rebote; la rama nunca se encoge
+      const goal = target()
+      const w = 2 / SMOOTH
+      const decay = Math.exp(-w * dt)
+      const gap = pos - goal
+      const c = (speed + w * gap) * dt
+      speed = (speed - w * c) * decay
+      pos = Math.min(goal, Math.max(pos, goal + (gap + c) * decay))
+      const resting = goal - pos < 0.3 && Math.abs(speed) < 4
+      if (resting) {
+        pos = goal
+        speed = 0
+      }
+      paint()
+      raf = resting ? 0 : requestAnimationFrame(step)
+      if (pos >= end) window.removeEventListener('scroll', wake)
+    }
+    const wake = () => {
+      if (raf || target() - pos < 0.3) return
+      before = performance.now()
+      raf = requestAnimationFrame(step)
+    }
+    if (animate) {
+      // Las clases van en frames distintos: lo ya crecido no hace la transición de entrada
+      requestAnimationFrame(() => root.classList.add('is-growing'))
+      window.addEventListener('scroll', wake, { passive: true })
+    }
+
     // Cubre cambios de ancho, carga de fuentes y "Leer más"
-    if ('ResizeObserver' in window) new ResizeObserver(() => draw(root)).observe(root)
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => {
+        const done = pos >= end
+        layout()
+        const lastGrown = nodes.filter((_, i) => items[i].classList.contains('grown')).pop() ?? 0
+        pos = done ? end : Math.min(end, Math.max(pos, lastGrown))
+        paint()
+        if (animate) wake()
+      }).observe(root)
+    }
   }
+
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  for (const root of document.querySelectorAll<HTMLElement>('.review-branch')) setup(root, !calm)
 </script>
