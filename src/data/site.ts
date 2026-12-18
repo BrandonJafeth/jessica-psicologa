@@ -194,6 +194,9 @@ export const images = {
   aboutSrcset: (widths: number[]) =>
     widths.map((w) => `${cld(`${squareCrop}/c_scale,w_${w}/f_auto,q_auto`, src.jessica)} ${w}w`).join(', '),
   about: cld(`${squareCrop}/f_auto,q_auto`, src.jessica),
+  // Retrato de "Sobre mí" (solo Inicio): recorte cuadrado local
+  sobreMiSrcset: '/fotos/jessica-sobre-mi-360.webp 360w, /fotos/jessica-sobre-mi-510.webp 510w',
+  sobreMi: '/fotos/jessica-sobre-mi-510.webp',
   consultorio: (w: number) => cld(`c_fill,w_${w},h_${Math.round(w * 0.75)},g_auto/f_auto,q_auto`, src.consultorio),
   // La foto del espacio es un collage con marco turquesa: se recorta el marco exterior
   espacio: (w: number) =>
