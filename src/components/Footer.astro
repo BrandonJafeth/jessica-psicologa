@@ -23,6 +23,8 @@ const siteLinks = [
 ]
 
 const titleCls = 'font-body text-xs font-medium tracking-[0.2em] text-foreground/85 uppercase'
+// Mismo círculo blanco de las redes: el trazo fino se lee mejor que directo sobre lavanda
+const iconCls = 'inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-surface text-primary-strong'
 const linkCls =
   'inline-flex min-h-7 items-center text-foreground decoration-2 underline-offset-4 transition-colors hover:text-primary-strong hover:underline'
 ---
@@ -117,19 +119,19 @@ const linkCls =
           <h2 class={titleCls}>Contacto</h2>
           <ul class="mt-4 space-y-3">
             <li class="flex gap-3">
-              <Icon name="map-pin" class="mt-0.5 size-5 shrink-0 text-primary-strong" />
-              <span>{contact.address}</span>
+              <span class={iconCls}><Icon name="map-pin" class="size-[1.125rem]" /></span>
+              <span class="pt-[5px]">{contact.address}</span>
             </li>
             <li class="flex items-center gap-3">
-              <Icon name="phone" class="size-5 shrink-0 text-primary-strong" />
+              <span class={iconCls}><Icon name="phone" class="size-[1.125rem]" /></span>
               <a href={contact.phoneHref} class={linkCls}>{contact.phoneDisplay}</a>
             </li>
             <li class="flex items-center gap-3">
-              <WhatsAppIcon class="size-5 shrink-0 text-primary-strong" />
+              <span class={iconCls}><WhatsAppIcon class="size-[1.125rem]" /></span>
               <a href={waLink(waKey)} target="_blank" rel="noopener" class={linkCls} aria-label={`WhatsApp — ${whatsapp.ariaLabel}`}>WhatsApp</a>
             </li>
             <li class="flex gap-3">
-              <Icon name="mail" class="mt-1 size-5 shrink-0 text-primary-strong" />
+              <span class={iconCls}><Icon name="mail" class="size-[1.125rem]" /></span>
               <!-- <wbr>: en columnas angostas el correo parte justo antes de la @ -->
               <a href={contact.emailHref} class={`${linkCls} min-w-0`}><span class="min-w-0 wrap-anywhere">{emailUser}<wbr />@{emailDomain}</span></a>
             </li>
@@ -155,9 +157,9 @@ const linkCls =
 
     <!-- Aviso de emergencia (E4/E14): franja propia, bien visible -->
     <p
-      class="mt-12 flex items-center gap-3 rounded-2xl border border-pink-strong bg-pink px-4 py-3.5 text-base font-medium text-foreground sm:inline-flex sm:rounded-full sm:pr-6"
+      class="mt-12 flex items-center gap-3 rounded-2xl border border-pink-strong bg-surface px-4 py-3.5 text-base font-medium text-foreground sm:inline-flex sm:rounded-full sm:pr-6"
     >
-      <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-surface text-primary-strong" aria-hidden="true">
+      <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-pink text-primary-strong" aria-hidden="true">
         <Icon name="phone" class="size-[1.125rem]" />
       </span>
       <span>
