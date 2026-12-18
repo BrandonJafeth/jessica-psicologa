@@ -26,9 +26,9 @@ const linkCls =
   'inline-flex min-h-7 items-center text-foreground decoration-2 underline-offset-4 transition-colors hover:text-primary-strong hover:underline'
 ---
 
-<footer class="on-pastel relative isolate mt-14 bg-lavender pt-16 pb-28 text-foreground md:mt-20 md:pt-20 md:pb-24">
+<footer class="on-pastel relative isolate mt-14 bg-lavender pt-16 pb-8 text-foreground md:mt-20 md:pt-20 md:pb-10">
   <Wave class="text-lavender" variant={2} />
-  <Branch class="pointer-events-none absolute right-6 bottom-28 -z-10 hidden w-56 text-primary/30 xl:block xl:right-[max(2rem,calc((100vw-72rem)/2))]" />
+  <Branch class="pointer-events-none absolute right-6 bottom-36 -z-10 hidden w-56 text-primary/30 xl:block xl:right-[max(2rem,calc((100vw-72rem)/2))]" />
 
   <div class="container-site">
     <div class="grid gap-12 xl:grid-cols-[0.95fr_1.6fr] xl:gap-14">
@@ -69,8 +69,8 @@ const linkCls =
         </ul>
       </div>
 
-      <!-- Datos: tres columnas de alturas parecidas -->
-      <div class="grid gap-10 sm:grid-cols-2 md:grid-cols-[0.85fr_1.35fr_1fr] md:gap-8">
+      <!-- Datos: en móvil Servicios y Sitio van lado a lado; desde md, tres columnas -->
+      <div class="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[0.85fr_1.35fr_1fr] md:gap-8">
         <nav aria-labelledby="pie-servicios">
           <h2 id="pie-servicios" class={titleCls}>Servicios</h2>
           <ul class="mt-4 space-y-1.5">
@@ -86,7 +86,22 @@ const linkCls =
           </ul>
         </nav>
 
-        <div>
+        <nav aria-labelledby="pie-sitio" class="md:hidden">
+          <h2 id="pie-sitio" class={titleCls}>Sitio</h2>
+          <ul class="mt-4 space-y-1.5">
+            {
+              siteLinks.map((l) => (
+                <li>
+                  <a href={l.href} class={linkCls}>
+                    {l.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+
+        <div class="col-span-2 sm:col-span-1">
           <h2 class={titleCls}>Contacto</h2>
           <ul class="mt-4 space-y-3">
             <li class="flex gap-3">
@@ -104,14 +119,15 @@ const linkCls =
           </ul>
         </div>
 
-        <div>
+        <div class="col-span-2 sm:col-span-1">
           <h2 class={titleCls}>Horario</h2>
-          <dl class="mt-4 space-y-2.5 tabular-nums">
+          <!-- Filas día/hora: en una línea cuando cabe, apiladas en columnas angostas -->
+          <dl class="mt-4 tabular-nums">
             {
               hours.lines.map((h) => (
-                <div>
+                <div class="grid border-b border-foreground/10 py-2 first:pt-0 last:border-b-0 min-[360px]:flex min-[360px]:flex-wrap min-[360px]:items-baseline min-[360px]:justify-between min-[360px]:gap-x-2 md:grid">
                   <dt class="text-sm font-medium text-foreground/85">{h.days}</dt>
-                  <dd class="whitespace-nowrap first-letter:uppercase">{h.time}</dd>
+                  <dd class="text-[0.9375rem] whitespace-nowrap first-letter:uppercase sm:text-base">{h.time}</dd>
                 </div>
               ))
             }
@@ -134,10 +150,10 @@ const linkCls =
     </p>
 
     <div
-      class="mt-10 grid gap-5 border-t border-foreground/15 pt-6 text-sm xl:grid-cols-[auto_1fr_auto] xl:items-center xl:gap-8"
+      class="mt-10 grid gap-3 border-t border-foreground/15 pt-6 pr-20 text-sm md:gap-5 xl:grid-cols-[auto_1fr_auto] xl:items-center xl:gap-8 min-[1400px]:pr-0"
     >
       <p>© {year} {professional.personName} · Código profesional {professional.code}</p>
-      <nav aria-label="Enlaces del sitio" class="xl:justify-self-center">
+      <nav aria-label="Enlaces del sitio" class="hidden md:block xl:justify-self-center">
         <ul class="flex flex-wrap gap-x-5 gap-y-1">
           {
             siteLinks.map((l) => (

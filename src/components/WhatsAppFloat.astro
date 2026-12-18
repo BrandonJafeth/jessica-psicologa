@@ -1,6 +1,10 @@
 ---
-/** Botón flotante (E5): el ÚNICO elemento verde del sitio. Texto/ícono #383343 sobre #25D366 (6.1:1). */
+/**
+ * Acciones flotantes (E5): WhatsApp arriba (el ÚNICO elemento verde del sitio, #383343 sobre #25D366 = 6.1:1)
+ * y "Volver arriba" debajo. Sin JS ambos quedan visibles y "Volver arriba" funciona como ancla a #contenido.
+ */
 import { waLink, whatsapp, type WaKey } from '@/data/site'
+import Icon from './ui/Icon.astro'
 import WhatsAppIcon from './ui/WhatsAppIcon.astro'
 
 interface Props {
@@ -9,32 +13,66 @@ interface Props {
 const { waKey } = Astro.props
 ---
 
-<a
-  href={waLink(waKey)}
-  target="_blank"
-  rel="noopener"
-  aria-label={whatsapp.ariaLabel}
-  class="wa-float group fixed right-5 z-40 inline-flex h-14 min-w-14 items-center justify-center rounded-full bg-whatsapp px-3.5 text-foreground shadow-float ring-4 ring-background/80 bottom-[calc(1.25rem+env(safe-area-inset-bottom))]"
-  data-wa-float
+<aside
+  aria-label="Accesos rápidos"
+  class="float-stack pointer-events-none fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 flex flex-col items-end sm:right-5 sm:bottom-[calc(1.25rem+env(safe-area-inset-bottom))] lg:right-8 lg:bottom-8"
 >
-  <WhatsAppIcon class="size-7 shrink-0" />
-  <span
-    class="hidden max-w-0 overflow-hidden font-bold whitespace-nowrap transition-[max-width,margin] duration-300 md:inline-block md:group-hover:ml-2 md:group-hover:max-w-56 md:group-focus-visible:ml-2 md:group-focus-visible:max-w-56"
-    aria-hidden="true"
+  <a
+    href={waLink(waKey)}
+    target="_blank"
+    rel="noopener"
+    aria-label={whatsapp.ariaLabel}
+    class="wa-float group pointer-events-auto inline-flex h-14 min-w-14 items-center justify-center rounded-full bg-whatsapp px-3.5 text-foreground shadow-float ring-4 ring-background/80"
+    data-wa-float
   >
-    Escribir por WhatsApp
-  </span>
-</a>
+    <WhatsAppIcon class="size-7 shrink-0" />
+    <span
+      class="hidden max-w-0 overflow-hidden font-bold whitespace-nowrap transition-[max-width,margin] duration-300 md:inline-block md:group-hover:ml-2 md:group-hover:max-w-56 md:group-focus-visible:ml-2 md:group-focus-visible:max-w-56"
+      aria-hidden="true"
+    >
+      Escribir por WhatsApp
+    </span>
+  </a>
+
+  <div class="to-top-wrap w-14" data-to-top-wrap>
+    <div class="flex min-h-0 justify-center pt-3">
+      <a
+        href="#contenido"
+        aria-label="Volver arriba"
+        class="to-top group pointer-events-auto inline-flex size-11 items-center justify-center rounded-full border border-primary/25 bg-surface text-primary-strong shadow-card ring-4 ring-background/80 transition-colors hover:border-primary/50 hover:bg-lavender"
+        data-to-top
+      >
+        <Icon name="arrow-up" class="size-5 transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-0.5" strokeWidth={1.75} />
+      </a>
+    </div>
+  </div>
+</aside>
 
 <script>
-  // Aparece después de ~300px de scroll para no duplicar el CTA del hero
-  const btn = document.querySelector<HTMLElement>('[data-wa-float]')
-  const trigger = document.getElementById('wa-trigger')
-  if (btn && trigger && 'IntersectionObserver' in window) {
+  const wa = document.querySelector<HTMLElement>('[data-wa-float]')
+  const topWrap = document.querySelector<HTMLElement>('[data-to-top-wrap]')
+  const topBtn = document.querySelector<HTMLAnchorElement>('[data-to-top]')
+
+  // Muestra un elemento cuando su centinela ya quedó arriba del viewport
+  const showAfter = (el: HTMLElement | null, triggerId: string) => {
+    const trigger = document.getElementById(triggerId)
+    if (!el) return
+    if (!trigger || !('IntersectionObserver' in window)) {
+      el.classList.add('is-visible')
+      return
+    }
     new IntersectionObserver(([entry]) => {
-      btn.classList.toggle('is-visible', !entry.isIntersecting && entry.boundingClientRect.top < 0)
+      el.classList.toggle('is-visible', !entry.isIntersecting && entry.boundingClientRect.top < 0)
     }).observe(trigger)
-  } else if (btn) {
-    btn.classList.add('is-visible')
   }
+  showAfter(wa, 'wa-trigger') // ~300px: no duplica el CTA del hero
+  showAfter(topWrap, 'top-trigger') // ~1,5 pantallas
+
+  // Sube sin dejar #contenido en la URL y devuelve el foco al inicio (logo del encabezado)
+  topBtn?.addEventListener('click', (e) => {
+    e.preventDefault()
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
+    document.querySelector<HTMLElement>('header a[href="/"]')?.focus({ preventScroll: true })
+  })
 </script>

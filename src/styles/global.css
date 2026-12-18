@@ -65,6 +65,18 @@
     }
   }
 
+  /* Monitores grandes: todo escala en rem (texto, espacios y ancho del contenedor) para que no se vea diminuto */
+  @media (min-width: 1800px) {
+    html {
+      font-size: 106.25%;
+    }
+  }
+  @media (min-width: 2300px) {
+    html {
+      font-size: 118.75%;
+    }
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
@@ -347,6 +359,34 @@
     opacity 0.3s ease,
     transform 0.3s ease,
     visibility 0s linear 0.3s;
+}
+
+/* "Volver arriba": la fila colapsa a 0 cuando está oculto, así WhatsApp baja y sube con suavidad */
+.to-top-wrap {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.3s ease,
+    visibility 0s linear 0s;
+}
+.to-top-wrap .to-top {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.js .to-top-wrap:not(.is-visible) {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.2s ease,
+    visibility 0s linear 0.45s;
+}
+.js .to-top-wrap:not(.is-visible) .to-top {
+  transform: scale(0.85);
 }
 
 /* Menú móvil: entrada suave donde se soporta @starting-style */

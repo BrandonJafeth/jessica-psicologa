@@ -8,7 +8,8 @@ const { current } = Astro.props
 <nav aria-label="Ruta de navegación" class="text-sm">
   <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-muted">
     <li>
-      <a href="/" class="link inline-flex min-h-6 items-center">Inicio</a>
+      <!-- primary-strong: en móviles angostos la ruta puede quedar sobre el blob rosado (primary ahí da 4.2:1) -->
+      <a href="/" class="link inline-flex min-h-6 items-center text-primary-strong">Inicio</a>
     </li>
     <li aria-hidden="true" class="text-muted">›</li>
     <li aria-current="page" class="font-medium text-foreground">{current}</li>

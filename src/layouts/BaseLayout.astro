@@ -109,7 +109,10 @@ const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site)
     </a>
 
     <!-- Centinela del botón flotante: aparece cuando esto sale de pantalla (~300px) -->
-    <div id="wa-trigger" class="pointer-events-none absolute top-[300px] left-0 h-px w-px" aria-hidden="true"></div>
+    <div id="wa-trigger" class="pointer-events-none absolute top-0 left-0 h-[300px] w-px" aria-hidden="true"></div>
+    <!-- Centinela de "Volver arriba": aparece tras ~1,5 pantallas de scroll.
+         Ambos centinelas son franjas desde top 0: un salto brusco (ancla, tecla Fin) igual cruza el umbral del observer -->
+    <div id="top-trigger" class="pointer-events-none absolute top-0 left-0 h-[150svh] w-px" aria-hidden="true"></div>
 
     <Navbar waKey={waKey} />
 
