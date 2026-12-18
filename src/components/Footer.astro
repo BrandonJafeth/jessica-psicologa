@@ -1,5 +1,5 @@
 ---
-import { contact, credit, hours, images, professional, services, site, social, waLink, whatsapp, type WaKey } from '@/data/site'
+import { contact, credit, google, hours, images, professional, services, site, social, waLink, whatsapp, type WaKey } from '@/data/site'
 import Branch from './ui/Branch.astro'
 import Icon from './ui/Icon.astro'
 import SocialIcon from './ui/SocialIcon.astro'
@@ -23,8 +23,11 @@ const siteLinks = [
 ]
 
 const titleCls = 'font-body text-xs font-medium tracking-[0.2em] text-foreground/85 uppercase'
-// Mismo círculo blanco de las redes: el trazo fino se lee mejor que directo sobre lavanda
-const iconCls = 'inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-surface text-primary-strong'
+// Contacto: toda la fila es enlace (círculo + texto), porque el círculo se ve igual que los botones de redes
+const rowCls = 'group flex w-fit max-w-full gap-3 text-foreground transition-colors hover:text-primary-strong'
+const rowIconCls =
+  'inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-surface text-primary-strong shadow-[0_1px_2px_rgba(56,51,67,.06)] transition-colors group-hover:bg-background'
+const rowTextCls = 'min-w-0 pt-[5px] decoration-2 underline-offset-4 wrap-anywhere group-hover:underline'
 const linkCls =
   'inline-flex min-h-7 items-center text-foreground decoration-2 underline-offset-4 transition-colors hover:text-primary-strong hover:underline'
 ---
@@ -117,23 +120,37 @@ const linkCls =
 
         <div class="col-span-2 sm:col-span-1">
           <h2 class={titleCls}>Contacto</h2>
-          <ul class="mt-4 space-y-3">
-            <li class="flex gap-3">
-              <span class={iconCls}><Icon name="map-pin" class="size-[1.125rem]" /></span>
-              <span class="pt-[5px]">{contact.address}</span>
+          <ul class="mt-3 space-y-3">
+            <li>
+              <a
+                href={google.directionsUrl}
+                target="_blank"
+                rel="noopener"
+                class={rowCls}
+                aria-label={`${contact.address} — cómo llegar en Google Maps (se abre en una pestaña nueva)`}
+              >
+                <span class={rowIconCls}><Icon name="map-pin" class="size-[1.125rem]" /></span>
+                <span class={rowTextCls}>{contact.address}</span>
+              </a>
             </li>
-            <li class="flex items-center gap-3">
-              <span class={iconCls}><Icon name="phone" class="size-[1.125rem]" /></span>
-              <a href={contact.phoneHref} class={linkCls}>{contact.phoneDisplay}</a>
+            <li>
+              <a href={contact.phoneHref} class={rowCls}>
+                <span class={rowIconCls}><Icon name="phone" class="size-[1.125rem]" /></span>
+                <span class={rowTextCls}>{contact.phoneDisplay}</span>
+              </a>
             </li>
-            <li class="flex items-center gap-3">
-              <span class={iconCls}><WhatsAppIcon class="size-[1.125rem]" /></span>
-              <a href={waLink(waKey)} target="_blank" rel="noopener" class={linkCls} aria-label={`WhatsApp — ${whatsapp.ariaLabel}`}>WhatsApp</a>
+            <li>
+              <a href={waLink(waKey)} target="_blank" rel="noopener" class={rowCls} aria-label={`WhatsApp — ${whatsapp.ariaLabel}`}>
+                <span class={rowIconCls}><WhatsAppIcon class="size-[1.125rem]" /></span>
+                <span class={rowTextCls}>WhatsApp</span>
+              </a>
             </li>
-            <li class="flex gap-3">
-              <span class={iconCls}><Icon name="mail" class="size-[1.125rem]" /></span>
-              <!-- <wbr>: en columnas angostas el correo parte justo antes de la @ -->
-              <a href={contact.emailHref} class={`${linkCls} min-w-0`}><span class="min-w-0 wrap-anywhere">{emailUser}<wbr />@{emailDomain}</span></a>
+            <li>
+              <a href={contact.emailHref} class={rowCls}>
+                <span class={rowIconCls}><Icon name="mail" class="size-[1.125rem]" /></span>
+                <!-- <wbr>: en columnas angostas el correo parte justo antes de la @ -->
+                <span class={rowTextCls}>{emailUser}<wbr />@{emailDomain}</span>
+              </a>
             </li>
           </ul>
         </div>
