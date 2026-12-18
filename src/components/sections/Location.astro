@@ -98,12 +98,12 @@ import WhatsAppIcon from '../ui/WhatsAppIcon.astro'
       <figure class="reveal" style="--d:.1s">
         <div class="relative overflow-hidden rounded-[2rem] bg-surface shadow-card" data-map>
           <img
-            src={images.fachada(800)}
-            srcset={`${images.fachada(480)} 480w, ${images.fachada(750)} 750w`}
+            src={images.fachada.src}
+            srcset={images.fachada.srcset}
             sizes="(min-width: 1024px) 34rem, 90vw"
             alt={alts.fachada}
-            width="750"
-            height="563"
+            width="1100"
+            height="825"
             loading="lazy"
             decoding="async"
             class="aspect-[4/3] w-full object-cover"
@@ -127,23 +127,23 @@ import WhatsAppIcon from '../ui/WhatsAppIcon.astro'
 
     <div class="mt-6 grid gap-6 sm:grid-cols-2">
       <img
-        src={images.consultorio(640)}
-        srcset={`${images.consultorio(480)} 480w, ${images.consultorio(800)} 800w`}
-        sizes="(min-width: 640px) 45vw, 90vw"
+        src={images.consultorio.src}
+        srcset={images.consultorio.srcset}
+        sizes="(min-width: 1152px) 34rem, (min-width: 640px) 45vw, 90vw"
         alt={alts.consultorio}
-        width="800"
-        height="600"
+        width="1100"
+        height="825"
         loading="lazy"
         decoding="async"
         class="reveal aspect-[4/3] w-full rounded-[2rem] object-cover shadow-card"
       />
       <img
-        src={images.espacio(640)}
-        srcset={`${images.espacio(480)} 480w, ${images.espacio(750)} 750w`}
-        sizes="(min-width: 640px) 45vw, 90vw"
+        src={images.espacio.src}
+        srcset={images.espacio.srcset}
+        sizes="(min-width: 1152px) 34rem, (min-width: 640px) 45vw, 90vw"
         alt={alts.espacio}
-        width="750"
-        height="563"
+        width="1100"
+        height="825"
         loading="lazy"
         decoding="async"
         class="reveal aspect-[4/3] w-full rounded-[2rem] object-cover shadow-card"

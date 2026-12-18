@@ -187,6 +187,11 @@ const src = {
  */
 const squareCrop = 'c_crop,w_540,h_540,x_72,y_0'
 
+const localPhoto = (name: string) => ({
+  src: `/fotos/${name}-1100.webp`,
+  srcset: [560, 1100].map((w) => `/fotos/${name}-${w}.webp ${w}w`).join(', '),
+})
+
 export const images = {
   // Retrato del hero: recortes 4:5 locales (public/fotos), sacados del retrato con blazer rojo
   heroSrcset: (widths: number[]) => widths.map((w) => `/fotos/jessica-hero-${w}.webp ${w}w`).join(', '),
@@ -197,11 +202,10 @@ export const images = {
   // Retrato de "Sobre mí" (solo Inicio): recorte cuadrado local de la foto real en el consultorio
   sobreMiSrcset: [360, 540, 800].map((w) => `/fotos/jessica-sobre-mi-${w}.webp ${w}w`).join(', '),
   sobreMi: '/fotos/jessica-sobre-mi-540.webp',
-  consultorio: (w: number) => cld(`c_fill,w_${w},h_${Math.round(w * 0.75)},g_auto/f_auto,q_auto`, src.consultorio),
-  // La foto del espacio es un collage con marco turquesa: se recorta el marco exterior
-  espacio: (w: number) =>
-    cld(`c_crop,x_21,y_18,w_723,h_512/c_fill,w_${w},h_${Math.round(w * 0.75)}/f_auto,q_auto`, src.espacio),
-  fachada: (w: number) => cld(`c_fill,w_${w},h_${Math.round(w * 0.75)},g_auto/f_auto,q_auto`, src.fachada),
+  // Consultorio: versiones 4:3 locales, ampliadas y limpiadas a partir de los originales de Cloudinary (que son pequeños)
+  consultorio: localPhoto('consultorio-sala'),
+  espacio: localPhoto('consultorio-espacio'),
+  fachada: localPhoto('consultorio-fachada'),
   logoHeader: cld('e_trim/c_scale,h_96/f_auto,q_auto', src.imagotipo),
   isotipoHeader: cld('e_trim/c_scale,h_80/f_auto,q_auto', src.isotipo),
   favicon: cld('e_trim/c_pad,w_64,h_64/f_png', src.isotipo),
