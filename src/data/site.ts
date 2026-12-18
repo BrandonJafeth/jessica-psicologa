@@ -82,6 +82,16 @@ export const session = {
 export const insurers = ['ASSA', 'Pan-American Life'] as const
 
 /**
+ * Logos de las aseguradoras (public/seguros), tomados del sitio anterior de la clienta. Son solo la silueta (canal alfa) y se tiñen con CSS en el tono de la
+ * paleta, para que no compitan con el diseño. Alto distinto por peso óptico: ASSA es una masa sólida, Pan-American es fino.
+ * TODO: confirmar con la clienta si es proveedora afiliada (convenio directo) o por reembolso, y que puede usar los logos.
+ */
+export const insurerLogos = [
+  { name: 'ASSA Compañía de Seguros', src: '/seguros/assa.webp', ratio: '427 / 108', heightClass: 'h-6 sm:h-7' },
+  { name: 'Pan-American Life Insurance de Costa Rica', src: '/seguros/pan-american-life.webp', ratio: '421 / 108', heightClass: 'h-[1.875rem] sm:h-9' },
+] as const
+
+/**
  * Perfil de Google de Jessica (32 reseñas): es un "negocio de área de servicio" (dirección oculta, sin pin ni
  * "Cómo llegar"). Por eso las reseñas enlazan a su perfil y las indicaciones van a las coordenadas del consultorio.
  * Consultorio: edificio de Tree Armonioso San José (Plus Code WWHJ+3R7, González Lahmann), pin que dio Brandon el 17/12/2026.

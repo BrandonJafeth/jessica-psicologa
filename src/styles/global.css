@@ -443,3 +443,9 @@
     border-radius: 11rem 2.25rem 11rem 2.25rem;
   }
 }
+
+/* Logos de aseguradoras: la imagen es solo la máscara; el color sale del fondo (un tono de la paleta) */
+.insurer-logo {
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+}

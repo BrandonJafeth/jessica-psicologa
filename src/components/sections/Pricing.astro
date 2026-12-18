@@ -1,5 +1,5 @@
 ---
-import { prices, session } from '@/data/site'
+import { insurerLogos, prices, session } from '@/data/site'
 import Icon from '../ui/Icon.astro'
 import IconCircle from '../ui/IconCircle.astro'
 import PriceCard from '../ui/PriceCard.astro'
@@ -37,9 +37,26 @@ import WaButton from '../ui/WaButton.astro'
       )
     }
 
-    <div class="reveal mx-auto mt-5 flex max-w-4xl items-start gap-3 rounded-2xl bg-yellow/60 px-5 py-4 text-base text-foreground">
-      <Icon name="shield-check" class="mt-0.5 size-5 shrink-0 text-primary-strong" />
-      <p>Trabajo con ASSA y Pan-American Life. Consulta la cobertura de tu plan antes de agendar.</p>
+    <!-- Seguros: el texto lleva la información (SEO, lectores de pantalla); los logos solo ayudan a reconocerlos de un
+         vistazo, por eso van aria-hidden y teñidos en un solo tono de la paleta -->
+    <div
+      class="reveal mx-auto mt-5 flex max-w-4xl flex-col gap-4 rounded-2xl bg-yellow/60 px-5 py-4 text-base text-foreground sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:py-5"
+    >
+      <div class="flex items-start gap-3">
+        <Icon name="shield-check" class="mt-0.5 size-5 shrink-0 text-primary-strong" />
+        <p>Trabajo con ASSA y Pan-American Life. Consulta la cobertura de tu plan antes de agendar.</p>
+      </div>
+      <ul class="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-3 pl-8 sm:gap-x-7 sm:pl-0" aria-hidden="true">
+        {
+          insurerLogos.map((logo) => (
+            <li
+              class:list={['insurer-logo bg-primary-strong/85', logo.heightClass]}
+              title={logo.name}
+              style={`--logo: url(${logo.src}); aspect-ratio: ${logo.ratio}`}
+            />
+          ))
+        }
+      </ul>
     </div>
 
     <div class="reveal mt-10 text-center">
