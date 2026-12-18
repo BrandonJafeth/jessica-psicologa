@@ -43,19 +43,16 @@ Cuando la clienta confirme un dato pendiente, se cambia en `site.ts` y el sitio 
 
 ### Dominio anterior (psicologajessicaramirezcr.com) — tarea manual
 
-Si la clienta todavía lo controla, redirigirlo con 301 ruta por ruta (regla de Cloudflare o `_redirects` en ese proyecto):
+Las rutas viejas ya están en `public/_redirects` (`/servicios/...` → página equivalente). Solo falta, si la clienta
+todavía controla ese dominio, ponerlo en Cloudflare y crear una **Redirect Rule** que mande todo, conservando la ruta, a
+`https://jessicaramirezpsicologa.com` con 301 (o una regla "Dynamic": `concat("https://jessicaramirezpsicologa.com", http.request.uri.path)`).
+Así `psicologajessicaramirezcr.com/servicios/terapia-de-pareja` → `/servicios/terapia-de-pareja` → `/terapia-de-pareja-san-jose`.
 
-```
-/                                   https://jessicaramirezpsicologa.com/                                     301
-/servicios/terapia-de-pareja        https://jessicaramirezpsicologa.com/terapia-de-pareja-san-jose          301
-/servicios/conflictos-familiares    https://jessicaramirezpsicologa.com/terapia-de-pareja-san-jose          301
-/servicios/trastornos-de-ansiedad   https://jessicaramirezpsicologa.com/psicologa-ansiedad-estres-san-jose  301
-/servicios/ataques-de-panico        https://jessicaramirezpsicologa.com/psicologa-ansiedad-estres-san-jose  301
-/servicios/manejo-del-estres        https://jessicaramirezpsicologa.com/psicologa-ansiedad-estres-san-jose  301
-/servicios/regulacion-emocional     https://jessicaramirezpsicologa.com/psicologa-ansiedad-estres-san-jose  301
-/servicios/*                        https://jessicaramirezpsicologa.com/#servicios                          301
-/agendar                            https://jessicaramirezpsicologa.com/                                     301
-```
+### Redirecciones verificadas (wrangler pages dev, 17/12/2026)
+
+`/ruta.html` y `/ruta/` → `/ruta` (308) · `/index.html` → `/` (308) · rutas inexistentes → 404 real con `404.html` ·
+sitemap, canonical y enlaces internos usan la misma forma sin `.html` ni barra final. El dominio `*.pages.dev`
+responde con `X-Robots-Tag: noindex` (en `_headers`) para no competir con el dominio propio.
 
 ## SEO y búsquedas con IA al publicar
 
@@ -92,8 +89,10 @@ Lo mínimo el día del lanzamiento:
 - [ ] Línea de apoyo emocional adicional al 9-1-1 (solo si la aprueba y se verifica el número vigente).
 - [ ] Aprobación de los textos de las 3 páginas de servicio (marcados con `<!-- Texto pendiente de aprobación de la clienta -->`).
 - [ ] Código del embed oficial del mapa.
-- [ ] **Coordenadas:** el pin del perfil (9.9534441, -84.1133451) queda ~5 km al noroeste de Barrio González Lahmann.
-      No se usa `geo` ni Waze hasta confirmarlo; si está mal, corregirlo en Google Business.
+- [ ] **Ubicación:** el consultorio se tomó del pin de Tree Armonioso San José (WWHJ+3R7, 9.9276749, -84.0679643).
+      Confirmar con Jessica que atiende ahí. Su perfil propio (32 reseñas) es de "área de servicio": sin dirección ni pin.
+- [ ] **Heredia:** también alquila en Heredia (¿Tree Cowork, Avenida 7, 10.0017142, -84.112853?). Faltan dirección,
+      días y horario. Con eso: página `/psicologa-heredia`, segunda ubicación en el JSON-LD y, si tiene días fijos, segundo perfil de Google.
 - [ ] Acceso al dominio anterior para las redirecciones 301.
 - [ ] **Foto de Jessica en alta resolución y sin marca de agua.** La actual mide 720×723 y trae el logo abajo a la
       izquierda; los recortes toman solo la parte superior para dejarlo fuera.

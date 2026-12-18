@@ -75,12 +75,18 @@ import WaButton from '../ui/WaButton.astro'
       </ul>
     </div>
 
-    <!-- Foto -->
-    <div class="relative order-1 mx-auto w-64 md:order-2 md:w-full md:max-w-[26rem]">
+    <!-- Foto en forma de hoja (dos esquinas opuestas muy redondeadas): eco de la rama y de las hojas del sitio.
+         Funciona con cualquier retrato vertical 4:5; el contorno desplazado repite la forma en línea fina. -->
+    <div class="relative order-1 mx-auto w-64 sm:w-72 md:order-2 md:w-full md:max-w-[26rem]">
       <Blob class="-top-6 -left-10 -z-10 size-56 bg-lavender blur-[40px] md:size-72" />
       <Blob shape={3} class="-right-8 bottom-4 -z-10 size-48 bg-pink blur-[40px] md:size-64" />
-      <span class="absolute -top-2 right-3 -z-10 size-10 rounded-full bg-yellow md:top-6 md:-right-4 md:size-14" aria-hidden="true"
+      <span class="absolute -top-3 -right-2 z-10 size-10 rounded-full bg-yellow md:-top-4 md:-right-5 md:size-14" aria-hidden="true"
       ></span>
+      <div
+        class="hero-leaf absolute inset-0 translate-x-3 translate-y-3 border-[1.5px] border-primary/45 md:translate-x-5 md:translate-y-5"
+        aria-hidden="true"
+      >
+      </div>
       <img
         src={images.hero}
         srcset={heroImage.srcset}
@@ -91,9 +97,10 @@ import WaButton from '../ui/WaButton.astro'
         loading="eager"
         fetchpriority="high"
         decoding="async"
-        class="aspect-[4/5] h-80 w-full rounded-t-[8rem] rounded-b-[2rem] object-cover object-top shadow-card md:h-auto md:rounded-t-[12rem]"
+        class="hero-leaf relative aspect-[4/5] w-full bg-lavender object-cover object-top shadow-card"
       />
-      <Branch class="absolute -bottom-6 -left-16 w-32 text-primary/40 md:-bottom-8 md:-left-24 md:w-48" />
+      <!-- Rama espejada: nace en la esquina de la foto y crece hacia afuera, sin quedar tapada. Solo donde hay espacio al lado -->
+      <Branch class="absolute bottom-16 -left-36 hidden w-40 -scale-x-100 text-primary/55 lg:block xl:-left-40 xl:w-44" />
     </div>
   </div>
 </section>

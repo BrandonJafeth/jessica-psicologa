@@ -24,3 +24,9 @@ bun.*
 pnpm-lock.yaml
 # Playwright MCP screenshots
 .playwright-mcp/
+
+# Herramientas locales (no se suben)
+.wrangler/
+.impeccable/
+*.log
+Thumbs.db

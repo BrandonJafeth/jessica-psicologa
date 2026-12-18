@@ -6,3 +6,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   X-Frame-Options: SAMEORIGIN
+
+# El dominio *.pages.dev es una copia del sitio: que Google no lo indexe (solo el dominio propio)
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex

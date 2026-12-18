@@ -433,3 +433,13 @@
     transform: none;
   }
 }
+
+/* Foto del hero en forma de hoja: esquinas sup-izq e inf-der amplias, las otras dos suaves */
+.hero-leaf {
+  border-radius: 7rem 1.75rem 7rem 1.75rem;
+}
+@media (min-width: 768px) {
+  .hero-leaf {
+    border-radius: 11rem 2.25rem 11rem 2.25rem;
+  }
+}

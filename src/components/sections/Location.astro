@@ -13,7 +13,7 @@ import WhatsAppIcon from '../ui/WhatsAppIcon.astro'
       id="contacto-titulo"
     />
 
-    <div class="mt-12 grid gap-6 md:mt-14 lg:grid-cols-[0.95fr_1.05fr]">
+    <div class="mt-12 grid grid-cols-1 gap-6 md:mt-14 lg:grid-cols-[0.95fr_1.05fr]">
       <!-- Datos de contacto -->
       <div class="reveal card flex flex-col">
         <div class="space-y-6">
@@ -68,7 +68,7 @@ import WhatsAppIcon from '../ui/WhatsAppIcon.astro'
             Escribir por WhatsApp
           </a>
           <a
-            href={google.mapsUrl}
+            href={google.directionsUrl}
             target="_blank"
             rel="noopener"
             class="btn btn-secondary"

@@ -81,18 +81,22 @@ export const session = {
 
 export const insurers = ['ASSA', 'Pan-American Life'] as const
 
+/**
+ * Perfil de Google de Jessica (32 reseñas): es un "negocio de área de servicio" (dirección oculta, sin pin ni
+ * "Cómo llegar"). Por eso las reseñas enlazan a su perfil y las indicaciones van a las coordenadas del consultorio.
+ * Consultorio: edificio de Tree Armonioso San José (Plus Code WWHJ+3R7, González Lahmann), pin que dio Brandon el 17/12/2026.
+ */
+const consultorio = { lat: 9.9276749, lng: -84.0679643 }
+
 export const google = {
   rating: '5,0',
   reviewCount: 32,
   mapsUrl: 'https://maps.google.com/?cid=15237655901878390056',
-  /**
-   * TODO: reemplazar por el src oficial de "Compartir → Insertar un mapa" del perfil de Google Maps.
-   * Mientras tanto se busca por nombre del perfil (no se usan coordenadas: ver E11).
-   */
-  mapEmbedUrl:
-    'https://www.google.com/maps?q=Psic%C3%B3loga+Jessica+Ramirez+B.,+Barrio+Gonz%C3%A1lez+Lahmann,+San+Jos%C3%A9,+Costa+Rica&output=embed',
-  /** TODO (E11): confirmar coordenadas antes de activar "geo" y el botón de Waze */
-  geo: null as { lat: number; lng: number } | null,
+  /** Indicaciones en Google Maps hasta el consultorio (el perfil de Jessica no ofrece "Cómo llegar") */
+  directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${consultorio.lat},${consultorio.lng}`,
+  /** Mapa por coordenadas. Si Jessica muestra la dirección en su perfil, cambiar por "Compartir → Insertar un mapa" */
+  mapEmbedUrl: `https://maps.google.com/maps?q=${consultorio.lat},${consultorio.lng}&z=17&hl=es&output=embed`,
+  geo: consultorio as { lat: number; lng: number } | null,
 }
 
 export const social = {

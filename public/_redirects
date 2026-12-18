@@ -1,3 +1,13 @@
 # Rutas viejas que alguien pudo enlazar en este dominio (E10)
 /agendar     /             301
 /servicios   /#servicios   301
+
+# Rutas del sitio anterior (psicologajessicaramirezcr.com). Si ese dominio se redirige a este conservando la ruta,
+# estas reglas mandan cada página vieja a su equivalente. El orden importa: gana la primera coincidencia.
+/servicios/terapia-de-pareja       /terapia-de-pareja-san-jose           301
+/servicios/conflictos-familiares   /terapia-de-pareja-san-jose           301
+/servicios/trastornos-de-ansiedad  /psicologa-ansiedad-estres-san-jose   301
+/servicios/ataques-de-panico       /psicologa-ansiedad-estres-san-jose   301
+/servicios/manejo-del-estres       /psicologa-ansiedad-estres-san-jose   301
+/servicios/regulacion-emocional    /psicologa-ansiedad-estres-san-jose   301
+/servicios/*                       /#servicios                           301

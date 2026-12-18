@@ -9,7 +9,8 @@ Hola, Jessica. El sitio ya está casi listo. Para que aparezca entre los primero
 3. **Duración de cada sesión:** ¿50 minutos, 60 minutos u otra?
 4. **Jueves:** ¿atiende el jueves en el mismo horario de lunes a viernes, de 9:00 a. m. a 6:00 p. m.?
 5. **Sesiones en línea:** ¿por cuál plataforma las hace? (Google Meet, Zoom, WhatsApp u otra.)
-6. **Ubicación en el mapa:** el pin de su perfil de Google aparece unos 5 km al noroeste de Barrio González Lahmann. ¿Me confirma si el consultorio está en la dirección "de la antigua Casa Matute 200 m este y 100 m sur"? Si me manda la ubicación por WhatsApp desde la puerta del consultorio, mejor.
+6. **Ubicación:** ¿su consultorio está en el mismo edificio que Tree Armonioso San José, en Barrio González Lahmann? Su perfil de Google hoy no muestra dirección (solo una zona de servicio), por eso no aparece "Cómo llegar". ¿Le parece si mostramos la dirección del consultorio en su perfil? Así sale en el mapa cuando alguien busca "psicóloga cerca de mí". Google puede pedirle verificarlo de nuevo con un video corto.
+6.1. **Heredia:** ¿en qué lugar atiende en Heredia? ¿Es Tree Cowork, en Avenida 7? ¿Qué días y en qué horario está ahí? ¿Los precios son los mismos que en San José? Con esto puedo crear una página "Psicóloga en Heredia" para que la encuentren también ahí.
 7. **Instagram:** ¿cuál es su cuenta profesional, @_psicologa.jessica_ramirez o @jess._ramirez07? ¿Tiene otras redes que quiera mostrar (TikTok, LinkedIn, YouTube)?
 8. **Correo:** ¿quiere publicar un correo de contacto? ¿Cuál?
 9. **Textos de las páginas de servicio:** le envío las 3 páginas (Terapia de pareja, Ansiedad y estrés, Terapia en línea) para que las revise y me diga si está de acuerdo o qué cambiaría.
