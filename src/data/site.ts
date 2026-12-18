@@ -188,15 +188,15 @@ const src = {
 const squareCrop = 'c_crop,w_540,h_540,x_72,y_0'
 
 export const images = {
-  // Retrato del hero: recortes 4:5 locales (public/fotos), sacados de la foto en el consultorio
+  // Retrato del hero: recortes 4:5 locales (public/fotos), sacados del retrato con blazer rojo
   heroSrcset: (widths: number[]) => widths.map((w) => `/fotos/jessica-hero-${w}.webp ${w}w`).join(', '),
   hero: '/fotos/jessica-hero-480.webp',
   aboutSrcset: (widths: number[]) =>
     widths.map((w) => `${cld(`${squareCrop}/c_scale,w_${w}/f_auto,q_auto`, src.jessica)} ${w}w`).join(', '),
   about: cld(`${squareCrop}/f_auto,q_auto`, src.jessica),
-  // Retrato de "Sobre mí" (solo Inicio): recorte cuadrado local
-  sobreMiSrcset: '/fotos/jessica-sobre-mi-360.webp 360w, /fotos/jessica-sobre-mi-510.webp 510w',
-  sobreMi: '/fotos/jessica-sobre-mi-510.webp',
+  // Retrato de "Sobre mí" (solo Inicio): recorte cuadrado local de la foto real en el consultorio
+  sobreMiSrcset: [360, 540, 800].map((w) => `/fotos/jessica-sobre-mi-${w}.webp ${w}w`).join(', '),
+  sobreMi: '/fotos/jessica-sobre-mi-540.webp',
   consultorio: (w: number) => cld(`c_fill,w_${w},h_${Math.round(w * 0.75)},g_auto/f_auto,q_auto`, src.consultorio),
   // La foto del espacio es un collage con marco turquesa: se recorta el marco exterior
   espacio: (w: number) =>
@@ -217,7 +217,7 @@ export const images = {
 
 /** Foto del hero (también se precarga desde BaseLayout en Inicio) */
 export const heroImage = {
-  srcset: images.heroSrcset([320, 480, 765]),
+  srcset: images.heroSrcset([320, 480]),
   sizes: '(min-width: 1040px) 26rem, (min-width: 768px) 40vw, 18rem',
 }
 
