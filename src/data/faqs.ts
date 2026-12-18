@@ -1,4 +1,4 @@
-import { contact, prices, session } from './site'
+import { contact, insuranceNote, prices, session } from './site'
 
 export interface Faq {
   question: string
@@ -9,7 +9,7 @@ export interface Faq {
   waLinkText?: string
 }
 
-/* Inicio (/) — la 3 solo existe si hay duración de sesión */
+/* Inicio (/) */
 export const homeFaqs: Faq[] = [
   {
     question: '¿Necesito saber exactamente qué me pasa para ir a terapia?',
@@ -18,16 +18,13 @@ export const homeFaqs: Faq[] = [
   },
   {
     question: '¿La terapia es presencial o en línea?',
-    answer: 'Ofrezco atención presencial en mi consultorio en San José y en línea, según disponibilidad.',
+    answer:
+      'Ofrezco atención presencial en mi consultorio en San José y en línea, según disponibilidad. Para terapia de pareja recomiendo la modalidad presencial.',
   },
-  ...(session.duracionSesion != null
-    ? [
-        {
-          question: '¿Cuánto dura una sesión?',
-          answer: `Cada sesión dura ${session.duracionSesion} minutos.`,
-        },
-      ]
-    : []),
+  {
+    question: '¿Cuánto dura una sesión?',
+    answer: `La sesión individual dura ${session.duracion.individual} minutos y la de pareja, ${session.duracion.pareja} minutos.`,
+  },
   {
     // Redactada como se busca: "cuánto cuesta un psicólogo en Costa Rica" (va también al JSON-LD FAQPage y a llms.txt)
     question: '¿Cuánto cuesta una consulta con psicóloga en Costa Rica?',
@@ -36,7 +33,7 @@ export const homeFaqs: Faq[] = [
   },
   {
     question: '¿Aceptan seguros médicos?',
-    answer: 'Sí, trabajo con ASSA y Pan-American Life. Consulta la cobertura de tu plan antes de agendar.',
+    answer: `Trabajo por reembolso. ${insuranceNote}`,
     open: true,
   },
   {
@@ -50,6 +47,11 @@ export const homeFaqs: Faq[] = [
       'Sí. La terapia de pareja ofrece un espacio profesional y neutral para trabajar aspectos de la relación, la comunicación y los conflictos recurrentes.',
   },
   {
+    question: '¿Tienes política de cancelación?',
+    answer:
+      'Sí. Te la explico en la primera sesión, cuando leemos el consentimiento informado, y luego te la envío por correo.',
+  },
+  {
     question: '¿Cómo puedo agendar?',
     answer: `Escríbeme directamente por WhatsApp al ${contact.phoneDisplay} para consultar disponibilidad y coordinar tu primera sesión.`,
     waLinkText: `WhatsApp al ${contact.phoneDisplay}`,
@@ -58,9 +60,13 @@ export const homeFaqs: Faq[] = [
 
 export const parejaFaqs: Faq[] = [
   {
+    question: '¿Cuánto dura una sesión de pareja?',
+    answer: `La sesión de pareja dura ${session.duracion.pareja} minutos.`,
+  },
+  {
     question: '¿Tenemos que asistir los dos a todas las sesiones?',
     answer:
-      'Lo habitual es que asistan ambos. Según el proceso, algunas sesiones pueden ser individuales; lo conversamos al definir la ruta de trabajo.',
+      'Lo habitual es que asistan ambos. Si en el proceso hace falta alguna sesión individual, se los indico.',
   },
   {
     question: '¿Y si mi pareja no quiere ir a terapia?',
@@ -69,7 +75,8 @@ export const parejaFaqs: Faq[] = [
   },
   {
     question: '¿La terapia de pareja se puede hacer en línea?',
-    answer: 'Sí. Ofrezco sesiones de pareja en línea por videollamada, según disponibilidad.',
+    answer:
+      'No es lo más recomendable. Para terapia de pareja recomiendo las sesiones presenciales, en mi consultorio en Barrio González Lahmann, San José.',
   },
 ]
 
@@ -97,11 +104,20 @@ export const enLineaFaqs: Faq[] = [
       'Usamos el mismo enfoque y las mismas herramientas. Lo importante es contar con un espacio privado y una buena conexión.',
   },
   {
+    question: '¿Cuánto dura una sesión en línea?',
+    answer: `La sesión individual dura ${session.duracion.individual} minutos.`,
+  },
+  {
+    question: '¿En qué idioma son las sesiones?',
+    answer: 'Atiendo solo en español.',
+  },
+  {
     question: '¿Atiendes a personas fuera de San José?',
     answer: 'Sí. En línea atiendo a personas de todo Costa Rica.',
   },
   {
     question: '¿Puedo hacer terapia de pareja en línea?',
-    answer: 'Sí. Ofrezco sesiones de pareja en línea por videollamada, según disponibilidad.',
+    answer:
+      'No es lo más recomendable. Para terapia de pareja recomiendo las sesiones presenciales, en mi consultorio en San José. La terapia individual sí puede ser en línea.',
   },
 ]

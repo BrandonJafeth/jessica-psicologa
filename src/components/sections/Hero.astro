@@ -8,23 +8,62 @@ import Icon from '../ui/Icon.astro'
 import Stars from '../ui/Stars.astro'
 import WaButton from '../ui/WaButton.astro'
 
+// Bordes curvos de la foto, en una caja de 100 × 100
+const curveLeft = 'M25 0 C 17 15 7 29 9 48 C 11 68 12 82 0 100'
+const curveBottom = 'M0 97 C 14 89 28 87 45 92 C 63 97.5 82 99 100 87'
 ---
 
-<section class="relative isolate overflow-hidden bg-background pt-28 pb-16 md:pt-36 md:pb-24" aria-labelledby="hero-title">
-  <!-- Formas orgánicas nítidas en las esquinas -->
-  <Blob class="-top-40 -left-48 -z-10 size-[30rem] bg-lavender/80 md:-top-32 md:-left-40" />
-  <Blob shape={2} class="-right-40 -bottom-48 -z-10 size-[26rem] bg-mint/80" />
+<section
+  class="hero relative isolate overflow-hidden bg-background pb-20 lg:flex lg:items-center lg:pt-24 lg:pb-24"
+  aria-labelledby="hero-title"
+>
+  <Blob class="-top-32 -left-40 -z-20 hidden size-[30rem] bg-lavender/80 lg:block" />
 
-  <div class="container-site grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr] md:gap-14">
-    <!-- Texto -->
-    <div class="order-2 md:order-1">
+  <!-- Foto a sangre: llega a los bordes de la pantalla y pasa por detrás del menú. El borde que da al texto es una
+       curva orgánica (la de las ondas del sitio); la franja lavanda y la línea fina repiten esa misma curva.
+       Desktop: mitad derecha, curva a la izquierda. Móvil/tablet: arriba, curva abajo. -->
+  <div class="hero-photo">
+    <svg class="hero-echo lg:hidden" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="text-lavender" fill="currentColor" d={`${curveBottom} V0 H0 Z`} transform="translate(0 4.5)"></path>
+      <path class="text-primary/45" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" d={curveBottom} transform="translate(0 7.5)"></path>
+    </svg>
+    <svg class="hero-echo hidden lg:block" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="text-lavender" fill="currentColor" d={`${curveLeft} H110 V0 Z`} transform="translate(-4 0)"></path>
+      <path class="text-primary/45" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" d={curveLeft} transform="translate(-6.5 0)"></path>
+    </svg>
+    <svg class="absolute size-0" aria-hidden="true" focusable="false">
+      <clipPath id="hero-curva-abajo" clipPathUnits="objectBoundingBox">
+        <path d={`${curveBottom} V0 H0 Z`} transform="scale(.01)"></path>
+      </clipPath>
+      <clipPath id="hero-curva-izquierda" clipPathUnits="objectBoundingBox">
+        <path d={`${curveLeft} H100 V0 Z`} transform="scale(.01)"></path>
+      </clipPath>
+    </svg>
+    <img
+      src={images.hero}
+      srcset={heroImage.srcset}
+      sizes={heroImage.sizes}
+      alt={alts.jessica}
+      width="864"
+      height="1152"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      class="hero-img"
+    />
+    <span class="hero-dot bg-yellow" aria-hidden="true"></span>
+    <Branch class="absolute bottom-[31%] -left-24 hidden w-44 -scale-x-100 text-primary/55 xl:block" />
+  </div>
+
+  <div class="container-site">
+    <div class="pt-8 sm:pt-10 lg:w-[calc(50%+1rem)] lg:pt-0">
       <Eyebrow class="hero-in">Psicóloga clínica · Código {professional.code}</Eyebrow>
 
       <h1
         id="hero-title"
         class="mt-6 text-[clamp(2.4rem,5.2vw,4rem)] leading-[1.05] font-semibold tracking-[-0.02em] text-foreground"
       >
-        <span class="block">Jessica Ramírez —</span>
+        <span class="block lg:whitespace-nowrap">Jessica Ramírez —</span>
         <span class="block text-primary">
           Psicóloga en <span class="relative isolate inline-block whitespace-nowrap"
             >San José<Brushstroke class="inset-x-[-0.15em] bottom-[0.02em] h-[0.32em] w-[calc(100%+0.3em)]" /></span
@@ -32,7 +71,7 @@ import WaButton from '../ui/WaButton.astro'
         </span>
       </h1>
 
-      <p class="hero-in mt-5 text-lg font-medium text-foreground/80 md:text-xl" style="--d:.1s">
+      <p class="hero-in mt-5 text-lg font-medium text-foreground/80 md:text-xl lg:max-w-[30rem]" style="--d:.1s">
         Psicóloga clínica para adultos y parejas · Terapia presencial en San José y en línea
       </p>
 
@@ -73,34 +112,6 @@ import WaButton from '../ui/WaButton.astro'
           Presencial y en línea
         </li>
       </ul>
-    </div>
-
-    <!-- Foto en forma de hoja (dos esquinas opuestas muy redondeadas): eco de la rama y de las hojas del sitio.
-         Funciona con cualquier retrato vertical 4:5; el contorno desplazado repite la forma en línea fina. -->
-    <div class="relative order-1 mx-auto w-64 sm:w-72 md:order-2 md:w-full md:max-w-[26rem]">
-      <Blob class="-top-6 -left-10 -z-10 size-56 bg-lavender blur-[40px] md:size-72" />
-      <Blob shape={3} class="-right-8 bottom-4 -z-10 size-48 bg-pink blur-[40px] md:size-64" />
-      <span class="absolute -top-3 -right-2 z-10 size-10 rounded-full bg-yellow md:-top-4 md:-right-5 md:size-14" aria-hidden="true"
-      ></span>
-      <div
-        class="hero-leaf absolute inset-0 translate-x-3 translate-y-3 border-[1.5px] border-primary/45 md:translate-x-5 md:translate-y-5"
-        aria-hidden="true"
-      >
-      </div>
-      <img
-        src={images.hero}
-        srcset={heroImage.srcset}
-        sizes={heroImage.sizes}
-        alt={alts.jessica}
-        width="432"
-        height="540"
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-        class="hero-leaf relative aspect-[4/5] w-full bg-lavender object-cover object-top shadow-card"
-      />
-      <!-- Rama espejada: nace en la esquina de la foto y crece hacia afuera, sin quedar tapada. Solo donde hay espacio al lado -->
-      <Branch class="absolute bottom-16 -left-36 hidden w-40 -scale-x-100 text-primary/55 lg:block xl:-left-40 xl:w-44" />
     </div>
   </div>
 </section>

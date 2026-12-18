@@ -4,12 +4,14 @@ import Branch from './Branch.astro'
 interface Props {
   title: string
   price: string
+  /** Línea bajo el precio, p. ej. la duración */
+  note?: string
   featured?: boolean
   class?: string
   headingLevel?: 'h3' | 'h2'
 }
 
-const { title, price, featured = false, class: className = '', headingLevel = 'h3' } = Astro.props
+const { title, price, note, featured = false, class: className = '', headingLevel = 'h3' } = Astro.props
 const Heading = headingLevel
 ---
 
@@ -38,5 +40,6 @@ const Heading = headingLevel
     >
     <span class="text-base text-foreground">por sesión</span>
   </p>
+  {note && <p class="relative mt-2 text-base text-foreground">{note}</p>}
   <slot />
 </div>

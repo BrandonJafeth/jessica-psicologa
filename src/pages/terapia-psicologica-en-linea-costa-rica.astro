@@ -11,7 +11,7 @@ import SectionHeader from '@/components/ui/SectionHeader.astro'
 import BulletList from '@/components/ui/BulletList.astro'
 import Wave from '@/components/ui/Wave.astro'
 import { enLineaFaqs } from '@/data/faqs'
-import { contact, prices, session, waLink, whatsapp } from '@/data/site'
+import { contact, insuranceNote, prices, session, waLink, whatsapp } from '@/data/site'
 import { seo } from '@/data/seo'
 
 const page = seo.enLinea
@@ -25,7 +25,7 @@ const plataforma = session.plataforma ? ` en ${session.plataforma}` : ''
   waKey="enLinea"
   breadcrumb={{ name: crumb, path: page.path }}
   faqs={enLineaFaqs}
-  service={{ name: 'Terapia psicológica en línea', description: 'Sesiones por videollamada desde cualquier lugar de Costa Rica, con el mismo enfoque y la misma confidencialidad que en el consultorio.', prices: [prices.individual, prices.pareja], online: true }}
+  service={{ name: 'Terapia psicológica en línea', description: 'Sesiones por videollamada desde cualquier lugar de Costa Rica, con el mismo enfoque y la misma confidencialidad que en el consultorio.', prices: [prices.individual], online: true }}
 >
   <!-- Texto pendiente de aprobación de la clienta -->
   <PageHero
@@ -41,7 +41,7 @@ const plataforma = session.plataforma ? ` en ${session.plataforma}` : ''
     </p>
     <p>
       Soy psicóloga clínica colegiada (código 10831) y trabajo con Terapia Cognitivo Conductual. Atiendo en línea a adultos
-      y parejas de todo Costa Rica.
+      de todo Costa Rica.
     </p>
   </PageHero>
 
@@ -86,9 +86,12 @@ const plataforma = session.plataforma ? ` en ${session.plataforma}` : ''
         <p class="mt-5 text-base leading-relaxed text-foreground md:text-lg">
           Los mismos que en la consulta presencial: <a href="/psicologa-ansiedad-estres-san-jose" class="link"
             >ansiedad y estrés</a
-          >, ataques de pánico, <a href="/terapia-de-pareja-san-jose" class="link">terapia de pareja y comunicación</a>,
-          depresión, procesos de duelo, estrés postraumático, regulación emocional, conflictos familiares y sanación de
+          >, ataques de pánico, depresión, procesos de duelo, estrés postraumático, regulación emocional, conflictos familiares y sanación de
           niñez interior.
+        </p>
+        <p class="mt-4 text-base leading-relaxed text-foreground md:text-lg">
+          Para <a href="/terapia-de-pareja-san-jose" class="link">terapia de pareja</a> recomiendo las sesiones
+          presenciales, en mi consultorio en San José.
         </p>
       </div>
     </div>
@@ -97,13 +100,9 @@ const plataforma = session.plataforma ? ` en ${session.plataforma}` : ''
   <PriceSection
     id="precio"
     title="Precio de la terapia en línea"
-    cards={[
-      { title: 'Terapia individual', price: prices.individual },
-      { title: 'Terapia de pareja o familiar', price: prices.pareja, featured: true },
-    ]}
+    cards={[{ title: 'Terapia individual', price: prices.individual, note: `Sesión de ${session.duracion.individual} minutos`, featured: true }]}
   >
-    La terapia individual tiene un valor de {prices.individual} por sesión y la de pareja o familiar, {prices.pareja} por
-    sesión. Trabajo con ASSA y Pan-American Life; consulta la cobertura de tu plan antes de agendar.
+    La terapia individual tiene un valor de {prices.individual} por sesión. {insuranceNote}
   </PriceSection>
 
   <section class="section on-pastel bg-mint" aria-labelledby="como-agendar">

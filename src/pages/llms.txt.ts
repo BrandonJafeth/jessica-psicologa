@@ -4,7 +4,7 @@
  */
 import type { APIRoute } from 'astro'
 import { homeFaqs } from '@/data/faqs'
-import { contact, google, hours, insurers, prices, professional, services, session, site, social, waLink } from '@/data/site'
+import { contact, google, hours, insuranceNote, prices, professional, services, session, site, social, waLink } from '@/data/site'
 import { seo } from '@/data/seo'
 
 export const GET: APIRoute = () => {
@@ -19,15 +19,18 @@ export const GET: APIRoute = () => {
 - Profesión: ${professional.profession} · ${professional.degree}
 - Código profesional: ${professional.code} (${professional.college})
 - Formación: ${professional.university}
+- Certificaciones: ${professional.certifications.join(' · ')}
 - Enfoque: ${professional.approach}; formación complementaria en ansiedad, trauma, regulación emocional y terapia de pareja
 - Atiende a: adultos y parejas
-- Modalidades: presencial en San José · en línea por videollamada${session.plataforma ? ` (${session.plataforma})` : ''} para todo Costa Rica
+- Modalidades: presencial en San José · en línea por videollamada${session.plataforma ? ` (${session.plataforma})` : ''} para todo Costa Rica. Para terapia de pareja se recomienda la modalidad presencial
 - Dirección: ${contact.address}
 - Teléfono y WhatsApp: ${contact.phoneDisplay} (${contact.phoneIntl})
 - Agendar: por WhatsApp, ${waLink('inicio')}
 - Horario: ${hours.lines.map((h) => `${h.days}: ${h.time}`).join(' · ')}
-- Precio: terapia individual ${prices.individual} por sesión · terapia de pareja o familiar ${prices.pareja} por sesión${session.duracionSesion ? ` · sesiones de ${session.duracionSesion} minutos` : ''}
-- Seguros: ${insurers.join(' y ')}
+- Precio: terapia individual ${prices.individual} por sesión · terapia de pareja o familiar ${prices.pareja} por sesión
+- Duración: sesión individual de ${session.duracion.individual} minutos · sesión de pareja de ${session.duracion.pareja} minutos
+- Idioma: solo español
+- Seguros: por reembolso. ${insuranceNote}
 - Reseñas: ${google.rating} de 5 en Google Maps (${google.reviewCount} reseñas): ${google.mapsUrl}
 - Redes: ${social.facebook} · ${social.instagram}
 

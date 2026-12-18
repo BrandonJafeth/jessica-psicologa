@@ -38,9 +38,11 @@ describe('Datos del negocio', () => {
     expect(contact.phoneHref).toBe('tel:+50660598765')
     expect(contact.phoneDisplay).toBe('6059-8765')
   })
-  it('la pregunta de duración solo aparece si hay duración', () => {
-    const has = homeFaqs.some((f) => f.question === '¿Cuánto dura una sesión?')
-    expect(has).toBe(session.duracionSesion != null)
+  it('la pregunta de duración dice las dos duraciones', () => {
+    expect(session.duracion).toEqual({ individual: 45, pareja: 90 })
+    const faq = homeFaqs.find((f) => f.question === '¿Cuánto dura una sesión?')
+    expect(faq?.answer).toContain('45 minutos')
+    expect(faq?.answer).toContain('90 minutos')
   })
   it('las preguntas de precio y seguros están abiertas por defecto', () => {
     const open = homeFaqs.filter((f) => f.open).map((f) => f.question)

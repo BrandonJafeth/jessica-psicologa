@@ -112,11 +112,18 @@ const person = {
     'Duelo',
   ],
   knowsLanguage: 'es',
-  hasCredential: {
-    '@type': 'EducationalOccupationalCredential',
-    credentialCategory: `Código profesional ${professional.code}`,
-    recognizedBy: { '@type': 'Organization', name: professional.college },
-  },
+  hasCredential: [
+    {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: `Código profesional ${professional.code}`,
+      recognizedBy: { '@type': 'Organization', name: professional.college },
+    },
+    ...professional.certifications.map((name) => ({
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'certificate',
+      name,
+    })),
+  ],
   sameAs: [social.facebook, social.instagram],
 }
 

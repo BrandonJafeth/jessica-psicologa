@@ -13,7 +13,7 @@ export const seo = {
     path: '/terapia-de-pareja-san-jose',
     title: 'Terapia de pareja en San José | Psicóloga Jessica Ramírez',
     description:
-      'Mejora la comunicación y resuelve conflictos con terapia de pareja en San José o en línea. ₡40.000 por sesión. Agenda por WhatsApp.',
+      'Mejora la comunicación y resuelve conflictos con terapia de pareja presencial en San José. ₡40.000 por sesión. Agenda por WhatsApp.',
   },
   ansiedad: {
     path: '/psicologa-ansiedad-estres-san-jose',

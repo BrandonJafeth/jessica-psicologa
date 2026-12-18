@@ -616,13 +616,54 @@
   }
 }
 
-/* Foto del hero en forma de hoja: esquinas sup-izq e inf-der amplias, las otras dos suaves */
-.hero-leaf {
-  border-radius: 7rem 1.75rem 7rem 1.75rem;
+/* Hero con la foto a sangre (ver Hero.astro) */
+.hero-photo {
+  position: relative;
+  z-index: -1;
+  height: clamp(21rem, 47svh, 34rem);
 }
-@media (min-width: 768px) {
-  .hero-leaf {
-    border-radius: 11rem 2.25rem 11rem 2.25rem;
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  clip-path: url("#hero-curva-abajo");
+}
+.hero-echo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.hero-dot {
+  position: absolute;
+  right: 9%;
+  bottom: -0.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+}
+@media (min-width: 1024px) {
+  .hero {
+    min-height: min(100svh, 58rem);
+  }
+  .hero-photo {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 50%;
+    height: auto;
+  }
+  .hero-img {
+    object-position: 50% 30%;
+    clip-path: url("#hero-curva-izquierda");
+  }
+  .hero-dot {
+    inset: 15% auto auto 8%;
+    width: 4rem;
+    height: 4rem;
   }
 }
 

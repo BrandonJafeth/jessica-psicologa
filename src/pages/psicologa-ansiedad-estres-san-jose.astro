@@ -11,7 +11,7 @@ import SectionHeader from '@/components/ui/SectionHeader.astro'
 import BulletList from '@/components/ui/BulletList.astro'
 import Wave from '@/components/ui/Wave.astro'
 import { ansiedadFaqs } from '@/data/faqs'
-import { prices } from '@/data/site'
+import { insuranceNote, prices, session } from '@/data/site'
 import { seo } from '@/data/seo'
 
 const page = seo.ansiedad
@@ -120,10 +120,9 @@ const crumb = 'Ansiedad y estrés'
   <PriceSection
     id="precio"
     title="Precio de la terapia para ansiedad y estrés"
-    cards={[{ title: 'Terapia individual', price: prices.individual, featured: true }]}
+    cards={[{ title: 'Terapia individual', price: prices.individual, note: `Sesión de ${session.duracion.individual} minutos`, featured: true }]}
   >
-    La terapia individual tiene un valor de {prices.individual} por sesión. Trabajo con ASSA y Pan-American Life; consulta
-    la cobertura de tu plan antes de agendar.
+    La terapia individual tiene un valor de {prices.individual} por sesión. {insuranceNote}
   </PriceSection>
 
   <FaqSection

@@ -5,7 +5,7 @@ import SectionHeader from '../ui/SectionHeader.astro'
 interface Props {
   title: string
   id: string
-  cards: { title: string; price: string; featured?: boolean }[]
+  cards: { title: string; price: string; note?: string; featured?: boolean }[]
 }
 const { title, id, cards } = Astro.props
 ---
@@ -17,7 +17,7 @@ const { title, id, cards } = Astro.props
       <p class="mt-5 max-w-prose text-base leading-relaxed text-foreground md:text-lg"><slot /></p>
     </div>
     <div class:list={['grid gap-5', cards.length > 1 && 'sm:grid-cols-2 lg:grid-cols-1']}>
-      {cards.map((c) => <PriceCard class="reveal" title={c.title} price={c.price} featured={c.featured} />)}
+      {cards.map((c) => <PriceCard class="reveal" title={c.title} price={c.price} note={c.note} featured={c.featured} />)}
     </div>
   </div>
 </section>

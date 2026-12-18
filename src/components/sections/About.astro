@@ -55,6 +55,7 @@ const reasons = [
           { label: professional.university, icon: 'graduation-cap' },
           { label: professional.approach, icon: 'lightbulb' },
           { label: `Colegiatura ${professional.code}`, icon: 'badge-check' },
+          ...professional.certifications.map((label) => ({ label, icon: 'badge-check' as const })),
         ]}
       />
 

@@ -27,6 +27,8 @@ export const professional = {
   college: 'Colegio de Profesionales en Psicología de Costa Rica',
   university: 'Universidad Católica de Costa Rica',
   approach: 'Terapia Cognitivo Conductual',
+  /** Confirmadas por Jessica. TODO: nombre exacto, institución y año de cada una */
+  certifications: ['Certificación en adopción', 'Certificación para laborar en centros educativos'],
 } as const
 
 export const contact = {
@@ -48,7 +50,7 @@ export const contact = {
 } as const
 
 export const hours = {
-  // TODO: confirmar el jueves; mientras tanto se publica lunes a viernes
+  // Confirmado por Jessica
   lines: [
     { days: 'Lunes a viernes', time: '9:00 a. m. – 6:00 p. m.' },
     { days: 'Sábado', time: '9:00 a. m. – 2:00 p. m.' },
@@ -73,18 +75,20 @@ export const prices = {
 } as const
 
 export const session = {
-  /** TODO: pedirla. Mientras sea null se oculta la pregunta 3 del FAQ y no se menciona la duración. */
-  duracionSesion: null as number | null,
+  /** Minutos, confirmados por Jessica. TODO: confirmar si la sesión familiar dura lo mismo que la de pareja */
+  duracion: { individual: 45, pareja: 90 },
   /** TODO: Google Meet / Zoom / WhatsApp. Mientras sea null se dice solo "videollamada". */
   plataforma: null as string | null,
 }
 
-export const insurers = ['ASSA', 'Pan-American Life'] as const
+/** Jessica confirmó que NO está afiliada a aseguradoras: el paciente paga y luego pide el reembolso */
+export const insuranceNote =
+  'No estoy afiliada a aseguradoras: pagas la sesión y luego solicitas el reembolso a tu seguro. Consulta la cobertura de tu plan antes de agendar.'
 
 /**
  * Logos de las aseguradoras (public/seguros), tomados del sitio anterior de la clienta. Son solo la silueta (canal alfa) y se tiñen con CSS en el tono de la
  * paleta, para que no compitan con el diseño. Alto distinto por peso óptico: ASSA es una masa sólida, Pan-American es fino.
- * TODO: confirmar con la clienta si es proveedora afiliada (convenio directo) o por reembolso, y que puede usar los logos.
+ * Hoy NO se muestran: Jessica trabaja por reembolso, sin afiliación, y los logos darían a entender un convenio.
  */
 export const insurerLogos = [
   { name: 'ASSA Compañía de Seguros', src: '/seguros/assa.webp', ratio: '427 / 108', heightClass: 'h-6 sm:h-7' },
@@ -193,9 +197,9 @@ const localPhoto = (name: string) => ({
 })
 
 export const images = {
-  // Retrato del hero: recortes 4:5 locales (public/fotos), sacados del retrato con blazer rojo
+  // Foto del hero: escena completa 3:4 (public/fotos), va a sangre y el recorte lo hace object-fit
   heroSrcset: (widths: number[]) => widths.map((w) => `/fotos/jessica-hero-${w}.webp ${w}w`).join(', '),
-  hero: '/fotos/jessica-hero-480.webp',
+  hero: '/fotos/jessica-hero-864.webp',
   aboutSrcset: (widths: number[]) =>
     widths.map((w) => `${cld(`${squareCrop}/c_scale,w_${w}/f_auto,q_auto`, src.jessica)} ${w}w`).join(', '),
   about: cld(`${squareCrop}/f_auto,q_auto`, src.jessica),
@@ -221,8 +225,8 @@ export const images = {
 
 /** Foto del hero (también se precarga desde BaseLayout en Inicio) */
 export const heroImage = {
-  srcset: images.heroSrcset([320, 480]),
-  sizes: '(min-width: 1040px) 26rem, (min-width: 768px) 40vw, 18rem',
+  srcset: images.heroSrcset([480, 864]),
+  sizes: '(min-width: 1024px) 52vw, 100vw',
 }
 
 export const alts = {

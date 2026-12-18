@@ -11,7 +11,7 @@ import SectionHeader from '@/components/ui/SectionHeader.astro'
 import BulletList from '@/components/ui/BulletList.astro'
 import Wave from '@/components/ui/Wave.astro'
 import { parejaFaqs } from '@/data/faqs'
-import { prices } from '@/data/site'
+import { insuranceNote, prices, session } from '@/data/site'
 import { seo } from '@/data/seo'
 
 const page = seo.pareja
@@ -41,8 +41,7 @@ const crumb = 'Terapia de pareja'
     <p>
       Muchas parejas llegan a terapia cuando las discusiones se repiten, cuesta hablar sin herirse o se siente distancia.
       No hace falta estar en crisis para buscar ayuda: la terapia también es un espacio para cuidar la relación y aprender
-      a comunicarse mejor. Atiendo de forma presencial en Barrio González Lahmann, San José, y en línea para parejas de
-      todo Costa Rica.
+      a comunicarse mejor. Para pareja recomiendo las sesiones presenciales, en Barrio González Lahmann, San José.
     </p>
   </PageHero>
 
@@ -102,10 +101,9 @@ const crumb = 'Terapia de pareja'
   <PriceSection
     id="precio"
     title="Precio de la terapia de pareja"
-    cards={[{ title: 'Terapia de pareja o familiar', price: prices.pareja, featured: true }]}
+    cards={[{ title: 'Terapia de pareja o familiar', price: prices.pareja, note: `Sesión de pareja: ${session.duracion.pareja} minutos`, featured: true }]}
   >
-    Las sesiones de pareja o familiares tienen un valor de {prices.pareja} por sesión. Trabajo con ASSA y Pan-American Life;
-    consulta la cobertura de tu plan antes de agendar.
+    Las sesiones de pareja o familiares tienen un valor de {prices.pareja} por sesión. {insuranceNote}
   </PriceSection>
 
   <FaqSection
