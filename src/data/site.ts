@@ -182,16 +182,15 @@ const src = {
 
 /*
  * La foto original de Jessica es de 720×723 y trae una marca de agua abajo a la izquierda.
- * Los recortes toman solo la zona superior (y 0–540) para dejarla fuera.
+ * El recorte toma solo la zona superior (y 0–540) para dejarla fuera.
  * TODO: pedir la foto en alta resolución y sin marca de agua.
  */
-const heroCrop = 'c_crop,w_432,h_540,x_126,y_0'
 const squareCrop = 'c_crop,w_540,h_540,x_72,y_0'
 
 export const images = {
-  heroSrcset: (widths: number[]) =>
-    widths.map((w) => `${cld(`${heroCrop}/c_scale,w_${w}/f_auto,q_auto`, src.jessica)} ${w}w`).join(', '),
-  hero: cld(`${heroCrop}/f_auto,q_auto`, src.jessica),
+  // Retrato del hero: recortes 4:5 locales (public/fotos), sacados de la foto en el consultorio
+  heroSrcset: (widths: number[]) => widths.map((w) => `/fotos/jessica-hero-${w}.webp ${w}w`).join(', '),
+  hero: '/fotos/jessica-hero-480.webp',
   aboutSrcset: (widths: number[]) =>
     widths.map((w) => `${cld(`${squareCrop}/c_scale,w_${w}/f_auto,q_auto`, src.jessica)} ${w}w`).join(', '),
   about: cld(`${squareCrop}/f_auto,q_auto`, src.jessica),
@@ -215,8 +214,8 @@ export const images = {
 
 /** Foto del hero (también se precarga desde BaseLayout en Inicio) */
 export const heroImage = {
-  srcset: images.heroSrcset([256, 432]),
-  sizes: '(min-width: 768px) 40vw, 256px',
+  srcset: images.heroSrcset([320, 480, 765]),
+  sizes: '(min-width: 1040px) 26rem, (min-width: 768px) 40vw, 18rem',
 }
 
 export const alts = {
