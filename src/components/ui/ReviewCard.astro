@@ -18,6 +18,17 @@ const { review, index = 0, class: className = '' } = Astro.props
 const avatarTones = ['bg-pink', 'bg-mint', 'bg-yellow', 'bg-lavender']
 const initial = review.nombre.trim().charAt(0).toUpperCase()
 
+// Privacidad (son pacientes): se muestra nombre + inicial del apellido. "Maria Yolanda Rayo Sequeira" → "Maria Yolanda R."
+const shortName = (full: string) => {
+  const t = full.trim().split(/\s+/)
+  if (t.length < 2) return t[0]
+  const names = t.length >= 4 ? t.slice(0, 2) : t.slice(0, 1)
+  const surname = t[names.length]
+  const cap = (w: string) => w.charAt(0).toUpperCase() + w.slice(1)
+  return `${names.map(cap).join(' ')} ${surname.charAt(0).toUpperCase()}.`
+}
+const displayName = shortName(review.nombre)
+
 // Los emojis se conservan (el copy va tal cual) pero el lector de pantalla no los lee (E16 §4)
 const emojiRe = /(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*)/u
 const parts = review.texto.split(emojiRe).filter(Boolean).map((text) => ({ text, emoji: emojiRe.test(text) }))
@@ -52,7 +63,7 @@ const id = `resena-${review.nombre.toLowerCase().normalize('NFD').replace(/[^a-z
       aria-hidden="true">{initial}</span
     >
     <span class="min-w-0 flex-1">
-      <span class="block font-medium text-foreground">{review.nombre}</span>
+      <span class="block font-medium text-foreground">{displayName}</span>
       <span class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
         <Stars class="size-3.5" count={review.estrellas} />
         <span class="sr-only">{review.estrellas} de 5 estrellas.</span>
