@@ -44,6 +44,6 @@ describe('Datos del negocio', () => {
   })
   it('las preguntas de precio y seguros están abiertas por defecto', () => {
     const open = homeFaqs.filter((f) => f.open).map((f) => f.question)
-    expect(open).toEqual(['¿Cuánto cuesta la consulta?', '¿Aceptan seguros médicos?'])
+    expect(open).toEqual(['¿Cuánto cuesta una consulta con psicóloga en Costa Rica?', '¿Aceptan seguros médicos?'])
   })
 })

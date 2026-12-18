@@ -24,6 +24,7 @@ Hola, Jessica. El sitio ya está casi listo. Para que aparezca entre los primero
 14. **Primera sesión:** en sus palabras, ¿qué pasa en la primera cita? ¿Qué debe llevar o preparar la persona?
 15. **Pagos:** ¿qué formas de pago acepta (SINPE Móvil, transferencia, tarjeta, efectivo)? ¿Entrega factura electrónica?
 16. **Seguros:** ¿algún seguro médico le reembolsa las sesiones a sus pacientes? ¿Cuáles?
+16.1. **MediSmart:** ¿atiende pacientes de la red MediSmart u otra red médica o de descuentos? (Mucha gente busca "psicólogos MediSmart" en Google.)
 17. **Cancelaciones:** ¿tiene alguna política para cancelar o reprogramar citas?
 18. **Edades:** ¿atiende solo adultos o también adolescentes? ¿Desde qué edad?
 19. **Idiomas:** ¿atiende en inglés u otro idioma?

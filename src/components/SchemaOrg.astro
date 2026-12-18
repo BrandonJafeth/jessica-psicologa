@@ -64,8 +64,12 @@ const business: Record<string, unknown> = {
   },
   hasMap: google.mapsUrl,
   openingHoursSpecification: hours.schema,
+  // Zonas cercanas al consultorio (búsquedas "psicólogos San Pedro") y Heredia, donde también atiende
   areaServed: [
     { '@type': 'City', name: 'San José' },
+    { '@type': 'Place', name: 'San Pedro, Montes de Oca' },
+    { '@type': 'Place', name: 'Los Yoses' },
+    { '@type': 'City', name: 'Heredia' },
     { '@type': 'Country', name: 'Costa Rica' },
   ],
   isAcceptingNewPatients: true,

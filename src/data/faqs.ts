@@ -29,7 +29,8 @@ export const homeFaqs: Faq[] = [
       ]
     : []),
   {
-    question: '¿Cuánto cuesta la consulta?',
+    // Redactada como se busca: "cuánto cuesta un psicólogo en Costa Rica" (va también al JSON-LD FAQPage y a llms.txt)
+    question: '¿Cuánto cuesta una consulta con psicóloga en Costa Rica?',
     answer: `La terapia individual tiene un valor de ${prices.individual} por sesión. Las sesiones de pareja o familiares, ${prices.pareja} por sesión.`,
     open: true,
   },
