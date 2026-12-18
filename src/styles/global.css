@@ -352,13 +352,143 @@
   }
 }
 
-/* Reseñas: el script pone data-clamped solo si puede ofrecer "Leer más" */
-.review-text[data-clamped="true"] {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 6;
-  line-clamp: 6;
-  overflow: hidden;
+/* ── Rama de reseñas ─────────────────────────────
+   Hojas alternadas a los lados de un tallo (desktop) o todas a la derecha de él (móvil/tablet). */
+.review-branch {
+  position: relative;
+  max-width: 40rem;
+  margin-inline: auto;
+  margin-top: 1.5rem;
+  padding-block: 3rem 2.5rem;
+  view-timeline: --rama block;
+  view-timeline-inset: 0 14%;
+}
+.review-stem {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  color: color-mix(in srgb, var(--color-primary) 60%, transparent);
+}
+.review-leaves {
+  position: relative;
+  display: flow-root;
+  padding-left: 2rem;
+}
+.review-leaves > li + li {
+  margin-top: 2.25rem;
+}
+.review-leaf {
+  --leaf-round: 4.5rem;
+  --leaf-tip: 0.5rem;
+  border-radius: var(--leaf-tip) var(--leaf-round) var(--leaf-tip) var(--leaf-round);
+  padding: 2rem 1.75rem 2rem 2rem;
+  box-shadow: var(--shadow-card);
+}
+
+/* Frase destacada: pincelada vainilla sobre la hoja blanca, blanca sobre las de color */
+.review-mark {
+  --mark: rgba(255, 255, 255, 0.8);
+  font-family: var(--font-heading);
+  font-size: 1.1em;
+  line-height: 1; /* no empuja el interlineado del párrafo */
+  font-weight: 500;
+  font-variation-settings: "SOFT" 100;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-inline: 0.15em;
+  margin-inline: -0.15em;
+  border-radius: 0.5em 0.2em 0.6em 0.25em;
+  background: linear-gradient(to top, transparent 6%, var(--mark) 6% 48%, transparent 48%);
+}
+.review-leaf.bg-surface .review-mark {
+  --mark: var(--color-yellow);
+}
+
+/* El dorado de las estrellas se pierde sobre las hojas de color */
+.review-leaf:not(.bg-surface) .text-yellow-strong {
+  color: color-mix(in srgb, var(--color-yellow-strong) 62%, var(--color-foreground));
+}
+
+@media (min-width: 1024px) {
+  .review-branch {
+    max-width: none;
+  }
+  .review-leaves {
+    padding-left: 0;
+  }
+  /* Floats a propósito: cada columna fluye con su alto natural y se conserva el orden de lectura en zigzag */
+  .review-leaves > li {
+    width: calc(50% - 3.5rem);
+  }
+  .review-leaves > li:nth-child(odd) {
+    float: left;
+    clear: left;
+  }
+  .review-leaves > li:nth-child(even) {
+    float: right;
+    clear: right;
+  }
+  .review-leaves > li:nth-child(2) {
+    margin-top: 6rem;
+  }
+  .review-leaves > li:nth-child(n + 3) {
+    margin-top: 3rem;
+  }
+  .review-leaf {
+    --leaf-round: 7rem;
+    padding: 2.75rem 3rem;
+  }
+  .review-leaves > li:nth-child(odd) .review-leaf {
+    border-radius: var(--leaf-round) var(--leaf-tip) var(--leaf-round) var(--leaf-tip);
+  }
+}
+
+/* Cada hoja brota desde el punto donde se une a la rama */
+.review-leaves > li {
+  --sprout: -5deg;
+  transform-origin: 0 0;
+}
+@media (min-width: 1024px) {
+  .review-leaves > li:nth-child(odd) {
+    --sprout: 5deg;
+    transform-origin: 100% 0;
+  }
+}
+.reveal-on .review-leaves > .reveal:not(.visible) {
+  transform: rotate(var(--sprout)) scale(0.88);
+}
+
+/* La rama crece al ritmo del scroll; donde no se soporta, se ve completa */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .review-stem {
+      animation: rama-crece linear both;
+      animation-timeline: --rama;
+      animation-range: entry-crossing 0% entry-crossing 100%;
+    }
+  }
+}
+@keyframes rama-crece {
+  from {
+    clip-path: inset(0 -2rem 100% -2rem);
+  }
+  to {
+    clip-path: inset(0 -2rem 0 -2rem);
+  }
+}
+
+/* El script pone data-clamped solo si puede ofrecer "Leer más". En desktop las hojas muestran la reseña completa */
+@media (max-width: 1023.98px) {
+  .review-text[data-clamped="true"] {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 6;
+    line-clamp: 6;
+    overflow: hidden;
+  }
 }
 
 /* Botón flotante: visible sin JS; con JS aparece tras el hero */

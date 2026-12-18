@@ -28,22 +28,25 @@ const headingId = `${id ?? 'resenas'}-titulo`
   <div class="container-site">
     <SectionHeader eyebrow={eyebrow} title={title} subtitle={subtitle} id={headingId} />
 
-    <div
-      class:list={[
-        'mx-auto mt-12 grid gap-5 md:mt-14',
-        list.length >= 3 ? 'max-w-6xl md:grid-cols-2 lg:grid-cols-3' : 'max-w-4xl md:grid-cols-2',
-      ]}
-    >
-      {
-        list.map((review, i) => (
-          <div class="reveal h-full" style={`--d:${i * 0.1}s`}>
-            <ReviewCard review={review} index={i} />
-          </div>
-        ))
-      }
+    <!-- Rama de reseñas: la rama se dibuja según dónde queda cada hoja (script) y crece con el scroll (CSS).
+         Sin JS no hay rama, pero las hojas se leen igual. -->
+    <div class="review-branch">
+      <svg class="review-stem" fill="none" aria-hidden="true" focusable="false">
+        <path class="stem" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        <path class="sprigs" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <ul class="review-leaves">
+        {
+          list.map((review, i) => (
+            <li class="reveal">
+              <ReviewCard review={review} index={i} />
+            </li>
+          ))
+        }
+      </ul>
     </div>
 
-    <div class="reveal mt-10 text-center">
+    <div class="reveal relative mt-4 text-center">
       <a
         href={google.mapsUrl}
         target="_blank"
@@ -57,3 +60,69 @@ const headingId = `${id ?? 'resenas'}-titulo`
     </div>
   </div>
 </section>
+
+<script>
+  // Dibuja el tallo pasando por la base de cada hoja, con un pecíolo hacia ella y una hojita al lado contrario.
+  // Usa offsetTop/offsetLeft: no los afecta la transformación del reveal.
+  const LEAFLET = [
+    [0, 0, 7, -9, 19, -11, 30, -3],
+    [30, -3, 20, 4, 8, 5, 0, 0],
+  ]
+
+  const draw = (root: HTMLElement) => {
+    const svg = root.querySelector('svg')!
+    const list = root.querySelector<HTMLElement>('.review-leaves')!
+    const items = [...list.children] as HTMLElement[]
+    const w = root.clientWidth
+    const h = root.clientHeight
+    const twoCols = window.matchMedia('(min-width: 1024px)').matches
+    const cx = twoCols ? w / 2 : 6
+    const bow = twoCols ? 12 : 4
+
+    let x = cx
+    let y = 0
+    let stem = `M${cx} 0`
+    let sprigs = ''
+    const to = (nx: number, ny: number) => {
+      const k = (ny - y) / 2
+      stem += ` C${x} ${y + k} ${nx} ${ny - k} ${nx} ${ny}`
+      x = nx
+      y = ny
+    }
+
+    const tops = items.map((li) => li.offsetTop)
+    items.forEach((li, i) => {
+      const left = twoCols && li.offsetLeft < cx
+      const side = left ? -1 : 1
+      const tipX = left ? li.offsetLeft + li.offsetWidth - 4 : li.offsetLeft + 4
+      const tipY = list.offsetTop + li.offsetTop + 4
+      // El nudo queda un poco más arriba que la hoja; si dos hojas casi coinciden, el tallo sigue recto
+      const ny = Math.max(y, tipY - 30)
+      to(ny - y > 70 ? cx + side * bow : x, ny)
+      const dx = tipX - x
+      sprigs += `M${x} ${y} C${x + dx * 0.15} ${y + 18} ${x + dx * 0.55} ${tipY - 14} ${tipX} ${tipY} `
+
+      // Si otra hoja nace del mismo nudo, la hojita se encimaría con su pecíolo
+      if (twoCols && !tops.some((t, j) => j !== i && Math.abs(t - tops[i]) < 60)) {
+        const a = (left ? 38 : 142) * (Math.PI / 180)
+        const flip = left ? 1 : -1
+        const p = (px: number, py: number) =>
+          `${(x + px * Math.cos(a) - py * flip * Math.sin(a)).toFixed(1)} ${(y + px * Math.sin(a) + py * flip * Math.cos(a)).toFixed(1)}`
+        const [s, e] = LEAFLET
+        sprigs += `M${p(s[0], s[1])} C${p(s[2], s[3])} ${p(s[4], s[5])} ${p(s[6], s[7])} C${p(e[2], e[3])} ${p(e[4], e[5])} ${p(e[6], e[7])} `
+      }
+    })
+    if (twoCols) to(cx, h)
+    else to(cx + 6, Math.min(h, y + 90))
+
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`)
+    svg.querySelector('.stem')!.setAttribute('d', stem)
+    svg.querySelector('.sprigs')!.setAttribute('d', sprigs)
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>('.review-branch')) {
+    draw(root)
+    // Cubre cambios de ancho, carga de fuentes y "Leer más"
+    if ('ResizeObserver' in window) new ResizeObserver(() => draw(root)).observe(root)
+  }
+</script>

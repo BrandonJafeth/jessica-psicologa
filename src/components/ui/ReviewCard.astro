@@ -1,10 +1,16 @@
 ---
+/**
+ * Reseña en forma de hoja: dos esquinas opuestas muy redondeadas (como la foto del hero) y una esquina
+ * afilada por donde se une a la rama que dibuja Reviews.astro.
+ */
 import Stars from './Stars.astro'
 
 interface Review {
   nombre: string
   estrellas: number
   texto: string
+  /** Frase textual de la reseña (debe aparecer tal cual en `texto`) que se marca con la pincelada */
+  destacado: string
   recortada?: boolean
 }
 
@@ -15,8 +21,7 @@ interface Props {
 }
 
 const { review, index = 0, class: className = '' } = Astro.props
-const avatarTones = ['bg-pink', 'bg-mint', 'bg-yellow', 'bg-lavender']
-const initial = review.nombre.trim().charAt(0).toUpperCase()
+const tones = ['bg-surface', 'bg-mint', 'bg-yellow', 'bg-pink']
 
 // Privacidad (son pacientes): se muestra nombre + inicial del apellido. "Maria Yolanda Rayo Sequeira" → "Maria Yolanda R."
 const shortName = (full: string) => {
@@ -31,18 +36,19 @@ const displayName = shortName(review.nombre)
 
 // Los emojis se conservan (el copy va tal cual) pero el lector de pantalla no los lee (E16 §4)
 const emojiRe = /(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*)/u
-const parts = review.texto.split(emojiRe).filter(Boolean).map((text) => ({ text, emoji: emojiRe.test(text) }))
+const split = (t: string) => t.split(emojiRe).filter(Boolean).map((text) => ({ text, emoji: emojiRe.test(text) }))
+
+const at = review.texto.indexOf(review.destacado)
+if (at < 0) throw new Error(`reviews.json: "destacado" no aparece tal cual en la reseña de ${review.nombre}`)
+const before = split(review.texto.slice(0, at))
+const after = split(review.texto.slice(at + review.destacado.length))
 const id = `resena-${review.nombre.toLowerCase().normalize('NFD').replace(/[^a-z]+/g, '-')}-${index}`
 ---
 
-<figure class:list={['card relative flex h-full flex-col pt-10', className]}>
-  <span
-    class="font-heading pointer-events-none absolute top-3 left-6 text-7xl leading-none text-pink-strong select-none"
-    aria-hidden="true">“</span
-  >
-  <blockquote class="relative flex-1">
-    <p id={id} class="review-text text-base leading-relaxed text-foreground">
-      {parts.map((p) => (p.emoji ? <span aria-hidden="true">{p.text}</span> : p.text))}
+<figure class:list={['review-leaf text-foreground', tones[index % tones.length], className]}>
+  <blockquote>
+    <p id={id} class="review-text text-base leading-relaxed md:text-[1.0625rem]">
+      {before.map((p) => (p.emoji ? <span aria-hidden="true">{p.text}</span> : p.text))}<em class="review-mark">{review.destacado}</em>{after.map((p) => (p.emoji ? <span aria-hidden="true">{p.text}</span> : p.text))}
     </p>
     <button
       type="button"
@@ -54,28 +60,19 @@ const id = `resena-${review.nombre.toLowerCase().normalize('NFD').replace(/[^a-z
       Leer más
     </button>
   </blockquote>
-  <figcaption class="mt-6 flex items-center gap-3 border-t border-border pt-5">
-    <span
-      class:list={[
-        'font-heading inline-flex size-11 shrink-0 items-center justify-center rounded-full text-lg font-semibold text-foreground',
-        avatarTones[index % avatarTones.length],
-      ]}
-      aria-hidden="true">{initial}</span
-    >
-    <span class="min-w-0 flex-1">
-      <span class="block font-medium text-foreground">{displayName}</span>
-      <span class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
-        <Stars class="size-3.5" count={review.estrellas} />
-        <span class="sr-only">{review.estrellas} de 5 estrellas.</span>
-        <span class="inline-flex items-center gap-1">
-          <svg viewBox="0 0 24 24" class="size-3.5 text-muted" aria-hidden="true" focusable="false">
-            <path
-              fill="currentColor"
-              d="M21.6 12.23c0-.68-.06-1.36-.18-2.02H12v3.83h5.39a4.6 4.6 0 0 1-2 3.02v2.5h3.23c1.9-1.75 2.98-4.32 2.98-7.33ZM12 22c2.7 0 4.98-.9 6.63-2.43l-3.23-2.5c-.9.6-2.05.95-3.4.95-2.61 0-4.82-1.76-5.61-4.13H3.06v2.58A10 10 0 0 0 12 22Zm-5.61-8.11a6 6 0 0 1 0-3.78V7.53H3.06a10 10 0 0 0 0 8.94l3.33-2.58ZM12 5.98c1.47 0 2.79.5 3.83 1.5l2.86-2.87A9.6 9.6 0 0 0 12 2a10 10 0 0 0-8.94 5.53l3.33 2.58C7.18 7.74 9.39 5.98 12 5.98Z"
-            ></path>
-          </svg>
-          Reseña de Google
-        </span>
+  <figcaption class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1">
+    <span class="font-heading text-xl font-medium">{displayName}</span>
+    <span class="inline-flex items-center gap-2 text-sm text-foreground/80">
+      <Stars class="size-3.5" count={review.estrellas} />
+      <span class="sr-only">{review.estrellas} de 5 estrellas.</span>
+      <span class="inline-flex items-center gap-1">
+        <svg viewBox="0 0 24 24" class="size-3.5" aria-hidden="true" focusable="false">
+          <path
+            fill="currentColor"
+            d="M21.6 12.23c0-.68-.06-1.36-.18-2.02H12v3.83h5.39a4.6 4.6 0 0 1-2 3.02v2.5h3.23c1.9-1.75 2.98-4.32 2.98-7.33ZM12 22c2.7 0 4.98-.9 6.63-2.43l-3.23-2.5c-.9.6-2.05.95-3.4.95-2.61 0-4.82-1.76-5.61-4.13H3.06v2.58A10 10 0 0 0 12 22Zm-5.61-8.11a6 6 0 0 1 0-3.78V7.53H3.06a10 10 0 0 0 0 8.94l3.33-2.58ZM12 5.98c1.47 0 2.79.5 3.83 1.5l2.86-2.87A9.6 9.6 0 0 0 12 2a10 10 0 0 0-8.94 5.53l3.33 2.58C7.18 7.74 9.39 5.98 12 5.98Z"
+          ></path>
+        </svg>
+        Reseña de Google
       </span>
     </span>
   </figcaption>
