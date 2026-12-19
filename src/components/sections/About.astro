@@ -2,7 +2,6 @@
 import { alts, images, professional } from '@/data/site'
 import Blob from '../ui/Blob.astro'
 import Chips from '../ui/Chips.astro'
-import Motif from '../ui/Motif.astro'
 import SectionHeader from '../ui/SectionHeader.astro'
 
 const reasons = [
@@ -19,73 +18,98 @@ const reasons = [
     text: 'Un ambiente de respeto donde puedes hablar con confianza de lo que estás viviendo.',
   },
 ]
+// Los tres colores del motivo de marca, uno por razón
+const dots = ['bg-mint-strong', 'bg-yellow-strong', 'bg-pink-strong']
+
+// Agrupadas por año (ya vienen de la más reciente a la más antigua)
+const years = [...new Set(professional.certifications.map((c) => c.year))].map((year) => ({
+  year,
+  names: professional.certifications.filter((c) => c.year === year).map((c) => c.name),
+}))
+// Las dos filas comparten columnas: la foto queda sobre las razones y la presentación sobre las certificaciones
+const columns = 'grid md:grid-cols-[0.85fr_1.15fr] md:gap-x-12 lg:gap-x-16'
 ---
 
 <section id="sobre-mi" class="section overflow-x-clip bg-background" aria-labelledby="sobre-mi-titulo">
-  <div class="container-site grid items-center gap-12 md:grid-cols-[0.85fr_1.15fr] md:gap-16">
-    <div class="reveal relative mx-auto w-full max-w-sm">
-      <Blob shape={2} class="-inset-5 bg-mint" />
-      <Blob shape={3} class="-top-8 -right-6 size-24 bg-yellow" />
-      <img
-        src={images.sobreMi}
-        srcset={images.sobreMiSrcset}
-        sizes="(min-width: 768px) 24rem, 90vw"
-        alt={alts.jessica}
-        width="540"
-        height="540"
-        loading="lazy"
-        decoding="async"
-        class="relative aspect-square w-full rounded-blob object-cover shadow-card"
-      />
+  <div class="container-site">
+    <div class:list={[columns, 'items-center gap-y-12']}>
+      <div class="reveal relative mx-auto w-full max-w-sm lg:max-w-[26rem]">
+        <Blob shape={2} class="-inset-5 bg-mint" />
+        <Blob shape={3} class="-top-8 -right-6 size-24 bg-yellow" />
+        <img
+          src={images.sobreMi}
+          srcset={images.sobreMiSrcset}
+          sizes="(min-width: 1024px) 26rem, (min-width: 768px) 20rem, 90vw"
+          alt={alts.jessica}
+          width="540"
+          height="540"
+          loading="lazy"
+          decoding="async"
+          class="relative aspect-square w-full rounded-blob object-cover shadow-card"
+        />
+      </div>
+
+      <div>
+        <SectionHeader eyebrow="Sobre mí" title="Psicóloga clínica en San José" align="left" id="sobre-mi-titulo" />
+        <p class="mt-6 max-w-prose text-base leading-relaxed text-foreground md:text-lg">
+          La psicóloga Jessica Ramírez B., Licenciada en Psicología, acompaña a adultos y parejas en el fortalecimiento de
+          su bienestar emocional y sus relaciones, desde un enfoque cálido, ético y basado en la evidencia. Con formación
+          complementaria en ansiedad, trauma, regulación emocional y terapia de pareja, ofrece un espacio seguro para el
+          autoconocimiento, la resiliencia y la transformación personal.
+        </p>
+        <p class="mt-4 max-w-prose text-base leading-relaxed text-foreground md:text-lg">
+          Se graduó en {professional.since} y desde entonces brinda terapia psicológica.
+        </p>
+
+        <Chips
+          class="mt-7"
+          label="Formación y credenciales"
+          items={[
+            { label: professional.university, icon: 'graduation-cap' },
+            { label: professional.approach, icon: 'lightbulb' },
+            { label: `Colegiatura ${professional.code}`, icon: 'badge-check' },
+          ]}
+        />
+      </div>
     </div>
 
-    <div>
-      <SectionHeader eyebrow="Sobre mí" title="Psicóloga clínica en San José" align="left" id="sobre-mi-titulo" />
-      <p class="mt-6 max-w-prose text-base leading-relaxed text-foreground md:text-lg">
-        La psicóloga Jessica Ramírez B., Licenciada en Psicología, acompaña a adultos y parejas en el fortalecimiento de su
-        bienestar emocional y sus relaciones, desde un enfoque cálido, ético y basado en la evidencia. Con formación
-        complementaria en ansiedad, trauma, regulación emocional y terapia de pareja, ofrece un espacio seguro para el
-        autoconocimiento, la resiliencia y la transformación personal.
-      </p>
-      <p class="mt-4 max-w-prose text-base leading-relaxed text-foreground md:text-lg">
-        Se graduó en {professional.since} y desde entonces brinda terapia psicológica.
-      </p>
+    <div class:list={[columns, 'mt-16 items-start gap-y-12 md:mt-20']}>
+      <div>
+        <h3 class="text-2xl font-medium text-foreground">Por qué elegirme</h3>
+        <ul class="mt-6 space-y-6">
+          {
+            reasons.map((r, i) => (
+              <li class="flex gap-3.5">
+                <span class:list={['mt-2 size-2.5 shrink-0 rounded-full', dots[i]]} aria-hidden="true" />
+                <div class="text-base leading-relaxed text-foreground">
+                  <strong class="block font-bold">{r.title}</strong>
+                  <p class="mt-1 max-w-[42ch]">{r.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
 
-      <Chips
-        class="mt-7"
-        label="Formación y credenciales"
-        items={[
-          { label: professional.university, icon: 'graduation-cap' },
-          { label: professional.approach, icon: 'lightbulb' },
-          { label: `Colegiatura ${professional.code}`, icon: 'badge-check' },
-        ]}
-      />
-
-      <h3 class="mt-10 text-2xl font-medium text-foreground">Certificaciones</h3>
-      <ul class="mt-4 max-w-prose divide-y divide-foreground/10">
-        {
-          professional.certifications.map((c) => (
-            <li class="flex gap-4 py-2.5 text-base leading-relaxed text-foreground">
-              <span class="font-heading w-11 shrink-0 font-medium text-primary-strong">{c.year}</span>
-              <span>{c.name}</span>
-            </li>
-          ))
-        }
-      </ul>
-
-      <h3 class="mt-10 text-2xl font-medium text-foreground">Por qué elegirme</h3>
-      <ul class="mt-5 space-y-4">
-        {
-          reasons.map((r) => (
-            <li class="flex gap-4">
-              <Motif size="sm" class="mt-2.5 shrink-0" />
-              <p class="text-base leading-relaxed text-foreground">
-                <strong class="font-bold">{r.title}</strong> — {r.text}
-              </p>
-            </li>
-          ))
-        }
-      </ul>
+      <div>
+        <h3 class="text-2xl font-medium text-foreground">Certificaciones</h3>
+        <dl class="mt-3 divide-y divide-foreground/10">
+          {
+            years.map((y) => (
+              <div class="grid grid-cols-[3.25rem_1fr] gap-x-4 py-3.5">
+                <dt class="font-heading text-lg leading-6 font-medium text-primary-strong">{y.year}</dt>
+                <dd>
+                  <ul class="space-y-2">
+                    {y.names.map((name) => (
+                      <li class="text-base leading-6 text-pretty text-foreground">{name}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
     </div>
   </div>
 </section>
