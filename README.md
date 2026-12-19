@@ -90,7 +90,7 @@ Lo mínimo el día del lanzamiento:
 - [ ] Aprobación de los textos de las 3 páginas de servicio (marcados con `<!-- Texto pendiente de aprobación de la clienta -->`).
 - [ ] Código del embed oficial del mapa.
 - [ ] **Ubicación:** el consultorio se tomó del pin de Tree Armonioso San José (WWHJ+3R7, 9.9276749, -84.0679643).
-      Confirmar con Jessica que atiende ahí. Su perfil propio (32 reseñas) es de "área de servicio": sin dirección ni pin.
+      Confirmar con Jessica que atiende ahí. Su perfil propio es de "área de servicio": sin dirección ni pin.
 - [ ] **Heredia:** también alquila en Heredia (¿Tree Cowork, Avenida 7, 10.0017142, -84.112853?). Faltan dirección,
       días y horario. Con eso: página `/psicologa-heredia`, segunda ubicación en el JSON-LD y, si tiene días fijos, segundo perfil de Google.
 - [ ] Acceso al dominio anterior para las redirecciones 301.
