@@ -109,16 +109,19 @@ const headingId = `${id ?? 'resenas'}-titulo`
       const h = root.clientHeight
       const twoCols = window.matchMedia('(min-width: 1024px)').matches
       const cx = twoCols ? w / 2 : 6
-      const tops = items.map((li) => li.offsetTop)
+      // Todas las medidas antes de tocar el SVG: alternar obliga a recalcular el diseño por cada hoja
+      const listTop = list.offsetTop
+      const boxes = items.map((li) => ({ top: li.offsetTop, left: li.offsetLeft, width: li.offsetWidth }))
+      const tops = boxes.map((b) => b.top)
       left = cx - STEM_W / 2
       points = [{ x: cx, y: 0 }]
       nodes = []
 
-      items.forEach((li, i) => {
+      boxes.forEach((box, i) => {
         const last = points[points.length - 1]
-        const toLeft = twoCols && li.offsetLeft < cx
-        const tipX = toLeft ? li.offsetLeft + li.offsetWidth - 4 : li.offsetLeft + 4
-        const tipY = list.offsetTop + li.offsetTop + 4
+        const toLeft = twoCols && box.left < cx
+        const tipX = toLeft ? box.left + box.width - 4 : box.left + 4
+        const tipY = listTop + box.top + 4
         // El nudo queda un poco más arriba que la hoja; si dos hojas casi coinciden, el tallo sigue recto
         const y = Math.max(last.y, tipY - 30)
         const bow = twoCols ? (toLeft ? -12 : 12) : i % 2 ? 5 : -4

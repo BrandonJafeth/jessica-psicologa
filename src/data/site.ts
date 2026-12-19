@@ -205,8 +205,9 @@ export const images = {
   fachada: localPhoto('consultorio-fachada'),
   logoHeader: cld('e_trim/c_scale,h_96/f_auto,q_auto', src.imagotipo),
   isotipoHeader: cld('e_trim/c_scale,h_80/f_auto,q_auto', src.isotipo),
-  favicon: cld('e_trim/c_pad,w_64,h_64/f_png', src.isotipo),
-  appleTouch: cld('e_trim/c_pad,b_white,w_180,h_180/f_png', src.isotipo),
+  // Íconos locales (public/), hechos a partir del isotipo. /favicon.ico lo piden solos navegadores y buscadores
+  favicon: '/favicon-96.png',
+  appleTouch: '/apple-touch-icon.png',
   og: cld('c_fill,g_face,w_1200,h_630/f_jpg,q_auto', src.jessica),
   schemaLogo: cld('e_trim/f_png', src.isotipo),
   schemaImages: [

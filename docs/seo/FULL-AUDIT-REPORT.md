@@ -1,53 +1,95 @@
-# Auditoría SEO + búsqueda con IA — jessicaramirezpsicologa.com
+# Auditoría SEO + búsqueda con IA: jessicaramirezpsicologa.com
 
-Fecha: 17 de diciembre de 2026 · Auditado en local (build de producción, antes de publicar) · 6 páginas
-Tipo de negocio: **servicio local de salud** (psicóloga con consultorio físico en San José + atención en línea a todo Costa Rica)
+Fecha: 19 de diciembre de 2026 · Auditado **en vivo** · 5 páginas del sitemap
+Tipo de negocio: servicio local de salud (consultorio en San José + atención en línea a todo Costa Rica)
+Auditoría anterior: 17 de diciembre (en local, antes de publicar), 88/100
 
-## Puntuación estimada: 88 / 100
+## Puntuación: 87 / 100
 
 | Categoría | Peso | Nota | Comentario |
 |---|---|---|---|
-| SEO técnico | 22 % | 94 | Canonical, sitemap con lastmod, robots, 404 noindex, HTTPS/headers listos para Cloudflare |
-| Contenido (E-E-A-T) | 23 % | 78 | Credenciales fuertes (código 10831, universidad, enfoque). Páginas de servicio de ~400–500 palabras |
-| On-page | 20 % | 93 | Títulos ≤60 con "psicóloga" + "San José", un H1, H2 descriptivos, enlazado interno completo |
-| Datos estructurados | 10 % | 96 | @graph enlazado: negocio, persona, sitio, página, servicio con precios en CRC, breadcrumb, FAQ |
-| Rendimiento | 10 % | 90 | Lighthouse mobile 94–98 (local, sin brotli). CLS 0, TBT ≈0. LCP 2.1–2.9 s simulado |
-| Búsqueda con IA (GEO) | 10 % | 88 | llms.txt, robots que permite bots de búsqueda IA, FAQ en texto y JSON-LD, datos atómicos |
-| Imágenes | 5 % | 82 | Alt descriptivos, srcset, f_auto/q_auto. La foto principal es de baja resolución (720 px) |
+| SEO técnico | 22 % | 90 | Indexable, canonicals y `www` correctos. Resta el enlace de correo roto por Cloudflare |
+| Contenido (E-E-A-T) | 23 % | 80 | Credenciales, precios y duración claros. Faltan años de experiencia y páginas por tema |
+| On-page | 20 % | 92 | Títulos de 50 a 58 caracteres, un H1 por página, enlaces internos completos |
+| Datos estructurados | 10 % | 93 | JSON-LD legible y enlazado. Declara Heredia, que no aparece en el texto |
+| Rendimiento | 10 % | 84 | 92 en la medición más limpia, 75 a 83 en las demás. CLS 0 |
+| Búsqueda con IA | 10 % | 82 | Bots con acceso y `llms.txt`. Casi sin menciones de terceros |
+| Imágenes | 5 % | 92 | WebP, srcset, alt descriptivos, 3 a 69 KB |
 
-Accesibilidad: axe-core WCAG 2.2 AA → 0 violaciones en las 6 páginas (375 y 1280 px). Lighthouse Accesibilidad 100.
-
-## Lo que ya está bien
-
-- **Intención de búsqueda resuelta por página:** "terapia de pareja San José", "psicóloga ansiedad San José", "psicóloga en línea Costa Rica" tienen URL, H1, título y descripción propios.
-- **Precio visible** sin abrir nada (sección de precios + FAQ 4 y 5 abiertas). Es lo que más preguntan las personas y los asistentes.
-- **NAP idéntico** en todo el sitio y en el JSON-LD (sale de `site.ts`).
-- **Entidades claras para Google y la IA:** `MedicalBusiness` + `Person` (con credencial y `knowsAbout`) + `Offer` con precio en CRC + `Service` por página + `FAQPage`.
-- **llms.txt** generado desde los mismos datos: un asistente puede leer en una sola petición quién es, dónde está, cuánto cuesta y cómo agendar.
-- **robots.txt** permite explícitamente a OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, Google-Extended, Applebot y demás.
-- Sin AggregateRating propio (evita penalización por reseñas autoservidas).
+La nota es una estimación propia, no un dato de Google. Baja un punto porque ahora se mide el sitio publicado, con los scripts que agrega Cloudflare y con el sitio viejo compitiendo.
 
 ## Hallazgos
 
+### Crítico
+
+**1. El sitio anterior sigue activo y contradice al nuevo.**
+`psicologajessicaramirezcr.com` (Netlify) responde 200, sin redirección, canonical ni `noindex`. Tiene 15 páginas de servicio en línea.
+- Compite por el nombre de Jessica y por "terapia de pareja", ansiedad, pánico y estrés.
+- La presenta como **"Dra."**; el sitio nuevo dice "Licenciada". Un asistente de IA puede citar el dato incorrecto.
+- Muestra una sección "Seguros médicos aceptados"; el nuevo aclara que no está afiliada y que trabaja por reembolso.
+
 ### Alto
-1. **Cloudflare puede bloquear los bots de IA por defecto.** Los dominios nuevos en Cloudflare traen activado el bloqueo de crawlers de IA y un "robots.txt administrado" que puede anteponer `Disallow` a GPTBot, ClaudeBot, etc. Si queda activo, el robots.txt del sitio no sirve. → Revisar *AI Crawl Control* y *Manage robots.txt* al publicar (ver ACTION-PLAN).
-2. **ChatGPT y Copilot buscan con el índice de Bing.** Sin Bing Webmaster Tools el sitio tarda más en aparecer ahí. → Registrar el sitio en Bing (se importa desde Search Console) y activar IndexNow / Crawler Hints en Cloudflare.
-3. **Google Business Profile sin enlace al sitio y con nombre distinto** ("Psicóloga Jessica Ramirez B.", sin tilde). Para el pack local y para Gemini/AI Overviews, el perfil y el sitio deben coincidir. El pin parece estar ~5 km fuera de Barrio González Lahmann.
+
+**2. Cloudflare rompe el enlace de correo.**
+La función *Email Address Obfuscation* cambia el `mailto:` por `/cdn-cgi/l/email-protection`, que responde 404. Ocurre en las 5 páginas. Con JavaScript se repara solo, pero los rastreadores que no lo ejecutan ven un enlace roto y no leen el correo. Además agrega un script a cada página.
+
+**3. Los directorios dominan las búsquedas y Jessica no aparece en ellos.**
+En "terapia de pareja San José" y "psicóloga ansiedad San José", los resultados fueron casi todos de **Psychology Today Costa Rica** y **Psicología y Mente**. Al buscar "Jessica Ramírez Bustos psicóloga Costa Rica" no salió ningún perfil suyo ni su sitio. La búsqueda se hizo con un buscador desde EE. UU.; no equivale a la posición en Google Costa Rica.
+
+**4. Faltan páginas para temas que sí atiende.**
+Depresión, duelo y estrés postraumático aparecen solo como etiquetas en el inicio. El sitio viejo tiene una página para cada uno. Al redirigirlo, esas URL irán a `/#servicios`, y Google suele dar poco valor a una redirección hacia una página que no trata el mismo tema.
 
 ### Medio
-4. **Contenido de servicio algo corto** (~400–500 palabras). Para competir en "terapia de pareja San José" conviene, tras la aprobación de la clienta, sumar 2–3 preguntas reales por servicio y un párrafo de "qué esperar en la primera sesión" con datos concretos (duración, modalidad, plataforma).
-5. **Faltan datos que las personas y la IA preguntan:** duración de la sesión, plataforma en línea, días exactos del jueves. Están como TODO en `site.ts`; al llenarlos aparecen solos en la página, el FAQ, el JSON-LD y llms.txt.
-6. **Instagram sin confirmar** en `sameAs`. Un perfil equivocado debilita la entidad.
-7. **Foto principal de 720 px con marca de agua** (recortada). Una foto profesional nítida mejora LCP percibido, Discover/imágenes y confianza.
+
+**5. Dirección inconsistente con el perfil de Google.** El sitio publica la dirección. Según las notas del proyecto, el perfil está como "área de servicio", sin dirección. Eso limita aparecer en el mapa. No se verificó de nuevo en esta auditoría.
+
+**6. Heredia está en los datos estructurados, pero no en el texto.** `areaServed` la incluye y ninguna página la menciona. Conviene quitarla o publicar la información real de esa sede.
+
+**7. E-E-A-T incompleto.** No se indican años de experiencia, ni institución y año de las certificaciones, ni un enlace para comprobar la colegiatura. En salud, Google es más exigente con estas señales.
+
+**8. Trabajo de CPU al cargar en celulares.** El bloqueo (TBT) fue de 250 ms en la medición más limpia y de 500 a 900 ms en las demás. Casi todo es cálculo de estilos y diseño, no JavaScript. Los scripts de [ReviewCard.astro](../../src/components/ui/ReviewCard.astro) y [BaseLayout.astro](../../src/layouts/BaseLayout.astro) fuerzan parte de ese cálculo al alternar lecturas y escrituras dentro de un bucle.
 
 ### Bajo
-8. LCP depende de un segundo origen (Cloudinary). Si tras publicar Lighthouse mobile baja de 95, servir la foto del hero desde el mismo dominio (astro:assets) ahorra la conexión extra.
-9. Citas en directorios (NAP igual): Colegio de Profesionales en Psicología, Doctoralia, HuliHealth, Páginas Amarillas CR, Bing Places, Apple Business Connect.
 
-## Búsqueda con IA (ChatGPT, Perplexity, Gemini, Claude): cómo la eligen
+**9.** Falta la cabecera `Strict-Transport-Security` (HSTS).
+**10.** `/favicon.ico` responde 404. El ícono declarado en el HTML sí funciona, pero depende de Cloudinary.
+**11.** `lastmod` es la fecha del build en todas las páginas, incluso en las que no cambiaron. Google puede dejar de tomarlo en cuenta.
+**12.** Las fotos de `/fotos/` se guardan en caché solo 4 horas.
 
-Los asistentes recomiendan a quien pueden **verificar en varias fuentes coincidentes**:
-1. Perfil de Google y Bing Places completos, con el sitio enlazado y reseñas recientes que mencionen el servicio ("terapia de pareja", "ansiedad").
-2. Un sitio con datos atómicos y citables: nombre, credencial, dirección, precio, horario y forma de agendar en texto plano (✔ ya está).
-3. Menciones de terceros: directorio del Colegio, Doctoralia, medios locales, Facebook con el mismo NAP.
-4. Acceso de rastreo: robots + Cloudflare sin bloqueo (punto 1).
+### Actualización del mismo día
+
+- **6, 10, 11 y 12 corregidos** en el código. Se aplican al publicar.
+- **8 corregido, sin mejora de tiempo medible.** Los recálculos de diseño en el inicio bajaron de 32 a 19, pero la duración quedó dentro de la variación normal. En esa prueba (CPU 4 veces más lenta, 8 cargas por versión) el bloqueo típico fue de 1 a 70 ms, antes y después. El TBT alto de Lighthouse se debió sobre todo a la lentitud de la PC: no es un problema prioritario.
+- **1 sin resolver:** quien administra el sitio viejo no responde.
+- **4 fuera del alcance** contratado.
+
+## Lo que está bien
+
+- Las 5 páginas responden 200, sin `noindex` ni bloqueos. `robots.txt` no tiene ningún `Disallow`.
+- `www`, `http` y la barra final redirigen a la dirección correcta. Las páginas inexistentes devuelven 404 real.
+- Lighthouse en las 4 páginas principales: **accesibilidad 100, SEO 100, buenas prácticas 100**.
+- El HTML completo se entrega sin depender de JavaScript. La portada pesa 31 KB comprimida.
+- Precio, duración, horario, modalidad y colegiatura en texto visible, en JSON-LD y en `llms.txt`.
+- No se usa `AggregateRating` con reseñas propias, lo que respeta las reglas de Google.
+
+## Rendimiento móvil (Lighthouse, laboratorio)
+
+| Página | Nota | LCP | TBT | CLS | Índice del equipo |
+|---|---|---|---|---|---|
+| Inicio, 1.ª | 77 | 2,5 s | 750 ms | 0 | 783 |
+| Inicio, 2.ª | 83 | 2,5 s | 500 ms | 0 | 734 |
+| **Inicio, 3.ª** | **92** | **2,5 s** | **250 ms** | **0** | **1384** |
+| Pareja, 1.ª | 75 | 2,9 s | 820 ms | 0 | 1034 |
+| Pareja, 2.ª | 83 | 1,0 s | 700 ms | 0 | 911 |
+| Ansiedad | 80 | 1,0 s | 840 ms | 0 | 894 |
+| En línea | 79 | 1,1 s | 900 ms | 0 | 675 |
+
+Un índice bajo significa que la PC estaba lenta, y eso infla el TBT. La medición más confiable es la de índice 1384. Meta de Google para LCP: 2,5 s o menos.
+
+## Límites de esta auditoría
+
+- **Sin datos reales de usuarios:** no hay credenciales de Google y PageSpeed respondió "cuota agotada".
+- **Sin datos de Search Console ni Bing:** el estado de indexación se conoce solo por las capturas.
+- **Sin análisis de enlaces entrantes:** faltan las claves de Moz o Bing.
+- **Perfil de Google:** no se revisó directamente.
+- **Bots de IA:** se probaron imitando su identificación. Cloudflare registró visitas reales de OpenAI.

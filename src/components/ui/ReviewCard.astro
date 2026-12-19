@@ -85,14 +85,17 @@ const id = `resena-${review.nombre.toLowerCase().normalize('NFD').replace(/[^a-z
   const textOf = (btn: HTMLButtonElement) => document.getElementById(btn.getAttribute('aria-controls') || '')
 
   const measure = () => {
-    for (const btn of toggles) {
+    // En tres pasadas (recortar, medir, aplicar) para que el navegador calcule el diseño una sola vez
+    const cards = toggles.flatMap((btn) => {
       const text = textOf(btn)
-      if (!text || btn.getAttribute('aria-expanded') === 'true') continue
-      text.dataset.clamped = 'true'
-      const overflows = text.scrollHeight - text.clientHeight > 4
-      btn.hidden = !overflows
-      if (!overflows) text.dataset.clamped = 'false'
-    }
+      return text && btn.getAttribute('aria-expanded') !== 'true' ? [{ btn, text }] : []
+    })
+    for (const { text } of cards) text.dataset.clamped = 'true'
+    const overflows = cards.map(({ text }) => text.scrollHeight - text.clientHeight > 4)
+    cards.forEach(({ btn, text }, i) => {
+      btn.hidden = !overflows[i]
+      if (!overflows[i]) text.dataset.clamped = 'false'
+    })
   }
 
   for (const btn of toggles) {

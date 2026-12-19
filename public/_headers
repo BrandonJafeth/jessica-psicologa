@@ -1,6 +1,10 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Fotos: 30 días. El nombre no cambia solo: si se reemplaza una foto, subirla con otro nombre
+/fotos/*
+  Cache-Control: public, max-age=2592000
+
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

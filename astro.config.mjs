@@ -17,8 +17,8 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/404'),
-      // Fecha del build como lastmod: ayuda a Google, Bing (IndexNow) y asistentes a detectar cambios
-      lastmod: new Date(),
+      // Sin lastmod a propósito: la fecha del build marcaba como cambiadas páginas que no cambiaron,
+      // y Google deja de usar el dato cuando no es fiable.
     }),
   ],
   vite: { plugins: [tailwindcss()] },

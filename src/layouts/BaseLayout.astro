@@ -72,7 +72,8 @@ const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site)
       )
     }
 
-    <link rel="icon" type="image/png" sizes="64x64" href={images.favicon} />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href={images.favicon} />
     <link rel="apple-touch-icon" href={images.appleTouch} />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
@@ -130,7 +131,9 @@ const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site)
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       if ('IntersectionObserver' in window && !reduce) {
         const vh = window.innerHeight
-        for (const el of els) if (el.getBoundingClientRect().top < vh) el.classList.add('visible')
+        // Primero se mide todo y después se cambia: alternar obliga al navegador a recalcular la página cada vez
+        const onScreen = els.filter((el) => el.getBoundingClientRect().top < vh)
+        for (const el of onScreen) el.classList.add('visible')
         document.documentElement.classList.add('reveal-on')
         const io = new IntersectionObserver(
           (entries) => {

@@ -142,6 +142,16 @@ describe.skipIf(!hasDist)('HTML generado en dist/', () => {
     )
   })
 
+  it('el sitemap no declara lastmod con la fecha del build', () => {
+    expect(readFileSync(join(DIST, 'sitemap-0.xml'), 'utf-8')).not.toContain('<lastmod>')
+  })
+
+  it('los íconos declarados existen en el propio sitio', () => {
+    const icons = docs['index.html'].querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]')
+    expect(icons.length).toBeGreaterThanOrEqual(3)
+    for (const l of icons) expect(existsSync(join(DIST, l.getAttribute('href')!)), l.getAttribute('href')).toBe(true)
+  })
+
   it('el año del © es el actual', () => {
     expect(docs['index.html'].querySelector('footer')?.text).toContain(`© ${new Date().getFullYear()}`)
   })
