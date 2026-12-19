@@ -4,19 +4,29 @@ Fecha: 19 de diciembre de 2026 · Auditado **en vivo** · 5 páginas del sitemap
 Tipo de negocio: servicio local de salud (consultorio en San José + atención en línea a todo Costa Rica)
 Auditoría anterior: 17 de diciembre (en local, antes de publicar), 88/100
 
-## Puntuación: 87 / 100
+## Puntuación: 89 / 100 (antes de las correcciones del día: 87)
 
 | Categoría | Peso | Nota | Comentario |
 |---|---|---|---|
-| SEO técnico | 22 % | 90 | Indexable, canonicals y `www` correctos. Resta el enlace de correo roto por Cloudflare |
+| SEO técnico | 22 % | 94 | Indexable, canonicals, `www`, correo e íconos correctos. Falta HSTS |
 | Contenido (E-E-A-T) | 23 % | 80 | Credenciales, precios y duración claros. Faltan años de experiencia y páginas por tema |
 | On-page | 20 % | 92 | Títulos de 50 a 58 caracteres, un H1 por página, enlaces internos completos |
-| Datos estructurados | 10 % | 93 | JSON-LD legible y enlazado. Declara Heredia, que no aparece en el texto |
-| Rendimiento | 10 % | 84 | 92 en la medición más limpia, 75 a 83 en las demás. CLS 0 |
+| Datos estructurados | 10 % | 95 | JSON-LD legible y enlazado, coincide con el texto visible |
+| Rendimiento | 10 % | 90 | 92 en la medición más limpia. CLS 0 y LCP de 2,5 s, justo en el límite |
 | Búsqueda con IA | 10 % | 82 | Bots con acceso y `llms.txt`. Casi sin menciones de terceros |
 | Imágenes | 5 % | 92 | WebP, srcset, alt descriptivos, 3 a 69 KB |
 
-La nota es una estimación propia, no un dato de Google. Baja un punto porque ahora se mide el sitio publicado, con los scripts que agrega Cloudflare y con el sitio viejo compitiendo.
+La nota es una estimación propia, no un dato de Google.
+
+**Por qué Contenido tiene 80.** Reparto aproximado de los 20 puntos que faltan:
+
+| Falta | Puntos |
+|---|---|
+| Años de experiencia de Jessica | 6 |
+| Páginas de depresión, duelo y estrés postraumático (fuera del alcance) | 4 |
+| Respuestas más concretas: plataforma de las videollamadas, política de cancelación, qué pasa en la primera sesión | 4 |
+| Institución y año de las certificaciones | 3 |
+| Enlace para comprobar la colegiatura | 3 |
 
 ## Hallazgos
 
@@ -58,7 +68,8 @@ Depresión, duelo y estrés postraumático aparecen solo como etiquetas en el in
 
 ### Actualización del mismo día
 
-- **6, 10, 11 y 12 corregidos** en el código. Se aplican al publicar.
+- **2 corregido:** las 5 páginas muestran el correo como enlace normal y ya no cargan el script de Cloudflare.
+- **6, 10, 11 y 12 corregidos** y publicados.
 - **8 corregido, sin mejora de tiempo medible.** Los recálculos de diseño en el inicio bajaron de 32 a 19, pero la duración quedó dentro de la variación normal. En esa prueba (CPU 4 veces más lenta, 8 cargas por versión) el bloqueo típico fue de 1 a 70 ms, antes y después. El TBT alto de Lighthouse se debió sobre todo a la lentitud de la PC: no es un problema prioritario.
 - **1 sin resolver:** quien administra el sitio viejo no responde.
 - **4 fuera del alcance** contratado.

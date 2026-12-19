@@ -10,7 +10,6 @@ Actualizado: 19 de diciembre de 2026
 - [ ] Mantener pagado el dominio viejo al menos un año.
 
 ## Alto: esta semana
-- [ ] Cloudflare: apagar **Email Address Obfuscation** (en *Security → Settings*, o *Scrape Shield*).
 - [ ] Solicitar indexación de las 4 páginas principales en Search Console y en Bing.
 - [ ] Crear perfiles en **Psychology Today Costa Rica** y **Psicología y Mente**, con el mismo nombre, teléfono, dirección y enlace al sitio. Revisar costo antes de contratar.
 - [ ] Perfil de Google: enlazar el sitio, nombre con tilde, servicios, 10+ fotos. Decidir si se muestra la dirección.
@@ -31,6 +30,7 @@ Actualizado: 19 de diciembre de 2026
 - Páginas de **depresión**, **duelo** y **estrés postraumático**.
 
 ## Hecho
+- [x] Cloudflare: **Email Address Obfuscation** apagado; el correo se lee en las 5 páginas.
 - [x] Favicon e íconos servidos desde el propio sitio.
 - [x] `lastmod` quitado del sitemap.
 - [x] Caché de 30 días para `/fotos/*`. Al reemplazar una foto, usar otro nombre de archivo.
