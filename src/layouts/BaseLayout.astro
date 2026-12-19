@@ -12,7 +12,7 @@ import Navbar from '@/components/Navbar.astro'
 import Footer from '@/components/Footer.astro'
 import WhatsAppFloat from '@/components/WhatsAppFloat.astro'
 import SchemaOrg from '@/components/SchemaOrg.astro'
-import { images, site, type WaKey } from '@/data/site'
+import { alts, images, site, type WaKey } from '@/data/site'
 import type { Faq } from '@/data/faqs'
 
 interface Props {
@@ -86,7 +86,7 @@ const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site)
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Dra. Jessica Ramírez, psicóloga en San José" />
+    <meta property="og:image:alt" content={alts.jessica} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />

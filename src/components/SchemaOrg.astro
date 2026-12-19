@@ -45,7 +45,8 @@ const business: Record<string, unknown> = {
   '@type': ['MedicalBusiness', 'MedicalOrganization'],
   '@id': ids.business,
   name: site.brand,
-  alternateName: [professional.name, 'Psicóloga Jessica Ramírez'],
+  // Sin tilde: así está escrito su perfil de Google
+  alternateName: ['Psicóloga Jessica Ramirez B.', 'Psicóloga Jessica Ramírez', professional.personName],
   url: home,
   logo: images.schemaLogo,
   image: images.schemaImages,
@@ -93,7 +94,7 @@ const person = {
   '@type': 'Person',
   '@id': ids.person,
   name: professional.personName,
-  honorificPrefix: professional.honorific,
+  alternateName: site.shortName,
   jobTitle: professional.profession,
   image: images.og,
   url: `${site.domain}/#sobre-mi`,

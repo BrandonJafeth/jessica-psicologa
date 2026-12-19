@@ -9,13 +9,13 @@ import { seo } from '@/data/seo'
 
 export const GET: APIRoute = () => {
   const url = (path: string) => `${site.domain}${path === '/' ? '/' : path}`
-  const body = `# ${professional.name} — Psicóloga en San José, Costa Rica
+  const body = `# ${professional.name} — San José, Costa Rica
 
 > ${professional.profession} (${professional.degree}) para adultos y parejas. Terapia presencial en ${contact.neighborhood}, San José, y en línea por videollamada para todo Costa Rica. Enfoque: ${professional.approach}. Código profesional ${professional.code} del ${professional.college}. ${google.rating} ★ en Google con ${google.reviewCount} reseñas.
 
 ## Datos clave
 
-- Nombre: ${professional.name}
+- Nombre: ${professional.name} (nombre completo: ${professional.personName})
 - Profesión: ${professional.profession} · ${professional.degree}
 - Código profesional: ${professional.code} (${professional.college})
 - Formación: ${professional.university}

@@ -5,7 +5,7 @@
 
 export const site = {
   domain: 'https://jessicaramirezpsicologa.com',
-  brand: 'Dra. Jessica Ramírez Bustos — Psicóloga',
+  brand: 'Psicóloga Jessica Ramírez B.',
   shortName: 'Jessica Ramírez B.',
   description:
     'Psicóloga clínica en San José para adultos y parejas. Terapia presencial y en línea. 5,0 ★ en Google. Escríbeme por WhatsApp.',
@@ -18,9 +18,10 @@ export const site = {
 
 /* ── NAP: escribir IDÉNTICO en todo el sitio ── */
 export const professional = {
-  name: 'Dra. Jessica Ramírez Bustos',
+  /** Igual que en su perfil de Google. Es licenciada: no usar "Dra." (el logo la trae, pero es una imagen) */
+  name: 'Psicóloga Jessica Ramírez B.',
+  /** Nombre completo, como aparece en el Colegio: solo para textos legales y datos estructurados */
   personName: 'Jessica Ramírez Bustos',
-  honorific: 'Dra.',
   profession: 'Psicóloga clínica',
   degree: 'Licenciada en Psicología',
   code: '10831',
@@ -130,7 +131,7 @@ export const whatsapp = {
     ansiedad: 'Hola, me gustaría agendar una cita por ansiedad y estrés con la psicóloga Jessica Ramírez',
     enLinea: 'Hola, me gustaría agendar una cita de terapia en línea con la psicóloga Jessica Ramírez',
   },
-  ariaLabel: 'Escribir por WhatsApp a la Dra. Jessica Ramírez (se abre en una pestaña nueva)',
+  ariaLabel: 'Escribir por WhatsApp a la psicóloga Jessica Ramírez B. (se abre en una pestaña nueva)',
 }
 
 export type WaKey = keyof typeof whatsapp.messages
@@ -222,8 +223,8 @@ export const heroImage = {
 }
 
 export const alts = {
-  jessica: 'Dra. Jessica Ramírez, psicóloga en San José',
-  consultorio: 'Consultorio de psicología de la Dra. Jessica Ramírez en Barrio González Lahmann, San José',
+  jessica: 'Jessica Ramírez B., psicóloga en San José',
+  consultorio: 'Consultorio de la psicóloga Jessica Ramírez B. en Barrio González Lahmann, San José',
   espacio: 'Espacio de terapia del consultorio de psicología en San José',
   fachada: 'Fachada del consultorio de psicología en Barrio González Lahmann, San José',
 }

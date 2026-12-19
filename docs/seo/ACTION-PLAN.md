@@ -11,7 +11,7 @@
 - [ ] **Google Search Console:** verificar dominio, enviar `/sitemap-index.xml`, pedir indexación de las 4 páginas principales.
 - [ ] **Bing Webmaster Tools:** importar desde Search Console y enviar el sitemap (alimenta ChatGPT Search y Copilot).
 - [ ] Cloudflare → **Crawler Hints** activado (envía IndexNow a Bing/Yandex en cada cambio).
-- [ ] **Google Business Profile:** sitio web, nombre "Dra. Jessica Ramírez Bustos — Psicóloga" (o el más cercano que permita la política de nombres), categoría principal "Psicólogo", secundarias "Psicoterapeuta" y "Consejero matrimonial" si aplican, servicios con precio, horario, revisar pin, 10+ fotos reales.
+- [ ] **Google Business Profile:** sitio web, nombre "Psicóloga Jessica Ramírez B." (igual que en el sitio; hoy está sin tilde), categoría principal "Psicólogo", secundarias "Psicoterapeuta" y "Consejero matrimonial" si aplican, servicios con precio, horario, revisar pin, 10+ fotos reales.
 - [ ] Validar el JSON-LD en Rich Results Test y Schema Markup Validator (las 5 páginas).
 - [x] Confirmar Instagram profesional y corregir `social.instagram` en `site.ts`.
 

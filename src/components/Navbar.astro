@@ -1,5 +1,5 @@
 ---
-import { images, nav, waLink, whatsapp, type WaKey } from '@/data/site'
+import { images, nav, professional, waLink, whatsapp, type WaKey } from '@/data/site'
 import Icon from './ui/Icon.astro'
 import WhatsAppIcon from './ui/WhatsAppIcon.astro'
 
@@ -17,19 +17,19 @@ const hrefFor = (hash: string) => (isHome ? `#${hash}` : `/#${hash}`)
     <a
       href="/"
       class="flex shrink-0 items-center gap-2.5 rounded-lg"
-      aria-label="Dra. Jessica Ramírez Bustos, psicóloga — ir al inicio"
+      aria-label="Psicóloga Jessica Ramírez B. — ir al inicio"
     >
       <!-- Desktop: imagotipo completo con sus colores originales -->
       <img
         src={images.logoHeader}
-        alt=""
+        alt={professional.name}
         width="696"
         height="96"
         class="hidden h-10 w-auto xl:block xl:h-11"
         decoding="async"
       />
       <!-- Mobile / tablet: isotipo + nombre en Fraunces -->
-      <img src={images.isotipoHeader} alt="" width="240" height="80" class="h-8 w-auto xl:hidden" decoding="async" />
+      <img src={images.isotipoHeader} alt={professional.name} width="240" height="80" class="h-8 w-auto xl:hidden" decoding="async" />
       <span class="font-heading hidden text-lg leading-tight font-semibold text-foreground sm:inline lg:hidden">
         Jessica Ramírez B.
       </span>

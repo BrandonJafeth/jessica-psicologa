@@ -109,6 +109,10 @@ describe.skipIf(!hasDist)('HTML generado en dist/', () => {
         expect(bad).toEqual([])
       })
 
+      it('no usa el título "Dra." (Jessica es licenciada)', () => {
+        expect(doc().outerHTML).not.toMatch(/\bDra\b|\bDoctora\b|honorificPrefix/)
+      })
+
       it('JSON-LD válido con el negocio', () => {
         const scripts = doc().querySelectorAll('script[type="application/ld+json"]')
         expect(scripts).toHaveLength(1)
@@ -146,7 +150,8 @@ describe.skipIf(!hasDist)('HTML generado en dist/', () => {
 describe.skipIf(!hasDist)('Archivos para buscadores y asistentes de IA', () => {
   it('llms.txt existe y trae NAP, precios y enlace de WhatsApp desde site.ts', () => {
     const txt = readFileSync(join(DIST, 'llms.txt'), 'utf-8')
-    expect(txt).toContain('Dra. Jessica Ramírez Bustos')
+    expect(txt).toContain('Psicóloga Jessica Ramírez B.')
+    expect(txt).not.toMatch(/\bDra\b/)
     expect(txt).toContain('6059-8765')
     expect(txt).toContain('₡33.000')
     expect(txt).toContain('₡40.000')

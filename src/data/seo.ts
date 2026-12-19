@@ -32,11 +32,11 @@ export const seo = {
     path: '/privacidad',
     title: 'Política de privacidad | Psicóloga Jessica Ramírez',
     description:
-      'Cómo se manejan tus datos en el sitio de la Dra. Jessica Ramírez Bustos, psicóloga en San José.',
+      'Cómo se manejan tus datos en el sitio de la psicóloga Jessica Ramírez B., en San José.',
   },
   notFound: {
     path: '/404',
     title: 'Página no encontrada | Psicóloga Jessica Ramírez',
-    description: 'Esta página no existe. Vuelve al inicio o escribe por WhatsApp a la Dra. Jessica Ramírez.',
+    description: 'Esta página no existe. Vuelve al inicio o escribe por WhatsApp a la psicóloga Jessica Ramírez B.',
   },
 } as const

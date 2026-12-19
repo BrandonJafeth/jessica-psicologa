@@ -1,4 +1,4 @@
-# Dra. Jessica Ramírez Bustos — Psicóloga (sitio web)
+# Psicóloga Jessica Ramírez B. (sitio web)
 
 Sitio estático en **Astro 5 + Tailwind CSS v4**, sin islas ni frameworks de JS, listo para **Cloudflare Pages**.
 Dominio final: <https://jessicaramirezpsicologa.com>
