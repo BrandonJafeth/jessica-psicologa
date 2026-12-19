@@ -58,9 +58,20 @@ const reasons = [
           { label: professional.university, icon: 'graduation-cap' },
           { label: professional.approach, icon: 'lightbulb' },
           { label: `Colegiatura ${professional.code}`, icon: 'badge-check' },
-          ...professional.certifications.map((label) => ({ label, icon: 'badge-check' as const })),
         ]}
       />
+
+      <h3 class="mt-10 text-2xl font-medium text-foreground">Certificaciones</h3>
+      <ul class="mt-4 max-w-prose divide-y divide-foreground/10">
+        {
+          professional.certifications.map((c) => (
+            <li class="flex gap-4 py-2.5 text-base leading-relaxed text-foreground">
+              <span class="font-heading w-11 shrink-0 font-medium text-primary-strong">{c.year}</span>
+              <span>{c.name}</span>
+            </li>
+          ))
+        }
+      </ul>
 
       <h3 class="mt-10 text-2xl font-medium text-foreground">Por qué elegirme</h3>
       <ul class="mt-5 space-y-4">

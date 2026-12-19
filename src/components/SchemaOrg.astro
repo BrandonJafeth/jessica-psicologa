@@ -119,10 +119,11 @@ const person = {
       credentialCategory: `Código profesional ${professional.code}`,
       recognizedBy: { '@type': 'Organization', name: professional.college },
     },
-    ...professional.certifications.map((name) => ({
+    ...professional.certifications.map((c) => ({
       '@type': 'EducationalOccupationalCredential',
       credentialCategory: 'certificate',
-      name,
+      name: c.name,
+      dateCreated: String(c.year),
     })),
   ],
   sameAs: [social.facebook, social.instagram, social.tiktok],

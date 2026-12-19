@@ -73,10 +73,16 @@ describe.skipIf(!hasDist)('HTML generado en dist/', () => {
           .filter((a) => /wa\.me|whatsapp\.com/.test(a.getAttribute('href') ?? ''))
         expect(wa.length).toBeGreaterThan(0)
         for (const a of wa) {
-          expect(a.getAttribute('href')).toBe(waLink(waKeyByFile[file]))
+          const href = a.getAttribute('href')
+          if (!(file === 'index.html' && href === waLink('charlas'))) expect(href).toBe(waLink(waKeyByFile[file]))
           expect(a.getAttribute('target')).toBe('_blank')
           expect(a.getAttribute('rel')).toContain('noopener')
         }
+      })
+
+      it('charlas y talleres tiene su propio enlace de WhatsApp, solo en Inicio', () => {
+        const n = doc().querySelectorAll('a').filter((a) => a.getAttribute('href') === waLink('charlas')).length
+        expect(n).toBe(file === 'index.html' ? 1 : 0)
       })
 
       it('imágenes con alt y dimensiones', () => {

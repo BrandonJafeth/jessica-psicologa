@@ -30,8 +30,16 @@ export const professional = {
   /** Año en que se graduó y empezó a dar terapia, según Jessica. Se publica el año, no "X años", para que no caduque */
   since: 2017,
   approach: 'Terapia Cognitivo Conductual',
-  /** Confirmadas por Jessica. TODO: nombre exacto, institución y año de cada una */
-  certifications: ['Certificación en adopción', 'Certificación para laborar en centros educativos'],
+  /** Nombre y año según su currículum (diciembre de 2026), de la más reciente a la más antigua */
+  certifications: [
+    { name: 'Regulación emocional para pacientes con estrés postraumático o trauma', year: 2024 },
+    { name: 'Intervención contextual en la ansiedad', year: 2024 },
+    { name: 'Idoneidad mental para trabajar en centros educativos públicos y privados (EIMCAI)', year: 2024 },
+    { name: 'Evaluación de idoneidad mental para solicitantes de adopción (EIMPSA)', year: 2023 },
+    { name: 'Prevención, detección y tratamiento de los trastornos de la conducta alimentaria', year: 2022 },
+    { name: 'Terapia focalizada en las emociones para parejas', year: 2021 },
+    { name: 'Abordaje cognitivo conductual del trastorno de ansiedad generalizada', year: 2019 },
+  ],
 } as const
 
 export const contact = {
@@ -134,6 +142,7 @@ export const whatsapp = {
     pareja: 'Hola, me gustaría agendar una cita de terapia de pareja con la psicóloga Jessica Ramírez',
     ansiedad: 'Hola, me gustaría agendar una cita por ansiedad y estrés con la psicóloga Jessica Ramírez',
     enLinea: 'Hola, me gustaría agendar una cita de terapia en línea con la psicóloga Jessica Ramírez',
+    charlas: 'Hola, me gustaría consultar por una charla o taller con la psicóloga Jessica Ramírez',
   },
   ariaLabel: 'Escribir por WhatsApp a la psicóloga Jessica Ramírez B. (se abre en una pestaña nueva)',
 }

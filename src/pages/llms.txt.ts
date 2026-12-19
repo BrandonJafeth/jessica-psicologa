@@ -20,7 +20,7 @@ export const GET: APIRoute = () => {
 - Código profesional: ${professional.code} (${professional.college})
 - Formación: ${professional.university}
 - Experiencia: se graduó en ${professional.since} y desde entonces brinda terapia psicológica
-- Certificaciones: ${professional.certifications.join(' · ')}
+- Certificaciones: ${professional.certifications.map((c) => `${c.name}, ${c.year}`).join(' · ')}
 - Enfoque: ${professional.approach}; formación complementaria en ansiedad, trauma, regulación emocional y terapia de pareja
 - Atiende a: adultos y parejas
 - Modalidades: presencial en San José · en línea por videollamada${session.plataforma ? ` (normalmente por ${session.plataforma})` : ''} para todo Costa Rica. Para terapia de pareja se recomienda la modalidad presencial
@@ -41,6 +41,7 @@ export const GET: APIRoute = () => {
 
 ${services.map((s) => `- [${s.schemaName}](${url(s.href)})`).join('\n')}
 - Otros procesos que acompaña: depresión, procesos de duelo, estrés postraumático, regulación emocional, conflictos familiares, sanación de niñez interior.
+- Charlas y talleres: se consultan por WhatsApp, ${waLink('charlas')}
 
 ## Páginas
 
