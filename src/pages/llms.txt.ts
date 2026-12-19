@@ -19,10 +19,11 @@ export const GET: APIRoute = () => {
 - Profesión: ${professional.profession} · ${professional.degree}
 - Código profesional: ${professional.code} (${professional.college})
 - Formación: ${professional.university}
+- Experiencia: se graduó en ${professional.since} y desde entonces brinda terapia psicológica
 - Certificaciones: ${professional.certifications.join(' · ')}
 - Enfoque: ${professional.approach}; formación complementaria en ansiedad, trauma, regulación emocional y terapia de pareja
 - Atiende a: adultos y parejas
-- Modalidades: presencial en San José · en línea por videollamada${session.plataforma ? ` (${session.plataforma})` : ''} para todo Costa Rica. Para terapia de pareja se recomienda la modalidad presencial
+- Modalidades: presencial en San José · en línea por videollamada${session.plataforma ? ` (normalmente por ${session.plataforma})` : ''} para todo Costa Rica. Para terapia de pareja se recomienda la modalidad presencial
 - Dirección: ${contact.address}
 - Teléfono y WhatsApp: ${contact.phoneDisplay} (${contact.phoneIntl})
 - Correo: ${contact.email}
@@ -30,6 +31,7 @@ export const GET: APIRoute = () => {
 - Horario: ${hours.lines.map((h) => `${h.days}: ${h.time}`).join(' · ')}
 - Precio: terapia individual ${prices.individual} por sesión · terapia de pareja o familiar ${prices.pareja} por sesión
 - Duración: sesión individual de ${session.duracion.individual} minutos · sesión de pareja de ${session.duracion.pareja} minutos
+- Llegadas tarde: con más de ${session.tardanza.minutos} minutos de atraso la cita se cancela; reprogramarla cuesta ${session.tardanza.costo}
 - Idioma: solo español
 - Seguros: por reembolso. ${insuranceNote}
 - Reseñas: ${google.rating} de 5 en Google Maps (${google.reviewCount} reseñas): ${google.mapsUrl}

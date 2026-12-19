@@ -27,6 +27,8 @@ export const professional = {
   code: '10831',
   college: 'Colegio de Profesionales en Psicología de Costa Rica',
   university: 'Universidad Católica de Costa Rica',
+  /** Año en que se graduó y empezó a dar terapia, según Jessica. Se publica el año, no "X años", para que no caduque */
+  since: 2017,
   approach: 'Terapia Cognitivo Conductual',
   /** Confirmadas por Jessica. TODO: nombre exacto, institución y año de cada una */
   certifications: ['Certificación en adopción', 'Certificación para laborar en centros educativos'],
@@ -79,8 +81,10 @@ export const prices = {
 export const session = {
   /** Minutos, confirmados por Jessica. TODO: confirmar si la sesión familiar dura lo mismo que la de pareja */
   duracion: { individual: 45, pareja: 90 },
-  /** TODO: Google Meet / Zoom / WhatsApp. Mientras sea null se dice solo "videollamada". */
-  plataforma: null as string | null,
+  /** La que usa normalmente, según Jessica. Si es null se dice solo "videollamada" */
+  plataforma: 'Google Meet' as string | null,
+  /** Llegadas tarde, según Jessica: pasados estos minutos la cita se cancela y reprogramarla tiene costo */
+  tardanza: { minutos: 10, costo: '₡10.000' },
 }
 
 /** Jessica confirmó que NO está afiliada a aseguradoras: el paciente paga y luego pide el reembolso */

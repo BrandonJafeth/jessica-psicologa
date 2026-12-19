@@ -39,7 +39,7 @@ export const homeFaqs: Faq[] = [
   {
     question: '¿La primera sesión es diferente?',
     answer:
-      'La primera sesión permite conocer el motivo de consulta, explorar tu situación actual y comenzar a establecer los objetivos del proceso terapéutico.',
+      'Sí. Primero nos presentamos y te leo el consentimiento informado, que es como un contrato: explica mi forma de trabajo y las normas de las sesiones. Después conversamos sobre la razón por la que decidiste iniciar el proceso.',
   },
   {
     question: '¿Puedo asistir a terapia de pareja?',
@@ -47,9 +47,8 @@ export const homeFaqs: Faq[] = [
       'Sí. La terapia de pareja ofrece un espacio profesional y neutral para trabajar aspectos de la relación, la comunicación y los conflictos recurrentes.',
   },
   {
-    question: '¿Tienes política de cancelación?',
-    answer:
-      'Sí. Te la explico en la primera sesión, cuando leemos el consentimiento informado, y luego te la envío por correo.',
+    question: '¿Qué pasa si llego tarde? ¿Hay política de cancelación?',
+    answer: `Si llegas más de ${session.tardanza.minutos} minutos tarde, la cita se cancela y hay que reprogramarla, con un costo de ${session.tardanza.costo}. La política completa te la explico en la primera sesión, cuando leemos el consentimiento informado, y luego te la envío por correo.`,
   },
   {
     question: '¿Cómo puedo agendar?',
@@ -102,6 +101,10 @@ export const enLineaFaqs: Faq[] = [
     question: '¿La terapia en línea funciona igual que la presencial?',
     answer:
       'Usamos el mismo enfoque y las mismas herramientas. Lo importante es contar con un espacio privado y una buena conexión.',
+  },
+  {
+    question: '¿Por cuál plataforma son las sesiones en línea?',
+    answer: `Normalmente por ${session.plataforma ?? 'videollamada'}. Antes de la sesión te comparto los datos para conectarte.`,
   },
   {
     question: '¿Cuánto dura una sesión en línea?',

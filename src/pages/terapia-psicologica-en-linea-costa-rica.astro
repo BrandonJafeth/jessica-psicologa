@@ -11,12 +11,12 @@ import SectionHeader from '@/components/ui/SectionHeader.astro'
 import BulletList from '@/components/ui/BulletList.astro'
 import Wave from '@/components/ui/Wave.astro'
 import { enLineaFaqs } from '@/data/faqs'
-import { contact, insuranceNote, prices, session, waLink, whatsapp } from '@/data/site'
+import { contact, insuranceNote, prices, professional, session, waLink, whatsapp } from '@/data/site'
 import { seo } from '@/data/seo'
 
 const page = seo.enLinea
 const crumb = 'Terapia en línea'
-const plataforma = session.plataforma ? ` en ${session.plataforma}` : ''
+const plataforma = session.plataforma ? `, normalmente por ${session.plataforma},` : ''
 ---
 
 <BaseLayout
@@ -40,8 +40,8 @@ const plataforma = session.plataforma ? ` en ${session.plataforma}` : ''
       misma confidencialidad que en el consultorio, sin necesidad de trasladarte.
     </p>
     <p>
-      Soy psicóloga clínica colegiada (código 10831) y trabajo con Terapia Cognitivo Conductual. Atiendo en línea a adultos
-      de todo Costa Rica.
+      Soy psicóloga clínica colegiada (código 10831), doy terapia desde {professional.since} y trabajo con Terapia Cognitivo
+      Conductual. Atiendo en línea a adultos de todo Costa Rica.
     </p>
   </PageHero>
 
