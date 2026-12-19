@@ -186,13 +186,6 @@ const src = {
   isologo: 'v1797564055/isologo-jessica-ramirez-psicologa_gx7v0c.jpg',
 }
 
-/*
- * La foto original de Jessica es de 720×723 y trae una marca de agua abajo a la izquierda.
- * El recorte toma solo la zona superior (y 0–540) para dejarla fuera.
- * TODO: pedir la foto en alta resolución y sin marca de agua.
- */
-const squareCrop = 'c_crop,w_540,h_540,x_72,y_0'
-
 const localPhoto = (name: string) => ({
   src: `/fotos/${name}-1100.webp`,
   srcset: [560, 1100].map((w) => `/fotos/${name}-${w}.webp ${w}w`).join(', '),
@@ -202,10 +195,7 @@ export const images = {
   // Foto del hero: escena completa 3:4 (public/fotos), va a sangre y el recorte lo hace object-fit
   heroSrcset: (widths: number[]) => widths.map((w) => `/fotos/jessica-hero-${w}.webp ${w}w`).join(', '),
   hero: '/fotos/jessica-hero-864.webp',
-  aboutSrcset: (widths: number[]) =>
-    widths.map((w) => `${cld(`${squareCrop}/c_scale,w_${w}/f_auto,q_auto`, src.jessica)} ${w}w`).join(', '),
-  about: cld(`${squareCrop}/f_auto,q_auto`, src.jessica),
-  // Retrato de "Sobre mí" (solo Inicio): recorte cuadrado local de la foto real en el consultorio
+  // Retrato de "Sobre mí" y de las páginas de servicio: recorte cuadrado local de la foto real en el consultorio
   sobreMiSrcset: [360, 540, 800].map((w) => `/fotos/jessica-sobre-mi-${w}.webp ${w}w`).join(', '),
   sobreMi: '/fotos/jessica-sobre-mi-540.webp',
   // Consultorio: versiones 4:3 locales, ampliadas y limpiadas a partir de los originales de Cloudinary (que son pequeños)
