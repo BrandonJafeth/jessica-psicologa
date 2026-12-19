@@ -47,7 +47,7 @@ export const homeFaqs: Faq[] = [
       'Sí. La terapia de pareja ofrece un espacio profesional y neutral para trabajar aspectos de la relación, la comunicación y los conflictos recurrentes.',
   },
   {
-    question: '¿Qué pasa si llego tarde? ¿Hay política de cancelación?',
+    question: '¿Hay política de cancelación o de llegadas tarde?',
     answer: `Si llegas más de ${session.tardanza.minutos} minutos tarde, la cita se cancela y hay que reprogramarla, con un costo de ${session.tardanza.costo}. La política completa te la explico en la primera sesión, cuando leemos el consentimiento informado, y luego te la envío por correo.`,
   },
   {

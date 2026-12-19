@@ -34,10 +34,7 @@ const { faqs, waKey = 'inicio', class: className = '' } = Astro.props
               {before}
               {after !== undefined && (
                 <>
-                  <a href={waLink(waKey)} target="_blank" rel="noopener" class="link" aria-label={`${faq.waLinkText} — ${whatsapp.ariaLabel}`}>
-                    {faq.waLinkText}
-                  </a>
-                  {after}
+                  <a href={waLink(waKey)} target="_blank" rel="noopener" class="link" aria-label={`${faq.waLinkText} — ${whatsapp.ariaLabel}`}>{faq.waLinkText}</a>{after}
                 </>
               )}
             </p>

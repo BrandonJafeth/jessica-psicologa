@@ -16,7 +16,7 @@ const [emailUser, emailDomain] = contact.email.split('@')
       id="contacto-titulo"
     />
 
-    <div class="mt-12 grid grid-cols-1 gap-6 md:mt-14 lg:grid-cols-[0.95fr_1.05fr]">
+    <div class="mt-12 grid grid-cols-1 gap-6 md:mt-14 lg:grid-cols-2">
       <!-- Datos de contacto -->
       <div class="reveal card flex flex-col">
         <div class="space-y-6">
@@ -70,7 +70,7 @@ const [emailUser, emailDomain] = contact.email.split('@')
           </div>
         </div>
 
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <div class="mt-8 flex flex-col sm:flex-row">
           <a
             href={waLink('inicio')}
             target="_blank"
@@ -81,11 +81,49 @@ const [emailUser, emailDomain] = contact.email.split('@')
             <WhatsAppIcon />
             Escribir por WhatsApp
           </a>
+        </div>
+      </div>
+
+      <!-- El lugar: fachada, mapa e indicaciones. En desktop la foto crece hasta cerrar a la altura de la tarjeta -->
+      <div class="reveal flex flex-col" style="--d:.1s">
+        <!-- Mapa con facade (E6): no se carga nada de Google hasta tocar "Ver mapa" -->
+        <figure class="flex flex-1 flex-col">
+          <div
+            class="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-surface shadow-card lg:aspect-auto lg:min-h-[22rem] lg:flex-1"
+            data-map
+          >
+            <img
+              src={images.fachada.src}
+              srcset={images.fachada.srcset}
+              sizes="(min-width: 1024px) 34rem, 90vw"
+              alt={alts.fachada}
+              width="1100"
+              height="825"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 size-full object-cover"
+              data-map-facade
+            />
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm absolute right-4 bottom-4 shadow-card"
+              data-map-button
+              data-src={google.mapEmbedUrl}
+            >
+              <Icon name="map-pin" class="size-[1.125rem]" />
+              Ver mapa
+            </button>
+          </div>
+          <figcaption class="font-heading mt-3 px-2 text-lg text-foreground/85 italic" data-map-caption>
+            Así se ve el consultorio desde el exterior.
+          </figcaption>
+        </figure>
+        <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a
             href={google.directionsUrl}
             target="_blank"
             rel="noopener"
-            class="btn btn-secondary"
+            class="btn btn-secondary grow"
             aria-label="Cómo llegar en Google Maps (se abre en una pestaña nueva)"
           >
             <Icon name="map" class="size-5" />
@@ -97,7 +135,7 @@ const [emailUser, emailDomain] = contact.email.split('@')
                 href={`https://waze.com/ul?ll=${google.geo.lat},${google.geo.lng}&navigate=yes`}
                 target="_blank"
                 rel="noopener"
-                class="btn btn-secondary"
+                class="btn btn-secondary grow"
                 aria-label="Abrir en Waze (se abre en una pestaña nueva)"
               >
                 Abrir en Waze
@@ -106,36 +144,6 @@ const [emailUser, emailDomain] = contact.email.split('@')
           }
         </div>
       </div>
-
-      <!-- Fachada + mapa con facade (E6): no se carga nada de Google hasta tocar "Ver mapa" -->
-      <figure class="reveal" style="--d:.1s">
-        <div class="relative overflow-hidden rounded-[2rem] bg-surface shadow-card" data-map>
-          <img
-            src={images.fachada.src}
-            srcset={images.fachada.srcset}
-            sizes="(min-width: 1024px) 34rem, 90vw"
-            alt={alts.fachada}
-            width="1100"
-            height="825"
-            loading="lazy"
-            decoding="async"
-            class="aspect-[4/3] w-full object-cover"
-            data-map-facade
-          />
-          <button
-            type="button"
-            class="btn btn-secondary btn-sm absolute right-4 bottom-4 shadow-card"
-            data-map-button
-            data-src={google.mapEmbedUrl}
-          >
-            <Icon name="map-pin" class="size-[1.125rem]" />
-            Ver mapa
-          </button>
-        </div>
-        <figcaption class="font-heading mt-3 px-2 text-lg text-foreground/85 italic" data-map-caption>
-          Así se ve el consultorio desde el exterior.
-        </figcaption>
-      </figure>
     </div>
 
     <div class="mt-6 grid gap-6 sm:grid-cols-2">
@@ -176,7 +184,7 @@ const [emailUser, emailDomain] = contact.email.split('@')
     iframe.title = 'Mapa del consultorio de la psicóloga Jessica Ramírez B. en San José'
     iframe.loading = 'lazy'
     iframe.referrerPolicy = 'no-referrer-when-downgrade'
-    iframe.className = 'block aspect-[4/3] w-full border-0'
+    iframe.className = 'absolute inset-0 size-full border-0'
     iframe.setAttribute('allowfullscreen', '')
     wrap.replaceChildren(iframe)
     document.querySelector('[data-map-caption]')?.remove()

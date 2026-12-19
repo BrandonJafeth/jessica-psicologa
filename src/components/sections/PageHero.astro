@@ -20,6 +20,8 @@ const blobs = {
   ansiedad: ['bg-mint/90', 'bg-mint/60'],
   enLinea: ['bg-lavender/90', 'bg-lavender/60'],
 }[tone]
+// Las credenciales van en la tarjeta y no en el texto: así el botón de WhatsApp no baja de la primera pantalla
+const certs = professional.certifications.filter((c) => 'page' in c && c.page === tone)
 ---
 
 <section class="relative isolate overflow-hidden bg-background pt-28 pb-16 md:pt-36 md:pb-24" aria-labelledby="page-title">
@@ -57,6 +59,7 @@ const blobs = {
       />
       <p class="font-heading mt-5 text-xl font-medium text-foreground">{professional.name}</p>
       <p class="mt-1 text-base text-muted">{professional.profession} · Código profesional {professional.code}</p>
+      <p class="text-base text-muted">Brinda terapia desde {professional.since}</p>
       <a
         href={google.mapsUrl}
         target="_blank"
@@ -67,6 +70,21 @@ const blobs = {
         <Stars class="size-3.5" />
         {google.rating} · {google.reviewCount} reseñas en Google
       </a>
+      {
+        certs.length > 0 && (
+          <div class="mt-5 border-t border-foreground/10 pt-5 text-left">
+            <p class="text-sm font-medium text-foreground">{certs.length > 1 ? 'Certificaciones' : 'Certificación'}</p>
+            <ul class="mt-2 space-y-2">
+              {certs.map((c) => (
+                <li class="grid grid-cols-[2.5rem_1fr] gap-x-2.5 text-sm leading-5 text-foreground">
+                  <span class="font-heading font-medium text-primary-strong">{c.year}</span>
+                  <span class="text-pretty">{c.name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
     </aside>
   </div>
 </section>

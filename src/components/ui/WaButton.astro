@@ -7,10 +7,12 @@ interface Props {
   waKey?: WaKey
   label?: string
   size?: 'md' | 'sm'
+  /** secondary: para acciones que no son agendar terapia */
+  variant?: 'primary' | 'secondary'
   class?: string
 }
 
-const { waKey = 'inicio', label = 'Agendar por WhatsApp', size = 'md', class: className = '' } = Astro.props
+const { waKey = 'inicio', label = 'Agendar por WhatsApp', size = 'md', variant = 'primary', class: className = '' } = Astro.props
 ---
 
 <a
@@ -18,7 +20,7 @@ const { waKey = 'inicio', label = 'Agendar por WhatsApp', size = 'md', class: cl
   target="_blank"
   rel="noopener"
   aria-label={`${label} — ${whatsapp.ariaLabel}`}
-  class:list={['btn btn-primary', size === 'sm' && 'btn-sm', className]}
+  class:list={['btn', variant === 'primary' ? 'btn-primary' : 'btn-secondary', size === 'sm' && 'btn-sm', className]}
 >
   <WhatsAppIcon class={size === 'sm' ? 'size-[1.125rem]' : 'size-5'} />
   <span>{label}</span>

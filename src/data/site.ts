@@ -30,15 +30,18 @@ export const professional = {
   /** Año en que se graduó y empezó a dar terapia, según Jessica. Se publica el año, no "X años", para que no caduque */
   since: 2017,
   approach: 'Terapia Cognitivo Conductual',
-  /** Nombre y año según su currículum (diciembre de 2026), de la más reciente a la más antigua */
+  /**
+   * Nombre y año según su currículum (diciembre de 2026), de la más reciente a la más antigua.
+   * `page`: página de servicio en cuya tarjeta de presentación también aparece.
+   */
   certifications: [
     { name: 'Regulación emocional para pacientes con estrés postraumático o trauma', year: 2024 },
-    { name: 'Intervención contextual en la ansiedad', year: 2024 },
+    { name: 'Intervención contextual en la ansiedad', year: 2024, page: 'ansiedad' },
     { name: 'Idoneidad mental para trabajar en centros educativos públicos y privados (EIMCAI)', year: 2024 },
     { name: 'Evaluación de idoneidad mental para solicitantes de adopción (EIMPSA)', year: 2023 },
     { name: 'Prevención, detección y tratamiento de los trastornos de la conducta alimentaria', year: 2022 },
-    { name: 'Terapia focalizada en las emociones para parejas', year: 2021 },
-    { name: 'Abordaje cognitivo conductual del trastorno de ansiedad generalizada', year: 2019 },
+    { name: 'Terapia focalizada en las emociones para parejas', year: 2021, page: 'pareja' },
+    { name: 'Abordaje cognitivo conductual del trastorno de ansiedad generalizada', year: 2019, page: 'ansiedad' },
   ],
 } as const
 
